@@ -6,6 +6,7 @@ import AdminUser, { type AdminRole } from '../models/AdminUser';
 import LoginLog from '../models/LoginLog';
 import { verifyJWT, requireRole, AuthRequest, ADMIN_COOKIE, adminCookieOptions, ADMIN_IDLE_MS } from '../middleware/auth';
 import { clearSessionCookieOptions } from '../lib/cookies';
+import { guardTurnstile } from '../lib/turnstile';
 
 const ROLES: AdminRole[] = ['owner', 'admin', 'editor'];
 
@@ -41,6 +42,7 @@ const changePasswordLimiter = rateLimit({
 // POST /api/auth/login
 router.post('/login', loginLimiter, async (req: Request, res: Response) => {
   try {
+    if (!(await guardTurnstile(req, res))) return;
     const { email, password } = (req.body || {}) as { email?: string; password?: string };
     if (!email || !password) {
       res.status(400).json({ error: 'Email and password required' });

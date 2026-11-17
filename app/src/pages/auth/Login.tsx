@@ -6,6 +6,7 @@ import { useAuth } from '../../context/useAuth';
 import { useIsDarkTheme } from '@/hooks/useIsDarkTheme';
 import { useSEOMeta } from '@/hooks/useSEOMeta';
 import { PageBackground } from '@/components/backgrounds/PageBackground';
+import { TurnstileWidget } from '../../components/TurnstileWidget';
 
 export function Login() {
   useSEOMeta('login', { title: 'Sign In — Serpely', description: 'Sign in to your Serpely account.', noIndex: true });
@@ -16,6 +17,7 @@ export function Login() {
   const from = (location.state as { from?: string })?.from || '/profile';
 
   const [form, setForm] = useState({ email: '', password: '' });
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -24,7 +26,7 @@ export function Login() {
     setError('');
     setLoading(true);
     try {
-      const { data } = await clientLogin(form.email, form.password);
+      const { data } = await clientLogin(form.email, form.password, turnstileToken);
       login(data.user);
       navigate(from, { replace: true });
     } catch (err: unknown) {
@@ -84,6 +86,8 @@ export function Login() {
             </div>
 
             {error && <p role="alert" className="text-sm font-medium rounded-lg px-4 py-2.5" style={{ color: '#ef4444', background: '#fef2f2', border: '1px solid #fecaca' }}>{error}</p>}
+
+            <TurnstileWidget onToken={setTurnstileToken} />
 
             <button type="submit" disabled={loading} className="btn-accent-s justify-center py-3 text-sm font-bold mt-1" style={{ width: '100%' }}>
               {loading ? 'Signing in…' : 'Sign In'}

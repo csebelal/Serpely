@@ -2,11 +2,13 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '@/lib/api';
+import { TurnstileWidget } from '@/components/TurnstileWidget';
 
 export function AdminLogin() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -15,7 +17,7 @@ export function AdminLogin() {
     setError('');
     setLoading(true);
     try {
-      await login(email, password);
+      await login(email, password, turnstileToken);
       navigate('/sp-super-admin');
     } catch (err: unknown) {
       const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error;
@@ -63,6 +65,8 @@ export function AdminLogin() {
               {error}
             </div>
           )}
+
+          <TurnstileWidget onToken={setTurnstileToken} />
 
           <button
             type="submit"

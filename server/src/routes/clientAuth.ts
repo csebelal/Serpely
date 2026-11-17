@@ -130,6 +130,7 @@ router.post('/register', authLimiter, async (req: Request, res: Response) => {
 // POST /api/users/login
 router.post('/login', authLimiter, async (req: Request, res: Response) => {
   try {
+    if (!(await guardTurnstile(req, res))) return;
     const { email, password } = req.body as { email: string; password: string };
     if (!email || !password) { res.status(400).json({ error: 'Email and password required' }); return; }
     const user = await ClientUser.findOne({ email: email.toLowerCase() });

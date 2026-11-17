@@ -26,8 +26,8 @@ api.interceptors.response.use(
 );
 
 // ── Auth ──────────────────────────────────────────────────────────────────────
-export const login = (email: string, password: string) =>
-  api.post<{ token: string; email: string; role: string }>('/api/auth/login', { email, password });
+export const login = (email: string, password: string, turnstileToken?: string) =>
+  api.post<{ token: string; email: string; role: string }>('/api/auth/login', { email, password, turnstileToken });
 
 export interface AdminMe { id: string; email: string; role: 'owner' | 'admin' | 'editor'; }
 export const getMe = () => api.get<AdminMe>('/api/auth/me', { timeout: 10000 });
@@ -232,8 +232,8 @@ export const clientRegister = (name: string, email: string, password: string, tu
 /** Re-sends the "confirm your email" message for the signed-in user. */
 export const resendVerification = () =>
   clientApi.post<{ success: boolean; alreadyVerified?: boolean; sent?: boolean }>('/api/users/resend-verification');
-export const clientLogin = (email: string, password: string) =>
-  clientApi.post<{ token: string; user: ClientUserData }>('/api/users/login', { email, password });
+export const clientLogin = (email: string, password: string, turnstileToken?: string) =>
+  clientApi.post<{ token: string; user: ClientUserData }>('/api/users/login', { email, password, turnstileToken });
 export const clientGetMe = () => clientApi.get<ClientUserData>('/api/users/me');
 export const clientLogout = () => clientApi.post('/api/users/logout');
 export const clientUpdateMe = (name: string) => clientApi.put<ClientUserData>('/api/users/me', { name });
