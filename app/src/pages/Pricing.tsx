@@ -1,76 +1,115 @@
-﻿import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Fragment } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getPricing, getFaq } from '@/lib/api';
+import { getPricing, getFaq, getSection } from '@/lib/api';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useSEOMeta } from '@/hooks/useSEOMeta';
-import { PageBackground } from '@/components/backgrounds/PageBackground';
 import { injectSchema, removeSchema } from '@/lib/schema';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const plans = [
+interface PlanItem {
+  name: string;
+  badge?: string | null;
+  description: string;
+  monthlyPrice: number;
+  annualPrice: number;
+  annualBilledAs?: string;
+  cta: string;
+  ctaHref?: string;
+  accent: boolean;
+  isCustom?: boolean;
+  customPrice?: string;
+  customBilling?: string;
+  features: { text: string; included: boolean }[];
+}
+
+const plans: PlanItem[] = [
   {
-    name: 'Starter',
+    name: 'Basic',
     badge: null,
-    description: 'Perfect for individuals and small projects getting started with AI SEO.',
-    monthlyPrice: 0,
-    annualPrice: 0,
-    cta: 'Get Started Free',
+    description: 'For solo founders running one site without an SEO hire.',
+    monthlyPrice: 79,
+    annualPrice: 63,
+    annualBilledAs: '$756 billed yearly',
+    cta: 'Start 14-day free trial',
     accent: false,
     features: [
-      { text: 'Up to 100 keywords', included: true },
-      { text: '1 website', included: true },
-      { text: 'Basic rank tracking', included: true },
-      { text: 'Weekly site audits', included: true },
-      { text: 'GEO Score (read-only)', included: true },
+      { text: '1 website · 1 seat', included: true },
+      { text: '8 LLM Council articles / mo', included: true },
+      { text: '25 AI prompts tracked', included: true },
+      { text: '4 AI engines: ChatGPT, Gemini, AI Overviews, Perplexity', included: true },
+      { text: '300 keywords tracked', included: true },
+      { text: '1,000 pages per weekly crawl', included: true },
+      { text: '50 auto on-page fixes / mo', included: true },
       { text: 'Email support', included: true },
-      { text: 'API access', included: false },
-      { text: 'AI Citation Monitor', included: false },
-      { text: 'White-label reports', included: false },
-      { text: 'Priority support', included: false },
     ],
   },
   {
     name: 'Professional',
-    badge: 'Most Popular',
-    description: 'For growing teams that need agentic SEO and AI visibility monitoring.',
-    monthlyPrice: 49,
-    annualPrice: 39,
-    cta: 'Start Free Trial',
+    badge: 'Most popular',
+    description: 'For SMBs and small marketing teams running 2–3 sites.',
+    monthlyPrice: 219,
+    annualPrice: 179,
+    annualBilledAs: '$2,148 billed yearly',
+    cta: 'Start 14-day free trial',
     accent: true,
     features: [
-      { text: 'Up to 1,000 keywords', included: true },
-      { text: '5 websites', included: true },
-      { text: 'Daily rank tracking', included: true },
-      { text: 'Daily site audits', included: true },
-      { text: 'Full GEO Score dashboard', included: true },
+      { text: '3 websites · 3 seats', included: true },
+      { text: '25 LLM Council articles / mo', included: true },
+      { text: '75 AI prompts tracked', included: true },
+      { text: '5 AI engines — adds Google AI Mode', included: true },
+      { text: '1,500 keywords tracked', included: true },
+      { text: '10,000 pages per weekly crawl', included: true },
+      { text: '300 auto on-page fixes / mo', included: true },
+      { text: 'White-label reports (add-on)', included: true },
       { text: 'Priority email support', included: true },
-      { text: 'API access', included: true },
-      { text: 'AI Citation Monitor', included: true },
-      { text: 'White-label reports', included: false },
-      { text: 'Dedicated account manager', included: false },
     ],
   },
   {
-    name: 'Business',
-    badge: 'Agency-Ready',
-    description: 'For agencies and enterprise teams managing multiple clients at scale.',
-    monthlyPrice: 99,
-    annualPrice: 79,
-    cta: 'Start Free Trial',
+    name: 'Premium',
+    badge: null,
+    description: 'For growing teams and content-led businesses, up to 10 sites.',
+    monthlyPrice: 449,
+    annualPrice: 359,
+    annualBilledAs: '$4,308 billed yearly',
+    cta: 'Start 14-day free trial',
     accent: false,
     features: [
-      { text: 'Unlimited keywords', included: true },
-      { text: 'Unlimited websites', included: true },
-      { text: 'Real-time rank tracking', included: true },
-      { text: 'Continuous site audits', included: true },
-      { text: 'Full GEO Score dashboard', included: true },
-      { text: '24/7 priority support', included: true },
-      { text: 'Full API access', included: true },
-      { text: 'AI Citation Monitor', included: true },
-      { text: 'White-label reports', included: true },
-      { text: 'Dedicated account manager', included: true },
+      { text: '10 websites · 10 seats', included: true },
+      { text: '60 LLM Council articles / mo', included: true },
+      { text: '200 AI prompts tracked', included: true },
+      { text: '6 AI engines — adds Claude', included: true },
+      { text: '5,000 keywords tracked', included: true },
+      { text: '50,000 pages per crawl + daily priority checks', included: true },
+      { text: '1,000 auto on-page fixes / mo', included: true },
+      { text: 'White-label reports & client portal', included: true },
+      { text: 'Read-only API & MCP access', included: true },
+      { text: 'Monthly strategy call', included: true },
+    ],
+  },
+  {
+    name: 'Enterprise',
+    badge: null,
+    description: 'For agencies, multi-brand companies and regulated industries.',
+    monthlyPrice: 0,
+    annualPrice: 0,
+    isCustom: true,
+    customPrice: 'Custom',
+    customBilling: 'Annual contract, scoped on a call',
+    cta: 'Book a call',
+    ctaHref: '/contact',
+    accent: false,
+    features: [
+      { text: '25+ websites · unlimited seats', included: true },
+      { text: '150+ LLM Council articles / mo', included: true },
+      { text: '1,000+ AI prompts tracked', included: true },
+      { text: 'All supported AI engines', included: true },
+      { text: 'Unlimited auto-fixes & briefs', included: true },
+      { text: 'Full API & MCP access', included: true },
+      { text: 'SSO, audit log, custom data retention', included: true },
+      { text: 'Priority LLM Council queue', included: true },
+      { text: 'Dedicated CSM & SLA', included: true },
     ],
   },
 ];
@@ -90,7 +129,7 @@ const faqs = [
   },
   {
     question: 'Do you offer refunds?',
-    answer: 'Yes, we offer a 30-day money-back guarantee on all paid plans. If you\'re not satisfied, contact support and we\'ll process a full refund.',
+    answer: 'All paid plans include a 14-day free trial so you can test every feature risk-free. If you have questions about your billing, our support team is happy to help.',
   },
   {
     question: 'How does the GEO Score work?',
@@ -98,17 +137,258 @@ const faqs = [
   },
   {
     question: 'Can I use Serpely for client reporting?',
-    answer: 'Yes. The Business plan includes full white-label reporting so you can brand dashboards and automated reports with your agency\'s logo and colors.',
+    answer: 'Yes. The Premium and Enterprise plans include full white-label reporting and client portals so you can brand dashboards and automated reports with your agency\'s logo and colors.',
   },
 ];
+
+interface ComparisonRow {
+  name: string;
+  basic: string | boolean;
+  basicSub?: string;
+  pro: string | boolean;
+  proSub?: string;
+  premium: string | boolean;
+  premiumSub?: string;
+  enterprise: string | boolean;
+  enterpriseSub?: string;
+}
+
+interface ComparisonSection {
+  category?: string;
+  rows: ComparisonRow[];
+}
+
+const comparisonSections: ComparisonSection[] = [
+  {
+    rows: [
+      {
+        name: 'Websites',
+        basic: '1',
+        pro: '3',
+        premium: '10',
+        enterprise: '25+',
+      },
+      {
+        name: 'Team seats',
+        basic: '1',
+        pro: '3',
+        premium: '10',
+        enterprise: 'Unlimited',
+      },
+      {
+        name: 'Data history',
+        basic: '12 months',
+        pro: '24 months',
+        premium: '24 months',
+        enterprise: 'Custom',
+      },
+    ],
+  },
+  {
+    category: 'AI VISIBILITY',
+    rows: [
+      {
+        name: 'AI prompts tracked',
+        basic: '25',
+        pro: '75',
+        premium: '200',
+        enterprise: '1,000+',
+      },
+      {
+        name: 'AI engines tracked',
+        basic: '4',
+        basicSub: 'ChatGPT, Gemini, AI Overviews daily · Perplexity weekly',
+        pro: '5',
+        proSub: '+ Google AI Mode daily',
+        premium: '6',
+        premiumSub: '+ Claude weekly',
+        enterprise: 'All supported engines',
+      },
+      {
+        name: 'GEO Score per page & competitor citations',
+        basic: true,
+        pro: true,
+        premium: true,
+        enterprise: true,
+      },
+    ],
+  },
+  {
+    category: 'RANKINGS & SITE HEALTH',
+    rows: [
+      {
+        name: 'Keywords tracked',
+        basic: '300',
+        pro: '1,500',
+        premium: '5,000',
+        enterprise: 'Custom',
+      },
+      {
+        name: 'Priority keywords checked daily',
+        basic: '50',
+        basicSub: 'rest every 3 days',
+        pro: '200',
+        proSub: 'rest every 3 days',
+        premium: '500',
+        premiumSub: 'rest weekly',
+        enterprise: 'Custom',
+      },
+      {
+        name: 'Site audit pages per crawl',
+        basic: '1,000',
+        pro: '10,000',
+        premium: '50,000',
+        enterprise: 'Custom',
+      },
+      {
+        name: 'Crawl schedule',
+        basic: 'Weekly',
+        pro: 'Weekly',
+        premium: 'Every 2 weeks',
+        premiumSub: '+ 500 priority pages daily',
+        enterprise: 'Custom',
+      },
+      {
+        name: 'Auto on-page fixes (approval gate)',
+        basic: '50 / mo',
+        pro: '300 / mo',
+        premium: '1,000 / mo',
+        enterprise: 'Unlimited',
+      },
+    ],
+  },
+  {
+    category: 'CONTENT',
+    rows: [
+      {
+        name: 'LLM Council articles',
+        basic: '8 / mo',
+        pro: '25 / mo',
+        premium: '60 / mo',
+        enterprise: '150+ / mo',
+        enterpriseSub: 'priority queue',
+      },
+      {
+        name: 'Content briefs',
+        basic: '10 / mo',
+        pro: '50 / mo',
+        premium: '150 / mo',
+        enterprise: 'Unlimited',
+      },
+      {
+        name: 'Images',
+        basic: '20 / mo',
+        pro: '75 / mo',
+        premium: '200 / mo',
+        enterprise: 'Custom',
+      },
+      {
+        name: 'Brand Kit & hallucination guard',
+        basic: true,
+        pro: true,
+        premium: true,
+        enterprise: true,
+        enterpriseSub: 'custom rules',
+      },
+      {
+        name: 'CMS publishing & llms.txt deploy',
+        basic: true,
+        pro: true,
+        premium: true,
+        enterprise: true,
+      },
+    ],
+  },
+  {
+    category: 'WORKFLOW & INTEGRATIONS',
+    rows: [
+      {
+        name: 'Daily coaching email & Actions Hub',
+        basic: true,
+        pro: true,
+        premium: true,
+        enterprise: true,
+      },
+      {
+        name: 'Google Search Console & GA4',
+        basic: true,
+        pro: true,
+        premium: true,
+        enterprise: true,
+      },
+      {
+        name: 'White-label PDF reports & client portal',
+        basic: false,
+        pro: 'Add-on',
+        premium: true,
+        enterprise: true,
+      },
+      {
+        name: 'API & MCP access',
+        basic: false,
+        pro: false,
+        premium: 'Read-only',
+        enterprise: 'Full',
+      },
+      {
+        name: 'SSO, audit log, custom retention',
+        basic: false,
+        pro: false,
+        premium: false,
+        enterprise: true,
+      },
+    ],
+  },
+  {
+    category: 'SUPPORT',
+    rows: [
+      {
+        name: 'Support',
+        basic: 'Email',
+        pro: 'Priority email',
+        premium: 'Priority email',
+        premiumSub: '+ monthly strategy call',
+        enterprise: 'Dedicated CSM & SLA',
+      },
+    ],
+  },
+];
+
+function renderCompareCell(val: string | boolean, sub?: string) {
+  if (typeof val === 'boolean') {
+    return val ? (
+      <div className="flex flex-col items-start gap-0.5">
+        <svg viewBox="0 0 16 16" className="w-4 h-4 flex-shrink-0" fill="none" stroke="#00C27A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 8.5l3.5 3.5 6.5-7" />
+        </svg>
+        {sub && <span className="text-[11px] font-normal leading-tight" style={{ color: 'var(--text-faint)' }}>{sub}</span>}
+      </div>
+    ) : (
+      <span className="text-base font-semibold" style={{ color: 'var(--text-faint)' }}>—</span>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-0.5">
+      <span className="text-[13.5px] font-semibold" style={{ color: 'var(--text)' }}>{val}</span>
+      {sub && <span className="text-[11px] font-normal leading-tight" style={{ color: 'var(--text-faint)' }}>{sub}</span>}
+    </div>
+  );
+}
 
 export function Pricing() {
   const navigate = useNavigate();
   useSEOMeta('pricing', { title: 'Pricing — Serpely', description: 'Simple, transparent pricing for agencies, startups, and enterprise SEO teams.' });
   const [isAnnual, setIsAnnual] = useState(true);
+  const [isCompareExpanded, setIsCompareExpanded] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [livePlans, setLivePlans] = useState(plans);
   const [liveFaqs, setLiveFaqs] = useState(faqs);
+  const [heroLine1, setHeroLine1] = useState('Every feature, on every plan.');
+  const [heroLine2, setHeroLine2] = useState('Pay only for the scale you need.');
+  const [heroSubtitle, setHeroSubtitle] = useState(
+    'Serpely tracks your AI citations, fixes your pages and writes content that gets cited on every paid tier. Plans differ by websites, seats and usage, nothing else.'
+  );
+  const [compareTitle, setCompareTitle] = useState('Compare plans in detail');
   const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -123,26 +403,34 @@ export function Pricing() {
       offers: [
         {
           '@type': 'Offer',
-          name: 'Starter',
-          price: '0',
+          name: 'Basic',
+          price: '79',
           priceCurrency: 'USD',
-          description: 'Free plan: 100 keywords, 1 website, weekly rank tracking and audits, GEO Score read-only.',
+          description: 'Basic plan: 1 website, 1 seat, 8 LLM Council articles, 25 AI prompts, 300 keywords. $63/month billed annually.',
           eligibleDuration: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
         },
         {
           '@type': 'Offer',
           name: 'Professional',
-          price: '49',
+          price: '219',
           priceCurrency: 'USD',
-          description: 'Professional plan: 1,000 keywords, 5 websites, daily tracking, full GEO dashboard, API access, AI Citation Monitor. $39/month billed annually.',
+          description: 'Professional plan: 3 websites, 3 seats, 25 LLM Council articles, 75 AI prompts, 1,500 keywords. $179/month billed annually.',
           eligibleDuration: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
         },
         {
           '@type': 'Offer',
-          name: 'Business',
-          price: '99',
+          name: 'Premium',
+          price: '449',
           priceCurrency: 'USD',
-          description: 'Business plan: unlimited keywords and websites, real-time tracking, white-label reports, dedicated account manager. $79/month billed annually.',
+          description: 'Premium plan: 10 websites, 10 seats, 60 LLM Council articles, 200 AI prompts, 5,000 keywords, white-label reports & client portal. $359/month billed annually.',
+          eligibleDuration: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+        },
+        {
+          '@type': 'Offer',
+          name: 'Enterprise',
+          price: 'Custom',
+          priceCurrency: 'USD',
+          description: 'Enterprise plan: 25+ websites, unlimited seats, 150+ LLM Council articles, 1,000+ AI prompts, full API & MCP access, dedicated CSM & SLA.',
           eligibleDuration: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
         },
       ],
@@ -168,6 +456,10 @@ export function Pricing() {
         opacity: 1, y: 0, duration: 0.55, stagger: 0.1, ease: 'power3.out',
         scrollTrigger: { trigger: '.pr-cards-grid', start: 'top 78%', toggleActions: 'play none none reverse' },
       });
+      gsap.fromTo('.pr-compare', { opacity: 0, y: 28 }, {
+        opacity: 1, y: 0, duration: 0.55, ease: 'power3.out',
+        scrollTrigger: { trigger: '.pr-compare', start: 'top 80%', toggleActions: 'play none none reverse' },
+      });
       gsap.fromTo('.pr-perk', { opacity: 0, y: 16 }, {
         opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: 'power2.out',
         scrollTrigger: { trigger: '.pr-perks-grid', start: 'top 80%', toggleActions: 'play none none reverse' },
@@ -186,39 +478,51 @@ export function Pricing() {
 
   useEffect(() => {
     getPricing().then(r => {
-      if (r.data.length > 0)
+      if (r.data && r.data.length > 0)
         setLivePlans(r.data.map(p => ({
-          name: p.name, badge: p.badge || null, description: p.description,
-          monthlyPrice: p.monthlyPrice, annualPrice: p.annualPrice,
-          cta: p.ctaLabel, accent: p.isFeatured, features: p.features,
+          name: p.name,
+          badge: p.badge || null,
+          description: p.description,
+          monthlyPrice: p.monthlyPrice,
+          annualPrice: p.annualPrice,
+          annualBilledAs: p.annualBilledAs,
+          cta: p.ctaLabel,
+          ctaHref: p.ctaHref,
+          accent: p.isFeatured,
+          isCustom: p.isCustom,
+          customPrice: p.customPrice,
+          customBilling: p.customBilling,
+          features: p.features,
         })));
     }).catch(() => {});
     getFaq('pricing').then(r => {
       if (r.data.length > 0)
         setLiveFaqs(r.data.map(f => ({ question: f.question, answer: f.answer })));
     }).catch(() => {});
+    getSection('pricing').then(r => {
+      const d = r.data?.data as Record<string, unknown> | undefined;
+      if (d) {
+        if (typeof d.heroLine1 === 'string' && d.heroLine1.trim()) setHeroLine1(d.heroLine1);
+        if (typeof d.heroLine2 === 'string' && d.heroLine2.trim()) setHeroLine2(d.heroLine2);
+        if (typeof d.heroSubtitle === 'string' && d.heroSubtitle.trim()) setHeroSubtitle(d.heroSubtitle);
+        if (typeof d.compareTitle === 'string' && d.compareTitle.trim()) setCompareTitle(d.compareTitle);
+      }
+    }).catch(() => {});
   }, []);
 
   return (
-    <div ref={pageRef} style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+    <div ref={pageRef} className="relative z-10" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
 
       {/* ── Hero ── */}
       <section className="pt-32 pb-16 px-6 text-center relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none" style={{
-          background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,194,122,0.07) 0%, transparent 70%)',
-        }} />
-        <PageBackground variant="aurora" intensity={0.7} />
-        <div className="pr-hero max-w-3xl mx-auto relative z-10">
-          <span className="pill-s mb-6 inline-flex">
-            <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#00C27A' }} />
-            Simple, Transparent Pricing
-          </span>
-          <h1 className="font-display mb-5" style={{ fontSize: 'clamp(26px,5vw,58px)', fontWeight: 900, lineHeight: 1.06, letterSpacing: '-0.045em' }}>
-            The right plan for{' '}
-            <span className="text-gradient">every team.</span>
+        <div className="pr-hero max-w-4xl mx-auto relative z-10">
+          <h1 className="font-display mb-5" style={{ fontSize: 'clamp(28px, 4.5vw, 54px)', fontWeight: 900, lineHeight: 1.15, letterSpacing: '-0.04em' }}>
+            {heroLine1}
+            <br />
+            <span className="text-gradient">{heroLine2}</span>
           </h1>
-          <p className="font-medium mb-10 mx-auto max-w-xl" style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--text-soft)' }}>
-            All plans include a 14-day free trial. No credit card required.
+          <p className="max-w-2xl mx-auto text-base sm:text-lg font-medium mb-8 leading-relaxed" style={{ color: 'var(--text-soft)' }}>
+            {heroSubtitle}
           </p>
 
           {/* Billing toggle */}
@@ -254,150 +558,312 @@ export function Pricing() {
 
       {/* ── Pricing Cards ── */}
       <section className="pt-8 pb-20 px-6">
-        <div className="pr-cards-grid max-w-5xl mx-auto grid lg:grid-cols-3 gap-5 items-stretch">
-          {livePlans.map((plan, idx) => {
+        <div className="pr-cards-grid max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          {livePlans.map((plan) => {
             const featured = plan.accent;
             return (
               <div
                 key={plan.name}
-                className="pr-card flex flex-col"
-                style={{
-                  borderRadius: 20,
-                  padding: '28px 26px 26px',
-                  background: 'var(--card-bg)',
-                  border: featured ? 'none' : '1px solid hsl(var(--border))',
-                  boxShadow: featured
-                    ? '0 0 0 2px #00C27A, 0 20px 60px rgba(0,194,122,0.12), 0 4px 20px rgba(0,0,0,0.06)'
-                    : '0 2px 12px rgba(0,0,0,0.04)',
-                  transition: 'transform 0.22s ease, box-shadow 0.22s ease',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-5px)';
-                  e.currentTarget.style.boxShadow = featured
-                    ? '0 0 0 2px #00C27A, 0 28px 72px rgba(0,194,122,0.18), 0 8px 24px rgba(0,0,0,0.08)'
-                    : '0 16px 48px rgba(0,194,122,0.10), 0 4px 16px rgba(0,0,0,0.06)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = featured
-                    ? '0 0 0 2px #00C27A, 0 20px 60px rgba(0,194,122,0.12), 0 4px 20px rgba(0,0,0,0.06)'
-                    : '0 2px 12px rgba(0,0,0,0.04)';
-                }}
+                className={`pr-card relative flex flex-col p-7 sm:p-8 ${featured ? 'card-featured-pricing' : 'card-editorial'}`}
               >
-                  {/* Top row: plan name + badge */}
-                  <div className="flex items-start justify-between mb-5">
+                {/* Floating "Most popular" badge for featured card */}
+                {plan.badge && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
+                    <span
+                      className="text-xs font-black px-4 py-1 rounded-full inline-block tracking-wide shadow-md"
+                      style={{
+                        background: '#00C27A',
+                        color: 'var(--accent-on-brand)',
+                        boxShadow: '0 4px 14px rgba(0, 194, 122, 0.45)',
+                      }}
+                    >
+                      {plan.badge}
+                    </span>
+                  </div>
+                )}
+
+                {/* Plan Title & Subtitle */}
+                <h3 className="font-extrabold text-2xl mb-1.5" style={{ color: 'var(--text)', letterSpacing: '-0.02em' }}>
+                  {plan.name}
+                </h3>
+                <p className="text-xs sm:text-sm font-medium mb-6 min-h-[42px] leading-relaxed" style={{ color: 'var(--text-soft)' }}>
+                  {plan.description}
+                </p>
+
+                {/* Price */}
+                <div className="mb-6">
+                  {plan.isCustom ? (
                     <div>
-                      <div
-                        className="w-8 h-8 rounded-xl flex items-center justify-center mb-3"
-                        style={{
-                          background: featured
-                            ? 'linear-gradient(135deg,rgba(0,194,122,0.18),rgba(0,194,122,0.06))'
-                            : 'var(--tag-bg)',
-                          border: featured ? '1px solid rgba(0,194,122,0.3)' : '1px solid hsl(var(--border))',
-                        }}
-                      >
-                        {idx === 0 && (
-                          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke={featured ? '#00C27A' : 'var(--text-soft)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                          </svg>
-                        )}
-                        {idx === 1 && (
-                          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="#00C27A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M13 2 4 14h6l-1 8 9-12h-6z"/>
-                          </svg>
-                        )}
-                        {idx === 2 && (
-                          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke={featured ? '#00C27A' : 'var(--text-soft)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-                          </svg>
+                      <div className="flex items-baseline">
+                        <span className="text-4xl sm:text-[44px] font-black tracking-tight" style={{ color: 'var(--text)', lineHeight: 1 }}>
+                          {plan.customPrice || 'Custom'}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs font-medium" style={{ color: 'var(--text-faint)' }}>
+                        {plan.customBilling || 'Annual contract, scoped on a call'}
+                      </p>
+                    </div>
+                  ) : (
+                    <div>
+                      <div className="flex items-baseline gap-0.5">
+                        <span className="text-4xl sm:text-[44px] font-black tracking-tight font-mono" style={{ color: 'var(--text)', lineHeight: 1 }}>
+                          ${isAnnual ? plan.annualPrice : plan.monthlyPrice}
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold ml-1 font-mono" style={{ color: 'var(--text-faint)' }}>
+                          /mo
+                        </span>
+                      </div>
+                      <div className="mt-2 text-xs font-medium flex items-center gap-1.5" style={{ color: 'var(--text-faint)' }}>
+                        {isAnnual ? (
+                          <>
+                            <span className="line-through text-gray-400 dark:text-gray-500 font-mono">${plan.monthlyPrice}</span>
+                            <span className="font-mono">{plan.annualBilledAs || `$${(plan.annualPrice * 12).toLocaleString()} billed yearly`}</span>
+                          </>
+                        ) : (
+                          <span>Billed monthly</span>
                         )}
                       </div>
-                      <p className="font-black text-sm" style={{ color: 'var(--text)', letterSpacing: '-0.01em' }}>{plan.name}</p>
                     </div>
-                    {plan.badge && (
-                      <span
-                        className="text-[10px] font-black px-2.5 py-1 rounded-full"
-                        style={featured
-                          ? { background: '#00C27A', color: '#fff', letterSpacing: '0.04em' }
-                          : { background: 'var(--tag-bg)', color: 'var(--text-soft)', border: '1px solid hsl(var(--border))', letterSpacing: '0.04em' }
-                        }
+                  )}
+                </div>
+
+                {/* CTA Button placed immediately below the price */}
+                <div className="mb-8">
+                  {plan.isCustom ? (
+                    <a
+                      href={plan.ctaHref || '/contact'}
+                      className="w-full btn-secondary-s justify-center py-3 text-center"
+                    >
+                      {plan.cta}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => navigate('/register')}
+                      className={`w-full justify-center py-3 cursor-pointer ${featured ? 'btn-accent-s' : 'btn-secondary-s'}`}
+                    >
+                      {plan.cta}
+                    </button>
+                  )}
+                </div>
+
+                {/* Features List */}
+                <ul className="flex flex-col gap-3 flex-1" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                  {plan.features.map((f, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <svg
+                        viewBox="0 0 16 16"
+                        className="w-4 h-4 flex-shrink-0 mt-0.5"
+                        fill="none"
+                        stroke="#00C27A"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       >
-                        {plan.badge}
+                        <path d="M3 8.5l3.5 3.5 6.5-7" />
+                      </svg>
+                      <span
+                        className="text-[13px] leading-snug font-medium"
+                        style={{
+                          color: 'var(--text-soft)',
+                        }}
+                      >
+                        {f.text}
                       </span>
-                    )}
-                  </div>
-
-                  {/* Price */}
-                  <div className="mb-5 pb-5" style={{ borderBottom: '1px solid hsl(var(--border))' }}>
-                    <div className="flex items-baseline gap-1">
-                      <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-faint)', alignSelf: 'flex-start', marginTop: 10 }}>$</span>
-                      <span style={{ fontSize: 52, fontWeight: 900, lineHeight: 1, letterSpacing: '-0.05em', color: 'var(--text)' }}>
-                        {isAnnual ? plan.annualPrice : plan.monthlyPrice}
-                      </span>
-                      <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-faint)', marginBottom: 6 }}>/mo</span>
-                    </div>
-                    <p className="mt-1.5 font-medium" style={{ fontSize: 12, color: 'var(--text-faint)' }}>
-                      {plan.annualPrice === 0
-                        ? 'Free forever · no card needed'
-                        : isAnnual
-                          ? `Billed annually · $${plan.annualPrice * 12}/yr`
-                          : 'Billed monthly'}
-                    </p>
-                    <p className="mt-2.5 font-medium leading-snug" style={{ fontSize: 13, color: 'var(--text-soft)' }}>{plan.description}</p>
-                  </div>
-
-                  {/* Features */}
-                  <ul className="mb-6 flex-1 flex flex-col gap-2.5" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-                    {plan.features.map((f, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        {f.included ? (
-                          <span className="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center" style={{ background: 'rgba(0,194,122,0.12)', border: '1px solid rgba(0,194,122,0.25)' }}>
-                            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5" fill="none" stroke="#00C27A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M2 6l3 3 5-5"/>
-                            </svg>
-                          </span>
-                        ) : (
-                          <span className="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center" style={{ background: 'var(--tag-bg)' }}>
-                            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5" fill="none" stroke="var(--text-faint)" strokeWidth="2" strokeLinecap="round">
-                              <path d="M3 3l6 6M9 3l-6 6"/>
-                            </svg>
-                          </span>
-                        )}
-                        <span style={{ fontSize: 13, fontWeight: f.included ? 500 : 400, color: f.included ? 'var(--text-soft)' : 'var(--text-faint)', lineHeight: 1.4 }}>
-                          {f.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* CTA */}
-                  <button
-                    onClick={() => navigate('/register')}
-                    style={{
-                      display: 'flex', width: '100%', justifyContent: 'center', alignItems: 'center',
-                      marginTop: 'auto',
-                      padding: '11px 20px', borderRadius: 12, border: 'none', cursor: 'pointer',
-                      fontSize: 13.5, fontWeight: 700, letterSpacing: '-0.01em',
-                      background: featured ? '#00C27A' : 'var(--tag-bg)',
-                      color: featured ? '#0A0A0A' : 'var(--text)',
-                      boxShadow: featured ? '0 4px 16px rgba(0,194,122,0.35)' : 'none',
-                      transition: 'opacity 0.15s',
-                    }}
-                    onMouseEnter={e => (e.currentTarget.style.opacity = '0.88')}
-                    onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
-                  >
-                    {plan.cta}
-                    <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 ml-1.5" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-                  </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
             );
           })}
         </div>
+      </section>
 
-        {/* Sub-note */}
-        <p className="text-center mt-6 font-medium" style={{ fontSize: 13, color: 'var(--text-faint)' }}>
-          No credit card required · Cancel anytime · 14-day free trial on all paid plans
-        </p>
+      {/* ── Compare Plans in Detail ── */}
+      <section id="compare-plans-section" className="pt-4 pb-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="font-display font-extrabold tracking-tight" style={{ fontSize: 'clamp(26px, 3.5vw, 42px)', color: 'var(--text)' }}>
+              {compareTitle}
+            </h2>
+          </div>
+
+          <div className="relative">
+            <div
+              className={`pr-compare rounded-3xl transition-all duration-500 ease-in-out relative ${
+                isCompareExpanded ? 'max-h-none overflow-x-auto lg:overflow-x-visible' : 'max-h-[380px] overflow-hidden'
+              }`}
+              style={{
+                background: 'var(--card-bg)',
+                border: '1px solid hsl(var(--border))',
+                boxShadow: '0 4px 24px rgba(0,0,0,0.03)',
+              }}
+            >
+              <table className="w-full border-collapse text-left" style={{ minWidth: 780 }}>
+                <thead
+                  className="sticky z-20 transition-all"
+                  style={{
+                    top: isCompareExpanded ? '76px' : '0px',
+                  }}
+                >
+                  <tr style={{ borderBottom: '1px solid hsl(var(--border))' }}>
+                    <th
+                      className="py-5 px-6 font-bold text-sm w-[30%] sticky z-20 rounded-tl-2xl transition-all"
+                      style={{
+                        top: isCompareExpanded ? '76px' : '0px',
+                        background: 'var(--card-bg)',
+                        color: 'var(--text)',
+                        boxShadow: '0 2px 8px -2px rgba(0, 0, 0, 0.06)',
+                      }}
+                    >
+                      Features
+                    </th>
+                    <th
+                      className="py-5 px-6 text-left w-[17.5%] sticky z-20 transition-all"
+                      style={{
+                        top: isCompareExpanded ? '76px' : '0px',
+                        background: 'var(--card-bg)',
+                        boxShadow: '0 2px 8px -2px rgba(0, 0, 0, 0.06)',
+                      }}
+                    >
+                      <div className="font-extrabold text-base" style={{ color: 'var(--text)' }}>Basic</div>
+                      <div className="text-xs font-semibold mt-0.5" style={{ color: 'var(--text-faint)' }}>
+                        {isAnnual ? '$63/mo billed yearly' : '$79/mo billed monthly'}
+                      </div>
+                    </th>
+                    <th
+                      className="py-5 px-6 text-left w-[17.5%] sticky z-20 transition-all"
+                      style={{
+                        top: isCompareExpanded ? '76px' : '0px',
+                        background: 'color-mix(in srgb, #00C27A 12%, var(--card-bg))',
+                        boxShadow: '0 2px 8px -2px rgba(0, 0, 0, 0.06)',
+                      }}
+                    >
+                      <div className="font-extrabold text-base" style={{ color: 'var(--accent-text)' }}>Professional</div>
+                      <div className="text-xs font-semibold mt-0.5" style={{ color: 'var(--text-faint)' }}>
+                        {isAnnual ? '$179/mo billed yearly' : '$219/mo billed monthly'}
+                      </div>
+                    </th>
+                    <th
+                      className="py-5 px-6 text-left w-[17.5%] sticky z-20 transition-all"
+                      style={{
+                        top: isCompareExpanded ? '76px' : '0px',
+                        background: 'var(--card-bg)',
+                        boxShadow: '0 2px 8px -2px rgba(0, 0, 0, 0.06)',
+                      }}
+                    >
+                      <div className="font-extrabold text-base" style={{ color: 'var(--text)' }}>Premium</div>
+                      <div className="text-xs font-semibold mt-0.5" style={{ color: 'var(--text-faint)' }}>
+                        {isAnnual ? '$359/mo billed yearly' : '$449/mo billed monthly'}
+                      </div>
+                    </th>
+                    <th
+                      className="py-5 px-6 text-left w-[17.5%] sticky z-20 rounded-tr-2xl transition-all"
+                      style={{
+                        top: isCompareExpanded ? '76px' : '0px',
+                        background: 'var(--card-bg)',
+                        boxShadow: '0 2px 8px -2px rgba(0, 0, 0, 0.06)',
+                      }}
+                    >
+                      <div className="font-extrabold text-base" style={{ color: 'var(--text)' }}>Enterprise</div>
+                      <div className="text-xs font-semibold mt-0.5" style={{ color: 'var(--text-faint)' }}>
+                        Custom
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonSections.map((sec, secIdx) => (
+                    <Fragment key={secIdx}>
+                      {sec.category && (
+                        <tr style={{ background: 'var(--bg-subtle)' }}>
+                          <td
+                            colSpan={5}
+                            className="py-3 px-6 text-xs font-black uppercase tracking-wider font-mono"
+                            style={{ color: 'var(--accent-text)', borderTop: '1px solid hsl(var(--border))', borderBottom: '1px solid hsl(var(--border))' }}
+                          >
+                            {sec.category}
+                          </td>
+                        </tr>
+                      )}
+                      {sec.rows.map((row, rIdx) => (
+                        <tr
+                          key={rIdx}
+                          className="transition-colors hover:bg-[var(--bg-subtle)]"
+                          style={{ borderBottom: '1px solid hsl(var(--border))' }}
+                        >
+                          <td className="py-4 px-6 text-[13.5px] font-medium" style={{ color: 'var(--text)' }}>
+                            {row.name}
+                          </td>
+                          <td className="py-4 px-6">
+                            {renderCompareCell(row.basic, row.basicSub)}
+                          </td>
+                          <td className="py-4 px-6" style={{ background: 'rgba(0, 194, 122, 0.04)' }}>
+                            {renderCompareCell(row.pro, row.proSub)}
+                          </td>
+                          <td className="py-4 px-6">
+                            {renderCompareCell(row.premium, row.premiumSub)}
+                          </td>
+                          <td className="py-4 px-6">
+                            {renderCompareCell(row.enterprise, row.enterpriseSub)}
+                          </td>
+                        </tr>
+                      ))}
+                    </Fragment>
+                  ))}
+                </tbody>
+              </table>
+
+              {/* Bottom fade overlay when collapsed */}
+              {!isCompareExpanded && (
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-36"
+                  style={{
+                    background: 'linear-gradient(to bottom, transparent 0%, var(--card-bg) 92%)',
+                  }}
+                />
+              )}
+            </div>
+
+            {/* Expand details button - only shown when collapsed */}
+            {!isCompareExpanded && (
+              <div className="flex justify-center -mt-5 relative z-10">
+                <button
+                  type="button"
+                  onClick={() => setIsCompareExpanded(true)}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg"
+                  style={{
+                    background: 'var(--card-bg)',
+                    border: '1px solid hsl(var(--border))',
+                    color: 'var(--text)',
+                  }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.borderColor = '#00C27A';
+                    e.currentTarget.style.color = '#00C27A';
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.borderColor = 'hsl(var(--border))';
+                    e.currentTarget.style.color = 'var(--text)';
+                  }}
+                  aria-expanded={false}
+                >
+                  <span>Expand details</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </section>
 
       {/* ── What's included strip ── */}
@@ -471,9 +937,6 @@ export function Pricing() {
                 See Product Tour
               </a>
             </div>
-            <p className="mt-6 font-medium" style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.35)' }}>
-              Custom contracts · Volume discounts · Dedicated CSM · SSO & SAML
-            </p>
           </div>
         </div>
       </section>
@@ -515,7 +978,6 @@ export function Pricing() {
               {/* Trust stats */}
               <div className="mt-10 flex flex-col gap-4">
                 {[
-                  { val: '30-day', label: 'money-back guarantee' },
                   { val: '< 2h', label: 'average support response' },
                   { val: '99.9%', label: 'platform uptime SLA' },
                 ].map(s => (

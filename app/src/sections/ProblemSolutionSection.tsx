@@ -166,7 +166,7 @@ export function ProblemSolutionSection() {
                           <div className="icon-badge-s icon-accent-s" style={{ width: 40, height: 40 }}>
                             <span className="w-5 h-5">{item.icon}</span>
                           </div>
-                          <span className="text-[10px] font-black px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.10)', color: '#00A868' }}>
+                          <span className="text-[10px] font-black font-mono px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.10)', color: 'var(--accent-text)' }}>
                             0{idx + 1}
                           </span>
                         </div>

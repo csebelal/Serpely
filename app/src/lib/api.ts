@@ -135,6 +135,10 @@ export interface PricingPlanData {
   isFeatured: boolean;
   ctaLabel: string;
   order: number;
+  isCustom?: boolean;
+  customPrice?: string;
+  customBilling?: string;
+  ctaHref?: string;
 }
 export const getPricing = () => api.get<PricingPlanData[]>('/api/pricing');
 export const updatePricing = (plans: PricingPlanData[]) => api.put('/api/pricing', plans);

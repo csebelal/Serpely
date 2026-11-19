@@ -280,7 +280,7 @@ export function Navbar() {
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--border))'; }}
               >
                 <div className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black flex-shrink-0"
-                  style={{ background: 'linear-gradient(135deg,#00C27A,#00916B)', color: '#fff' }}>
+                  style={{ background: 'linear-gradient(135deg,#00C27A,#00916B)', color: 'var(--accent-on-brand)' }}>
                   {user.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)}
                 </div>
                 <span className="text-sm font-semibold max-w-[100px] truncate" style={{ color: 'var(--text)' }}>{user.name}</span>

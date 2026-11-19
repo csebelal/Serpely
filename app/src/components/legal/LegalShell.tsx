@@ -111,8 +111,8 @@ const LEGAL_CSS = `
     background: var(--bg);
     color: var(--text);
     padding-bottom: 96px;
-    --legal-accent: #00A868;
-    --legal-accent-text: #006B44;
+    --legal-accent: #00C27A;
+    --legal-accent-text: #00754A;
     --legal-accent-soft: rgba(0,194,122,0.10);
     --legal-accent-line: rgba(0,194,122,0.28);
   }
@@ -210,7 +210,7 @@ const LEGAL_CSS = `
   }
   .legal-title em {
     font-style: normal;
-    background: linear-gradient(135deg, #00C27A 0%, #00A868 100%);
+    background: linear-gradient(135deg, #00C27A 0%, #00754A 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;

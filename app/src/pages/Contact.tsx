@@ -25,7 +25,7 @@ const channels = [
     value: 'hello@serpely.com',
     href: 'mailto:hello@serpely.com',
     badge: '< 24h reply',
-    color: '#00A868',
+    color: '#00754A',
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
@@ -62,7 +62,7 @@ const otherWays = [
   {
     title: 'Documentation',
     desc: 'Guides, API reference, and tutorials to get you up and running fast.',
-    href: '#',
+    href: '/integrations',
     color: '#6366f1',
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
@@ -73,7 +73,7 @@ const otherWays = [
   {
     title: 'Community Discord',
     desc: 'Join 2,000+ SEO professionals sharing tactics and getting help.',
-    href: '#',
+    href: 'https://discord.gg',
     color: '#5865F2',
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
@@ -84,8 +84,8 @@ const otherWays = [
   {
     title: 'System Status',
     desc: 'Real-time uptime monitoring, incidents, and maintenance windows.',
-    href: '#',
-    color: '#00A868',
+    href: '/faq',
+    color: '#00754A',
     status: true,
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
@@ -96,7 +96,7 @@ const otherWays = [
   {
     title: 'Book a Demo',
     desc: 'Schedule a 30-min live walkthrough with one of our SEO specialists.',
-    href: '#',
+    href: '/contact',
     color: '#f59e0b',
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
@@ -266,7 +266,7 @@ export function Contact() {
               <>
                 <div className="flex items-center justify-between mb-6">
                   <h2 className="font-black text-xl" style={{ letterSpacing: '-0.035em' }}>Send us a message</h2>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: 'rgba(0,194,122,0.1)', color: '#00A868', border: '1px solid rgba(0,194,122,0.2)' }}>
+                  <span className="badge-editorial">
                     We reply within 24h
                   </span>
                 </div>
@@ -282,7 +282,7 @@ export function Contact() {
                           padding: '7px 14px', borderRadius: 9, border: '1.5px solid',
                           borderColor: selectedTopic === t.id ? '#00C27A' : 'hsl(var(--border))',
                           background: selectedTopic === t.id ? 'rgba(0,194,122,0.09)' : 'var(--bg-subtle)',
-                          color: selectedTopic === t.id ? '#00A868' : 'var(--text-soft)',
+                          color: selectedTopic === t.id ? 'var(--accent-text)' : 'var(--text-soft)',
                           fontSize: 13, fontWeight: 600, cursor: 'pointer',
                           transition: 'all 0.15s', fontFamily: 'inherit',
                         }}>
@@ -372,19 +372,19 @@ export function Contact() {
                   width: 36, height: 36, borderRadius: 10, background: 'rgba(0,194,122,0.15)',
                   border: '1px solid rgba(0,194,122,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
-                  <svg viewBox="0 0 24 24" style={{ width: 18, height: 18, color: '#00A868' }} fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
+                  <svg viewBox="0 0 24 24" style={{ width: 18, height: 18, color: 'var(--accent-text)' }} fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
                     <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
                   </svg>
                 </div>
-                <span className="text-xs font-black uppercase" style={{ color: '#00A868', letterSpacing: '0.1em' }}>Live Demo</span>
+                <span className="badge-editorial uppercase">Live Demo</span>
               </div>
               <h3 className="font-black text-lg mb-2" style={{ letterSpacing: '-0.03em', lineHeight: 1.2 }}>See Serpely in action</h3>
               <p className="text-sm font-medium mb-5" style={{ color: 'var(--text-soft)', lineHeight: 1.6 }}>
                 30-minute walkthrough with a specialist. We'll show you exactly what Serpely can do for your site.
               </p>
-              <a href="#" className="btn-accent-s" style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+              <Link to="/contact" className="btn-accent-s" style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
                 Book a Free Demo →
-              </a>
+              </Link>
               <p className="text-center text-xs mt-3 font-medium" style={{ color: 'var(--text-faint)' }}>No commitment · Pick your time slot</p>
             </div>
 
@@ -522,7 +522,7 @@ export function Contact() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                   <h3 className="font-black text-sm" style={{ color: 'var(--text)', letterSpacing: '-0.02em', margin: 0 }}>{w.title}</h3>
                   {'status' in w && w.status && (
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 9, fontWeight: 800, color: '#00A868', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 9, fontWeight: 800, color: 'var(--accent-text)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                       <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#00C27A', animation: 'pulse 2s infinite' }} />
                       All systems up
                     </span>

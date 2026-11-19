@@ -145,7 +145,7 @@ export function Footer() {
         <div className="border-t pt-8 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ borderColor: 'hsl(var(--border))' }}>
           <p className="font-medium flex flex-wrap items-center gap-1.5" style={{ fontSize: 13.5, color: 'var(--text-soft)' }}>
             © 2026 CieloOps Inc. All rights reserved. Serpely™ is a product of{' '}
-            <a href="#" className="inline-flex items-center">
+            <a href="https://cieloops.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center" aria-label="CieloOps Inc.">
               <img
                 src={isDark ? '/cielo-ops-logo.png' : '/cielo-ops-logo-light.png'}
                 alt="CieloOps"

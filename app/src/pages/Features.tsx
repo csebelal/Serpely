@@ -104,52 +104,52 @@ function FeatureVisual({ feature, idx }: { feature: { tag: string; visual: Featu
   const isBacklink = idx === 3;
 
   return (
-    <div style={{ borderRadius: 18, overflow: 'hidden', border: '1px solid hsl(var(--border))', background: 'var(--card-bg)', boxShadow: '0 8px 40px rgba(0,0,0,0.07)' }}>
+    <div className="card-editorial overflow-hidden shadow-lg">
       {/* mock top bar */}
       <div className="flex items-center gap-2 px-4 py-3" style={{ background: 'var(--bg-subtle)', borderBottom: '1px solid hsl(var(--border))' }}>
         <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
         <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
         <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#00C27A' }} />
-        <span className="ml-3 text-[11px] font-bold" style={{ color: 'var(--text-faint)', letterSpacing: '0.04em' }}>{feature.tag}</span>
+        <span className="ml-3 text-[11px] font-bold font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.04em' }}>{feature.tag}</span>
         <div className="ml-auto flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#00C27A' }} />
-          <span className="text-[10px] font-bold" style={{ color: '#00C27A' }}>LIVE</span>
+          <span className="text-[10px] font-bold font-mono tracking-wider" style={{ color: 'var(--accent-text)' }}>LIVE</span>
         </div>
       </div>
 
       <div className="p-5 flex flex-col gap-2.5">
         {/* header row */}
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[11px] font-black uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>
+          <span className="text-[11px] font-black uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>
             {isRank ? 'Keyword Rankings' : isAudit ? 'Site Health Scores' : isBacklink ? 'Backlink Feed' : 'Keyword Opportunities'}
           </span>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.12)', color: '#00A868' }}>
+          <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.12)', color: 'var(--accent-text)' }}>
             {isRank ? 'Updated 2m ago' : isAudit ? 'Scan complete' : isBacklink ? '4 new today' : '12 gaps found'}
           </span>
         </div>
 
         {feature.visual.map((row, i) => (
-          <div key={i} className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl" style={{ background: 'var(--bg-subtle)', border: '1px solid hsl(var(--border))' }}>
+          <div key={i} className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl transition-colors hover:border-[#00C27A]/30" style={{ background: 'var(--bg-subtle)', border: '1px solid hsl(var(--border))' }}>
             <span className="font-mono text-[12px] font-semibold truncate flex-1" style={{ color: 'var(--text-soft)' }}>{row.label}</span>
             {isRank && (
               <>
-                <span className="font-black text-[13px]" style={{ color: 'var(--text)' }}>{row.pos}</span>
-                <span className="font-bold text-[11px] px-1.5 py-0.5 rounded-md" style={{ background: row.up === 'true' ? 'rgba(0,194,122,0.12)' : 'rgba(239,68,68,0.1)', color: row.up === 'true' ? '#00A868' : '#ef4444' }}>{row.delta}</span>
+                <span className="font-mono font-black text-[13px]" style={{ color: 'var(--text)' }}>{row.pos}</span>
+                <span className="font-mono font-bold text-[11px] px-1.5 py-0.5 rounded-md" style={{ background: row.up === 'true' ? 'rgba(0,194,122,0.12)' : 'rgba(239,68,68,0.1)', color: row.up === 'true' ? 'var(--accent-text)' : '#ef4444' }}>{row.delta}</span>
               </>
             )}
             {isAudit && (
-              <span className="font-black text-[13px] px-2 py-0.5 rounded-lg" style={{ background: row.status === 'good' ? 'rgba(0,194,122,0.12)' : 'rgba(245,158,11,0.12)', color: row.status === 'good' ? '#00A868' : '#d97706' }}>{row.score}</span>
+              <span className="font-mono font-black text-[13px] px-2 py-0.5 rounded-lg" style={{ background: row.status === 'good' ? 'rgba(0,194,122,0.12)' : 'rgba(245,158,11,0.12)', color: row.status === 'good' ? 'var(--accent-text)' : '#d97706' }}>{row.score}</span>
             )}
             {isBacklink && (
               <>
-                <span className="text-[11px] font-bold" style={{ color: 'var(--text-faint)' }}>{row.da}</span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full" style={{ background: row.type === 'New' ? 'rgba(0,194,122,0.12)' : 'rgba(239,68,68,0.1)', color: row.type === 'New' ? '#00A868' : '#ef4444' }}>{row.type}</span>
+                <span className="font-mono text-[11px] font-bold" style={{ color: 'var(--text-faint)' }}>{row.da}</span>
+                <span className="font-mono text-[10px] font-black px-2 py-0.5 rounded-full" style={{ background: row.type === 'New' ? 'rgba(0,194,122,0.12)' : 'rgba(239,68,68,0.1)', color: row.type === 'New' ? 'var(--accent-text)' : '#ef4444' }}>{row.type}</span>
               </>
             )}
             {!isRank && !isAudit && !isBacklink && (
               <>
-                <span className="text-[11px] font-bold" style={{ color: 'var(--text-faint)' }}>{row.vol}</span>
-                <span className="text-[11px] font-black px-2 py-0.5 rounded-lg" style={{ background: 'rgba(0,194,122,0.1)', color: '#00A868' }}>KD {row.diff}</span>
+                <span className="font-mono text-[11px] font-bold" style={{ color: 'var(--text-faint)' }}>{row.vol}</span>
+                <span className="font-mono text-[11px] font-black px-2 py-0.5 rounded-lg" style={{ background: 'rgba(0,194,122,0.1)', color: 'var(--accent-text)' }}>KD {row.diff}</span>
               </>
             )}
           </div>
@@ -319,7 +319,7 @@ export function Features() {
                       <path d={f.iconPath} />
                     </svg>
                   </div>
-                  <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full" style={{ background: 'rgba(0,194,122,0.1)', color: '#00A868', letterSpacing: '0.1em', border: '1px solid rgba(0,194,122,0.2)' }}>
+                  <span className="badge-editorial uppercase">
                     {f.tag}
                   </span>
                 </div>
@@ -367,25 +367,7 @@ export function Features() {
             {addWithMeta.map((f, i) => (
               <div
                 key={i}
-                className="feat-add-card"
-                style={{
-                  borderRadius: 16,
-                  padding: '22px 20px',
-                  background: 'var(--card-bg)',
-                  border: '1px solid hsl(var(--border))',
-                  boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                  e.currentTarget.style.boxShadow = '0 12px 36px rgba(0,194,122,0.10), 0 4px 12px rgba(0,0,0,0.05)';
-                  e.currentTarget.style.borderColor = 'rgba(0,194,122,0.35)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.04)';
-                  e.currentTarget.style.borderColor = 'hsl(var(--border))';
-                }}
+                className="feat-add-card card-editorial p-5 flex flex-col"
               >
                 <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-4" style={{ background: 'linear-gradient(135deg,rgba(0,194,122,0.14),rgba(0,194,122,0.04))', border: '1px solid rgba(0,194,122,0.22)' }}>
                   <svg viewBox="0 0 24 24" className="w-4.5 h-4.5" style={{ width: 18, height: 18 }} fill="none" stroke="#00C27A" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">

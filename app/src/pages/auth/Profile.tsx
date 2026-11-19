@@ -12,7 +12,7 @@ import { VerifyEmailBanner } from '../../components/VerifyEmailBanner';
 import { useSEOMeta } from '@/hooks/useSEOMeta';
 
 const PLAN_LABELS: Record<string, string> = { starter: 'Starter', pro: 'Professional', business: 'Business' };
-const PLAN_COLORS: Record<string, string> = { starter: '#64748b', pro: '#00A868', business: '#7c3aed' };
+const PLAN_COLORS: Record<string, string> = { starter: '#64748b', pro: '#00754A', business: '#7c3aed' };
 const PLAN_LIMITS: Record<string, { keywords: number; websites: number }> = {
   starter:  { keywords: 100,  websites: 1 },
   pro:      { keywords: 1000, websites: 5 },
@@ -21,8 +21,8 @@ const PLAN_LIMITS: Record<string, { keywords: number; websites: number }> = {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="card p-7 mb-5">
-      <h2 className="text-xs font-bold uppercase mb-5" style={{ color: 'var(--text-soft)', letterSpacing: '0.08em' }}>{title}</h2>
+    <div className="card-editorial p-7 sm:p-8 mb-6 shadow-sm">
+      <h2 className="text-xs font-bold uppercase mb-5 font-mono" style={{ color: 'var(--text-soft)', letterSpacing: '0.08em' }}>{title}</h2>
       {children}
     </div>
   );
@@ -53,20 +53,12 @@ function InputField({ label, value, onChange, type = 'text', placeholder = '', r
 }) {
   return (
     <div>
-      <label className="block text-xs font-bold uppercase mb-1.5" style={{ color: 'var(--text-soft)', letterSpacing: '0.06em' }}>{label}</label>
+      <label className="block text-xs font-bold uppercase mb-1.5 font-mono" style={{ color: 'var(--text-soft)', letterSpacing: '0.06em' }}>{label}</label>
       <input
         type={type} value={value} readOnly={readOnly}
         onChange={e => onChange?.(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-xl px-4 py-3 text-sm font-medium outline-none transition-all"
-        style={{
-          background: readOnly ? 'var(--bg-subtle)' : 'var(--bg-subtle)',
-          border: '1px solid hsl(var(--border))',
-          color: readOnly ? 'var(--text-faint)' : 'var(--text)',
-          cursor: readOnly ? 'default' : 'text',
-        }}
-        onFocus={e => { if (!readOnly) e.target.style.borderColor = '#00C27A'; }}
-        onBlur={e => { e.target.style.borderColor = 'hsl(var(--border))'; }}
+        className={`w-full input-editorial ${readOnly ? 'cursor-default opacity-80' : ''}`}
       />
     </div>
   );
@@ -391,7 +383,7 @@ export function Profile() {
             <button onClick={handleWebSave} disabled={webSaving} className="btn-accent-s" style={{ fontSize: 13, padding: '8px 16px' }}>
               {webSaving ? 'Saving…' : 'Save Websites'}
             </button>
-            {webMsg && <span className="text-sm font-medium" style={{ color: webMsg.startsWith('✓') ? '#00A868' : '#ef4444' }}>{webMsg}</span>}
+            {webMsg && <span className="text-sm font-medium" style={{ color: webMsg.startsWith('✓') ? 'var(--accent-text)' : '#ef4444' }}>{webMsg}</span>}
           </div>
         </Card>
 
@@ -448,9 +440,9 @@ export function Profile() {
               )}
             </div>
           )}
-          {gMsg && <div className="text-sm font-medium mt-3" style={{ color: gMsg.startsWith('✓') ? '#00A868' : '#ef4444' }}>{gMsg}</div>}
+          {gMsg && <div className="text-sm font-medium mt-3" style={{ color: gMsg.startsWith('✓') ? 'var(--accent-text)' : '#ef4444' }}>{gMsg}</div>}
           {gStatus?.connected && (
-            <a href="/dashboard" className="inline-block text-sm font-bold mt-3" style={{ color: '#00A868', textDecoration: 'none' }}>
+            <a href="/dashboard" className="inline-block text-sm font-bold mt-3" style={{ color: 'var(--accent-text)', textDecoration: 'none' }}>
               Open full search dashboard →
             </a>
           )}
@@ -468,7 +460,7 @@ export function Profile() {
             checked={notifs.auditAlerts} onChange={v => handleNotifToggle('auditAlerts', v)} />
           <div className="mt-3 h-4 flex items-center">
             {notifSaving && <span className="text-xs font-medium" style={{ color: 'var(--text-faint)' }}>Saving…</span>}
-            {notifMsg && !notifSaving && <span className="text-xs font-medium" style={{ color: '#00A868' }}>{notifMsg}</span>}
+            {notifMsg && !notifSaving && <span className="text-xs font-medium" style={{ color: 'var(--accent-text)' }}>{notifMsg}</span>}
           </div>
         </Card>
 
@@ -496,7 +488,7 @@ export function Profile() {
                     {apiKeyVisible ? 'Hide' : 'Show'}
                   </button>
                   <button onClick={copyApiKey} className="px-3 rounded-xl text-xs font-bold transition-colors"
-                    style={{ background: apiKeyCopied ? '#00C27A' : 'var(--bg-subtle)', border: '1px solid hsl(var(--border))', color: apiKeyCopied ? '#fff' : 'var(--text-soft)', cursor: 'pointer' }}>
+                    style={{ background: apiKeyCopied ? '#00C27A' : 'var(--bg-subtle)', border: '1px solid hsl(var(--border))', color: apiKeyCopied ? 'var(--accent-on-brand)' : 'var(--text-soft)', cursor: 'pointer' }}>
                     {apiKeyCopied ? '✓ Copied' : 'Copy'}
                   </button>
                 </div>
@@ -509,7 +501,7 @@ export function Profile() {
                   style={{ background: 'var(--bg-subtle)', border: '1px solid hsl(var(--border))', color: 'var(--text-soft)', cursor: 'pointer' }}>
                   {apiKeyGenerating ? 'Generating…' : apiKey ? 'Regenerate Key' : 'Generate API Key'}
                 </button>
-                {apiKeyMsg && <span className="text-sm font-medium" style={{ color: apiKeyMsg.startsWith('✓') ? '#00A868' : '#ef4444' }}>{apiKeyMsg}</span>}
+                {apiKeyMsg && <span className="text-sm font-medium" style={{ color: apiKeyMsg.startsWith('✓') ? 'var(--accent-text)' : '#ef4444' }}>{apiKeyMsg}</span>}
               </div>
             </>
           )}
@@ -520,7 +512,7 @@ export function Profile() {
           <form onSubmit={handleNameSave} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <InputField label="Full Name" value={name} onChange={setName} placeholder="Your name" />
             <InputField label="Email" value={user.email} readOnly />
-            {nameMsg && <p className="text-sm font-medium" style={{ color: nameMsg.startsWith('✓') ? '#00A868' : '#ef4444' }}>{nameMsg}</p>}
+            {nameMsg && <p className="text-sm font-medium" style={{ color: nameMsg.startsWith('✓') ? 'var(--accent-text)' : '#ef4444' }}>{nameMsg}</p>}
             <button type="submit" disabled={nameSaving} className="btn-accent-s" style={{ alignSelf: 'flex-start' }}>
               {nameSaving ? 'Saving…' : 'Save Changes'}
             </button>
@@ -533,7 +525,7 @@ export function Profile() {
             <InputField label="Current Password" value={pwForm.current} onChange={v => setPwForm(f => ({ ...f, current: v }))} type="password" />
             <InputField label="New Password" value={pwForm.newPw} onChange={v => setPwForm(f => ({ ...f, newPw: v }))} type="password" placeholder="Min 8 characters" />
             <InputField label="Confirm New Password" value={pwForm.confirm} onChange={v => setPwForm(f => ({ ...f, confirm: v }))} type="password" />
-            {pwMsg && <p className="text-sm font-medium" style={{ color: pwMsg.startsWith('✓') ? '#00A868' : '#ef4444' }}>{pwMsg}</p>}
+            {pwMsg && <p className="text-sm font-medium" style={{ color: pwMsg.startsWith('✓') ? 'var(--accent-text)' : '#ef4444' }}>{pwMsg}</p>}
             <button type="submit" disabled={pwSaving} className="btn-accent-s" style={{ alignSelf: 'flex-start' }}>
               {pwSaving ? 'Updating…' : 'Update Password'}
             </button>

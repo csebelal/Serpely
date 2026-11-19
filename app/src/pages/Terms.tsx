@@ -95,7 +95,7 @@ export function Terms() {
         <div className="max-w-5xl mx-auto grid sm:grid-cols-3 gap-4">
           {HIGHLIGHTS.map(h => (
             <div key={h.title} className="card-s p-5 flex gap-3.5 items-start">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#00C27A15', border: '1px solid #00C27A30', color: '#00A868' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#00C27A15', border: '1px solid #00C27A30', color: 'var(--accent-text)' }}>
                 <h.Icon className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
@@ -121,7 +121,7 @@ export function Terms() {
                     style={{
                       display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left',
                       padding: '7px 10px', borderRadius: 10, fontSize: 13, fontWeight: isActive ? 800 : 500,
-                      color: isActive ? '#00A868' : 'var(--text-soft)',
+                      color: isActive ? 'var(--accent-text)' : 'var(--text-soft)',
                       background: isActive ? '#00C27A12' : 'transparent',
                       border: isActive ? '1px solid #00C27A25' : '1px solid transparent',
                       cursor: 'pointer', transition: 'all 0.15s',
@@ -135,7 +135,7 @@ export function Terms() {
             </nav>
             <div className="mt-4 pt-4 px-2" style={{ borderTop: '1px solid hsl(var(--border))' }}>
               <p className="text-xs mb-2" style={{ color: 'var(--text-soft)' }}>Legal questions?</p>
-              <a href="mailto:legal@serpely.com" className="text-[13px] font-bold" style={{ color: '#00A868' }}>legal@serpely.com →</a>
+              <a href="mailto:legal@serpely.com" className="text-[13px] font-bold" style={{ color: 'var(--accent-text)' }}>legal@serpely.com →</a>
             </div>
           </div>
         </aside>
@@ -149,7 +149,7 @@ export function Terms() {
                 flexShrink: 0, fontSize: 12.5, fontWeight: 700, padding: '7px 13px', borderRadius: 999,
                 background: active === s.id ? '#00C27A15' : 'var(--card-bg)',
                 border: active === s.id ? '1px solid #00C27A40' : '1px solid hsl(var(--border))',
-                color: active === s.id ? '#00A868' : 'var(--text-soft)', cursor: 'pointer',
+                color: active === s.id ? 'var(--accent-text)' : 'var(--text-soft)', cursor: 'pointer',
               }}
             >
               {s.title}
@@ -261,7 +261,7 @@ export function Terms() {
           </Section>
 
           <Section id="privacy" num="08" title="Data and Privacy">
-            <p style={{ marginBottom: 0 }}>Your use of the Platform is subject to our <Link to="/privacy" style={{ color: '#00A868', fontWeight: 700 }}>Privacy Policy</Link>, which is incorporated into these Terms by reference. The Privacy Policy describes how we collect, use, store, and share your data, including SEO metrics, website analytics, keyword data, and account information. By using the Platform, you consent to the data practices described in the Privacy Policy.</p>
+            <p style={{ marginBottom: 0 }}>Your use of the Platform is subject to our <Link to="/privacy" className="link-accent-s">Privacy Policy</Link>, which is incorporated into these Terms by reference. The Privacy Policy describes how we collect, use, store, and share your data, including SEO metrics, website analytics, keyword data, and account information. By using the Platform, you consent to the data practices described in the Privacy Policy.</p>
           </Section>
 
           <Section id="confidentiality" num="09" title="Confidentiality">
@@ -344,7 +344,7 @@ function Section({ id, num, title, children, last, first }: { id: string; num: s
   return (
     <section id={id} className={`privacy-section${first ? ' first' : ''}`} style={{ marginBottom: last ? 0 : 8 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-        <span style={{ fontSize: 12, fontWeight: 900, padding: '4px 10px', borderRadius: 999, background: '#00C27A15', color: '#00A868', border: '1px solid #00C27A30', letterSpacing: '0.06em' }}>{num}</span>
+        <span className="badge-editorial font-mono">{num}</span>
         <h2 style={{ fontSize: 21, fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', margin: 0 }}>{title}</h2>
       </div>
       <div>{children}</div>

@@ -16,6 +16,10 @@ export interface IPricingPlan extends Document {
   isFeatured: boolean;
   ctaLabel: string;
   order: number;
+  isCustom?: boolean;
+  customPrice?: string;
+  customBilling?: string;
+  ctaHref?: string;
 }
 
 const PricingPlanSchema = new Schema<IPricingPlan>({
@@ -29,6 +33,10 @@ const PricingPlanSchema = new Schema<IPricingPlan>({
   isFeatured: { type: Boolean, default: false },
   ctaLabel: { type: String, default: 'Get Started' },
   order: { type: Number, default: 0 },
+  isCustom: { type: Boolean, default: false },
+  customPrice: { type: String, default: '' },
+  customBilling: { type: String, default: '' },
+  ctaHref: { type: String, default: '' },
 });
 
 export default mongoose.model<IPricingPlan>('PricingPlan', PricingPlanSchema);

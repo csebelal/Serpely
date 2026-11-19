@@ -134,7 +134,7 @@ export function CoreFeaturesSection() {
                     </span>
                   ))}
                 </div>
-                <a href="#" className="mt-5 inline-flex items-center gap-1.5 accent-text text-sm font-bold">Explore →</a>
+                <a href="/features" className="mt-5 inline-flex items-center gap-1.5 accent-text text-sm font-bold">Explore →</a>
               </GlowCard>
             </TiltCard>
           </Reveal>
@@ -161,7 +161,7 @@ export function CoreFeaturesSection() {
                     ))}
                   </div>
                 </div>
-                <a href="#" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
+                <a href="/features" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
               </GlowCard>
             </TiltCard>
           </Reveal>
@@ -180,7 +180,7 @@ export function CoreFeaturesSection() {
                   <h3 className="font-extrabold text-base mb-2" style={{ color: 'var(--text)', letterSpacing: '-0.02em' }}>{cards[2]?.title}</h3>
                   <p className="text-[13px] leading-relaxed font-medium" style={{ color: 'var(--text-soft)' }}>{cards[2]?.desc}</p>
                 </div>
-                <a href="#" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
+                <a href="/features" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
               </GlowCard>
             </TiltCard>
           </Reveal>
@@ -218,7 +218,7 @@ export function CoreFeaturesSection() {
                     ))}
                   </div>
                 </div>
-                <a href="#" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
+                <a href="/features" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
               </GlowCard>
             </TiltCard>
           </Reveal>
@@ -251,7 +251,7 @@ export function CoreFeaturesSection() {
                   <h3 className="font-extrabold text-lg mb-2" style={{ color: 'var(--text)', letterSpacing: '-0.025em' }}>{cards[4]?.title}</h3>
                   <p className="text-[13.5px] leading-relaxed font-medium" style={{ color: 'var(--text-soft)' }}>{cards[4]?.desc}</p>
                 </div>
-                <a href="#" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
+                <a href="/features" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
               </GlowCard>
             </TiltCard>
           </Reveal>
@@ -267,7 +267,7 @@ export function CoreFeaturesSection() {
                   <h3 className="font-extrabold text-base mb-2" style={{ color: 'var(--text)', letterSpacing: '-0.02em' }}>{cards[5]?.title}</h3>
                   <p className="text-[13px] leading-relaxed font-medium" style={{ color: 'var(--text-soft)' }}>{cards[5]?.desc}</p>
                 </div>
-                <a href="#" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
+                <a href="/audit" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
               </GlowCard>
             </TiltCard>
           </Reveal>
@@ -283,7 +283,7 @@ export function CoreFeaturesSection() {
                   <h3 className="font-extrabold text-base mb-2" style={{ color: 'var(--text)', letterSpacing: '-0.02em' }}>{cards[6]?.title}</h3>
                   <p className="text-[13px] leading-relaxed font-medium" style={{ color: 'var(--text-soft)' }}>{cards[6]?.desc}</p>
                 </div>
-                <a href="#" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
+                <a href="/features" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
               </GlowCard>
             </TiltCard>
           </Reveal>
@@ -316,7 +316,7 @@ export function CoreFeaturesSection() {
                     ))}
                   </div>
                 </div>
-                <a href="#" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
+                <a href="/features" className="mt-4 inline-flex items-center gap-1 accent-text text-xs font-bold">Explore →</a>
               </GlowCard>
             </TiltCard>
           </Reveal>

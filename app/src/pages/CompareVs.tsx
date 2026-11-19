@@ -209,8 +209,8 @@ export function CompareVs() {
                     <th className="text-left py-5 px-6 font-bold text-xs uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em', width: '50%' }}>
                       Feature
                     </th>
-                    <th className="text-center py-5 px-6 font-black text-sm" style={{ background: 'linear-gradient(180deg,rgba(0,194,122,0.10),rgba(0,194,122,0.05))', color: '#00C27A', borderLeft: '1px solid rgba(0,194,122,0.2)', position: 'relative', minWidth: 130 }}>
-                      <span className="absolute top-2 left-1/2 -translate-x-1/2 text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: '#00C27A', color: '#0A0A0A', letterSpacing: '0.08em' }}>Us</span>
+                    <th className="text-center py-5 px-6 font-black text-sm" style={{ background: 'linear-gradient(180deg,rgba(0,194,122,0.10),rgba(0,194,122,0.05))', color: 'var(--accent-text)', borderLeft: '1px solid rgba(0,194,122,0.2)', position: 'relative', minWidth: 130 }}>
+                      <span className="absolute top-2 left-1/2 -translate-x-1/2 text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full font-mono" style={{ background: '#00C27A', color: 'var(--accent-on-brand)', letterSpacing: '0.08em' }}>Us</span>
                       <span style={{ display: 'block', marginTop: 14 }}>Serpely</span>
                     </th>
                     <th className="text-center py-5 px-6 font-black text-sm" style={{ color: 'var(--text-soft)', borderLeft: '1px solid hsl(var(--border))', minWidth: 130 }}>
@@ -223,15 +223,14 @@ export function CompareVs() {
                     <>
                       <tr key={`cat-${cat}`} style={{ background: 'var(--bg-subtle)' }}>
                         <td colSpan={3} className="px-6 py-2.5">
-                          <span className="text-[10px] font-black uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.14em' }}>{cat}</span>
+                          <span className="text-[10px] font-black uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.14em' }}>{cat}</span>
                         </td>
                       </tr>
                       {competitor.features.filter(f => f.category === cat).map((row, i) => (
                         <tr
                           key={`${cat}-${i}`}
-                          style={{ borderTop: '1px solid hsl(var(--border))', transition: 'background 0.15s' }}
-                          onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-subtle)'; }}
-                          onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}
+                          className="transition-colors hover:bg-[var(--bg-subtle)]"
+                          style={{ borderTop: '1px solid hsl(var(--border))' }}
                         >
                           <td className="py-3.5 px-6 font-medium text-sm" style={{ color: 'var(--text-soft)' }}>{row.name}</td>
                           <td className="py-3.5 px-6 text-center" style={{ background: 'rgba(0,194,122,0.04)', borderLeft: '1px solid rgba(0,194,122,0.15)' }}>
@@ -267,28 +266,10 @@ export function CompareVs() {
             {competitor.reasons.map((r, i) => (
               <div
                 key={i}
-                className="cvs-reason"
-                style={{
-                  borderRadius: 20,
-                  padding: '28px 24px',
-                  background: 'var(--card-bg)',
-                  border: i === 0 ? '1px solid rgba(0,194,122,0.4)' : '1px solid hsl(var(--border))',
-                  boxShadow: i === 0 ? '0 0 0 1px rgba(0,194,122,0.15), 0 16px 48px rgba(0,194,122,0.08)' : '0 2px 12px rgba(0,0,0,0.04)',
-                  transition: 'transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-5px)';
-                  e.currentTarget.style.boxShadow = '0 20px 56px rgba(0,194,122,0.12), 0 4px 16px rgba(0,0,0,0.06)';
-                  e.currentTarget.style.borderColor = 'rgba(0,194,122,0.45)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = i === 0 ? '0 0 0 1px rgba(0,194,122,0.15), 0 16px 48px rgba(0,194,122,0.08)' : '0 2px 12px rgba(0,0,0,0.04)';
-                  e.currentTarget.style.borderColor = i === 0 ? 'rgba(0,194,122,0.4)' : 'hsl(var(--border))';
-                }}
+                className={`cvs-reason p-7 flex flex-col ${i === 0 ? 'card-accent-s' : 'card-editorial'}`}
               >
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center mb-4" style={{ background: 'linear-gradient(135deg,rgba(0,194,122,0.16),rgba(0,194,122,0.04))', border: '1px solid rgba(0,194,122,0.28)' }}>
-                  <span className="font-black text-sm" style={{ color: '#00C27A' }}>{i + 1}</span>
+                  <span className="font-black text-sm font-mono" style={{ color: 'var(--accent-text)' }}>{i + 1}</span>
                 </div>
                 <h3 className="font-black text-base mb-2.5" style={{ color: 'var(--text)', letterSpacing: '-0.02em', lineHeight: 1.35 }}>{r.title}</h3>
                 <p className="font-medium leading-relaxed" style={{ fontSize: 14, color: 'var(--text-soft)' }}>{r.body}</p>
@@ -314,14 +295,14 @@ export function CompareVs() {
             </p>
           </div>
           <div
-            style={{ borderRadius: 20, border: '1px solid hsl(var(--border))', background: 'var(--card-bg)', overflow: 'hidden', boxShadow: '0 4px 24px rgba(0,0,0,0.05)' }}
+            className="card-editorial overflow-hidden shadow-sm"
           >
             <div className="overflow-x-auto" style={{ WebkitOverflowScrolling: 'touch' }}>
               <table className="w-full" style={{ minWidth: 400, borderCollapse: 'collapse' }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid hsl(var(--border))' }}>
                     <th className="text-left py-4 px-6 font-bold text-xs uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em', width: '40%' }} />
-                    <th className="text-center py-4 px-6 font-black text-sm" style={{ background: 'linear-gradient(180deg,rgba(0,194,122,0.10),rgba(0,194,122,0.05))', color: '#00C27A', borderLeft: '1px solid rgba(0,194,122,0.2)' }}>
+                    <th className="text-center py-4 px-6 font-black text-sm" style={{ background: 'linear-gradient(180deg,rgba(0,194,122,0.10),rgba(0,194,122,0.05))', color: 'var(--accent-text)', borderLeft: '1px solid rgba(0,194,122,0.2)' }}>
                       Serpely
                     </th>
                     <th className="text-center py-4 px-6 font-black text-sm" style={{ color: 'var(--text-soft)', borderLeft: '1px solid hsl(var(--border))' }}>
@@ -333,15 +314,14 @@ export function CompareVs() {
                   {competitor.pricingRows.map((row, i) => (
                     <tr
                       key={i}
-                      style={{ borderTop: '1px solid hsl(var(--border))', transition: 'background 0.15s' }}
-                      onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-subtle)'; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}
+                      className="transition-colors hover:bg-[var(--bg-subtle)]"
+                      style={{ borderTop: '1px solid hsl(var(--border))' }}
                     >
                       <td className="py-3.5 px-6 font-semibold text-sm" style={{ color: 'var(--text-soft)' }}>{row.label}</td>
-                      <td className="py-3.5 px-6 text-center font-semibold text-sm" style={{ background: 'rgba(0,194,122,0.04)', borderLeft: '1px solid rgba(0,194,122,0.15)', color: '#00C27A' }}>
+                      <td className="py-3.5 px-6 text-center font-semibold text-sm font-mono" style={{ background: 'rgba(0,194,122,0.04)', borderLeft: '1px solid rgba(0,194,122,0.15)', color: 'var(--accent-text)' }}>
                         {row.serpely}
                       </td>
-                      <td className="py-3.5 px-6 text-center font-medium text-sm" style={{ borderLeft: '1px solid hsl(var(--border))', color: 'var(--text-soft)' }}>
+                      <td className="py-3.5 px-6 text-center font-medium text-sm font-mono" style={{ borderLeft: '1px solid hsl(var(--border))', color: 'var(--text-soft)' }}>
                         {row.competitor}
                       </td>
                     </tr>

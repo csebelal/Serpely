@@ -97,16 +97,16 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
   });
 
   return (
-    <div style={{ borderRadius: 18, overflow: 'hidden', border: '1px solid hsl(var(--border))', background: 'var(--card-bg)', boxShadow: '0 8px 40px rgba(0,0,0,0.07)' }}>
+    <div className="card-editorial overflow-hidden shadow-lg">
       {/* Mock top bar */}
       <div className="flex items-center gap-2 px-4 py-3" style={{ background: 'var(--bg-subtle)', borderBottom: '1px solid hsl(var(--border))' }}>
         <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
         <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
         <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#00C27A' }} />
-        <span className="ml-3 text-[11px] font-bold" style={{ color: 'var(--text-faint)' }}>app.serpely.io / {step.tag.toLowerCase()}</span>
+        <span className="ml-3 text-[11px] font-bold font-mono" style={{ color: 'var(--text-faint)' }}>app.serpely.io / {step.tag.toLowerCase()}</span>
         <div className="ml-auto flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#00C27A' }} />
-          <span className="text-[10px] font-bold" style={{ color: '#00C27A' }}>LIVE</span>
+          <span className="text-[10px] font-bold font-mono tracking-wider" style={{ color: 'var(--accent-text)' }}>LIVE</span>
         </div>
       </div>
 
@@ -115,7 +115,7 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
         {/* Step 1 — Connect */}
         {isConnect && (
           <div className="flex flex-col gap-3">
-            <div className="text-[11px] font-black uppercase mb-1" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>Connected Integrations</div>
+            <div className="text-[11px] font-black uppercase mb-1 font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>Connected Integrations</div>
             {[
               { name: 'Google Search Console', status: 'Connected', ok: true },
               { name: 'Google Analytics 4',    status: 'Connected', ok: true },
@@ -124,15 +124,15 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
             ].map((r, i) => (
               <div key={i} className="vis-row flex items-center justify-between px-3 py-2.5 rounded-xl" style={rowStyle(i)}>
                 <div className="flex items-center gap-2.5">
-                  <div className="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-black" style={{ background: 'rgba(0,194,122,0.1)', color: '#00A868' }}>{r.name[0]}</div>
+                  <div className="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-black font-mono" style={{ background: 'rgba(0,194,122,0.1)', color: 'var(--accent-text)' }}>{r.name[0]}</div>
                   <span className="font-medium text-[13px]" style={{ color: 'var(--text-soft)' }}>{r.name}</span>
                 </div>
-                <span className="text-[11px] font-black" style={{ color: r.ok ? '#00A868' : '#d97706' }}>{r.status}</span>
+                <span className="text-[11px] font-black font-mono" style={{ color: r.ok ? 'var(--accent-text)' : '#d97706' }}>{r.status}</span>
               </div>
             ))}
             <div className="vis-row mt-1 rounded-xl p-3 flex items-center gap-3" style={{ background: 'rgba(0,194,122,0.07)', border: '1px solid rgba(0,194,122,0.2)', transition: 'none' }}>
-              <svg viewBox="0 0 24 24" style={{ width: 16, height: 16, flexShrink: 0 }} fill="none" stroke="#00A868" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
-              <span className="text-[12px] font-bold" style={{ color: '#00A868' }}>3 sources connected · Scan in progress</span>
+              <svg viewBox="0 0 24 24" style={{ width: 16, height: 16, flexShrink: 0 }} fill="none" stroke="var(--accent-text)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+              <span className="text-[12px] font-bold" style={{ color: 'var(--accent-text)' }}>3 sources connected · Scan in progress</span>
             </div>
           </div>
         )}
@@ -141,8 +141,8 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
         {isRank && (
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[11px] font-black uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>Keyword Rankings</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.12)', color: '#00A868' }}>Updated 2m ago</span>
+              <span className="text-[11px] font-black uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>Keyword Rankings</span>
+              <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.12)', color: 'var(--accent-text)' }}>Updated 2m ago</span>
             </div>
             {[
               { kw: 'best crm software',    pos: '#1',  delta: '+3', up: true  },
@@ -153,10 +153,10 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
             ].map((r, i) => (
               <div key={i} className="vis-row flex items-center gap-3 px-3 py-2.5 rounded-xl" style={rowStyle(i)}>
                 <span className="font-mono text-[12px] font-semibold flex-1 truncate" style={{ color: 'var(--text-soft)' }}>{r.kw}</span>
-                <span className="font-black text-[13px]" style={{ color: 'var(--text)' }}>{r.pos}</span>
-                <span className="font-bold text-[11px] px-1.5 py-0.5 rounded-md" style={{
+                <span className="font-mono font-black text-[13px]" style={{ color: 'var(--text)' }}>{r.pos}</span>
+                <span className="font-mono font-bold text-[11px] px-1.5 py-0.5 rounded-md" style={{
                   background: r.up === true ? 'rgba(0,194,122,0.12)' : r.up === false ? 'rgba(239,68,68,0.1)' : 'var(--tag-bg)',
-                  color: r.up === true ? '#00A868' : r.up === false ? '#ef4444' : 'var(--text-faint)',
+                  color: r.up === true ? 'var(--accent-text)' : r.up === false ? '#ef4444' : 'var(--text-faint)',
                 }}>{r.delta}</span>
               </div>
             ))}
@@ -168,17 +168,17 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-2 gap-2.5 mb-1">
               <div className="vis-row rounded-xl p-3 text-center" style={{ background: 'var(--bg-subtle)', border: '1px solid hsl(var(--border))', transition: 'none' }}>
-                <div className="font-black" style={{ fontSize: 28, letterSpacing: '-0.04em', color: '#00A868' }}>
+                <div className="font-black font-mono" style={{ fontSize: 28, letterSpacing: '-0.04em', color: 'var(--accent-text)' }}>
                   <CountUp target={94} />
                 </div>
-                <div className="text-[10px] font-black uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>Health Score</div>
-                <div className="text-[11px] font-bold mt-0.5" style={{ color: '#00A868' }}>Excellent</div>
+                <div className="text-[10px] font-black uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>Health Score</div>
+                <div className="text-[11px] font-bold mt-0.5" style={{ color: 'var(--accent-text)' }}>Excellent</div>
               </div>
               <div className="vis-row rounded-xl p-3 text-center" style={{ background: 'var(--bg-subtle)', border: '1px solid hsl(var(--border))', transition: 'none' }}>
-                <div className="font-black" style={{ fontSize: 28, letterSpacing: '-0.04em', color: '#d97706' }}>
+                <div className="font-black font-mono" style={{ fontSize: 28, letterSpacing: '-0.04em', color: '#d97706' }}>
                   <CountUp target={3} />
                 </div>
-                <div className="text-[10px] font-black uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>Issues Found</div>
+                <div className="text-[10px] font-black uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>Issues Found</div>
                 <div className="text-[11px] font-bold mt-0.5" style={{ color: '#d97706' }}>Minor</div>
               </div>
             </div>
@@ -190,7 +190,7 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
             ].map((r, i) => (
               <div key={i} className="vis-row flex items-center justify-between px-3 py-2.5 rounded-xl" style={rowStyle(i)}>
                 <span className="font-medium text-[13px]" style={{ color: 'var(--text-soft)' }}>{r.label}</span>
-                <span className="text-[11px] font-black px-2 py-0.5 rounded-lg" style={{ background: r.ok ? 'rgba(0,194,122,0.12)' : 'rgba(245,158,11,0.12)', color: r.ok ? '#00A868' : '#d97706' }}>{r.score}</span>
+                <span className="font-mono text-[11px] font-black px-2 py-0.5 rounded-lg" style={{ background: r.ok ? 'rgba(0,194,122,0.12)' : 'rgba(245,158,11,0.12)', color: r.ok ? 'var(--accent-text)' : '#d97706' }}>{r.score}</span>
               </div>
             ))}
           </div>
@@ -200,8 +200,8 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
         {isContent && (
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[11px] font-black uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>Content Priority Queue</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.12)', color: '#00A868' }}>4 actions</span>
+              <span className="text-[11px] font-black uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>Content Priority Queue</span>
+              <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.12)', color: 'var(--accent-text)' }}>4 actions</span>
             </div>
             {[
               { page: '/best-crm-software', geo: 42, action: 'Add FAQ schema',      priority: 'High' },
@@ -210,16 +210,16 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
               { page: '/crm-pricing',       geo: 78, action: 'Update pricing table', priority: 'Low'  },
               { page: '/crm-integrations',  geo: 82, action: 'Add schema markup',    priority: 'Low'  },
             ].map((r, i) => (
-              <div key={i} className="vis-row px-3 py-2.5 rounded-xl" style={rowStyle(i)}>
+              <div key={i} className="vis-row px-3.5 py-2.5 rounded-xl" style={rowStyle(i)}>
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-mono text-[11.5px] font-semibold truncate" style={{ color: '#00A868' }}>{r.page}</span>
-                  <span className="text-[10px] font-black px-1.5 py-0.5 rounded" style={{ background: r.priority === 'High' ? 'rgba(239,68,68,0.1)' : r.priority === 'Med' ? 'rgba(245,158,11,0.1)' : 'var(--tag-bg)', color: r.priority === 'High' ? '#ef4444' : r.priority === 'Med' ? '#d97706' : 'var(--text-faint)' }}>{r.priority}</span>
+                  <span className="font-mono text-[11.5px] font-semibold truncate" style={{ color: 'var(--accent-text)' }}>{r.page}</span>
+                  <span className="text-[10px] font-black font-mono px-1.5 py-0.5 rounded" style={{ background: r.priority === 'High' ? 'rgba(239,68,68,0.1)' : r.priority === 'Med' ? 'rgba(245,158,11,0.1)' : 'var(--tag-bg)', color: r.priority === 'High' ? '#ef4444' : r.priority === 'Med' ? '#d97706' : 'var(--text-faint)' }}>{r.priority}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="flex-1 h-1.5 rounded-full" style={{ background: 'hsl(var(--border))' }}>
                     <div className="h-full rounded-full" style={{ width: barAnimated ? `${r.geo}%` : '0%', background: r.geo < 60 ? '#ef4444' : r.geo < 75 ? '#d97706' : '#00C27A', transition: 'width 2s cubic-bezier(0.4,0,0.2,1)' }} />
                   </div>
-                  <span className="text-[10px] font-black" style={{ color: 'var(--text-faint)' }}>GEO <CountUp target={r.geo} from={20} /></span>
+                  <span className="text-[10px] font-black font-mono" style={{ color: 'var(--text-faint)' }}>GEO <CountUp target={r.geo} from={20} /></span>
                 </div>
               </div>
             ))}
@@ -231,30 +231,30 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
           <div className="flex flex-col gap-3">
             <div className="vis-row rounded-xl p-4" style={{ background: 'linear-gradient(135deg,rgba(0,194,122,0.08),rgba(0,168,104,0.04))', border: '1px solid rgba(0,194,122,0.2)', transition: 'none' }}>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-black uppercase" style={{ color: '#00A868', letterSpacing: '0.12em' }}>Monthly SEO Report</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.15)', color: '#00A868' }}>May 2025</span>
+                <span className="text-[11px] font-black uppercase font-mono" style={{ color: 'var(--accent-text)', letterSpacing: '0.12em' }}>Monthly SEO Report</span>
+                <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.15)', color: 'var(--accent-text)' }}>May 2025</span>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div className="text-center">
-                  <div className="font-black" style={{ fontSize: 17, letterSpacing: '-0.04em', color: 'var(--text)' }}>
+                  <div className="font-black font-mono" style={{ fontSize: 17, letterSpacing: '-0.04em', color: 'var(--text)' }}>
                     <CountUp target={18432} suffix="" />
                   </div>
-                  <div className="text-[9px] font-bold uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.08em' }}>Organic Clicks</div>
-                  <div className="text-[10px] font-black" style={{ color: '#00A868' }}>+12%</div>
+                  <div className="text-[9px] font-bold uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.08em' }}>Organic Clicks</div>
+                  <div className="text-[10px] font-black font-mono" style={{ color: 'var(--accent-text)' }}>+12%</div>
                 </div>
                 <div className="text-center">
-                  <div className="font-black" style={{ fontSize: 17, letterSpacing: '-0.04em', color: 'var(--text)' }}>
+                  <div className="font-black font-mono" style={{ fontSize: 17, letterSpacing: '-0.04em', color: 'var(--text)' }}>
                     <CountUp target={6.4} decimals={1} />
                   </div>
-                  <div className="text-[9px] font-bold uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.08em' }}>Avg Position</div>
-                  <div className="text-[10px] font-black" style={{ color: '#00A868' }}>↑2</div>
+                  <div className="text-[9px] font-bold uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.08em' }}>Avg Position</div>
+                  <div className="text-[10px] font-black font-mono" style={{ color: 'var(--accent-text)' }}>↑2</div>
                 </div>
                 <div className="text-center">
-                  <div className="font-black" style={{ fontSize: 17, letterSpacing: '-0.04em', color: 'var(--text)' }}>
+                  <div className="font-black font-mono" style={{ fontSize: 17, letterSpacing: '-0.04em', color: 'var(--text)' }}>
                     <CountUp target={78} />
                   </div>
-                  <div className="text-[9px] font-bold uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.08em' }}>GEO Score</div>
-                  <div className="text-[10px] font-black" style={{ color: '#00A868' }}>+4</div>
+                  <div className="text-[9px] font-bold uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.08em' }}>GEO Score</div>
+                  <div className="text-[10px] font-black font-mono" style={{ color: 'var(--accent-text)' }}>+4</div>
                 </div>
               </div>
             </div>
@@ -269,7 +269,7 @@ function StepVisual({ step, idx }: { step: typeof tourSteps[0]; idx: number }) {
                   <div className="font-bold text-[13px]" style={{ color: 'var(--text)' }}>{r.label}</div>
                   <div className="text-[11px] font-medium" style={{ color: 'var(--text-faint)' }}>{r.sub}</div>
                 </div>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.12)', color: '#00A868' }}>Ready</span>
+                <span className="text-[10px] font-black font-mono px-2 py-0.5 rounded-full" style={{ background: 'rgba(0,194,122,0.12)', color: 'var(--accent-text)' }}>Ready</span>
               </div>
             ))}
           </div>
@@ -389,7 +389,7 @@ export function ProductTour() {
                         <path d={step.iconPath} />
                       </svg>
                     </div>
-                    <span className="font-black text-[11px] uppercase px-3 py-1 rounded-full" style={{ background: 'rgba(0,194,122,0.1)', color: '#00A868', letterSpacing: '0.1em', border: '1px solid rgba(0,194,122,0.2)' }}>
+                    <span className="badge-editorial uppercase">
                       Step {step.num}
                     </span>
                   </div>

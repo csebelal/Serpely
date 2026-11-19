@@ -140,7 +140,7 @@ export function PreviewBlogPost() {
         .hero-title{font-size:clamp(20px,2.5vw,28px);font-weight:900;line-height:1.12;letter-spacing:-0.045em;color:var(--text);margin:0;}
         .hero-excerpt{font-size:13.5px;line-height:1.65;color:var(--text-soft);font-weight:500;margin:0;}
         .hero-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-        .hero-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#00C27A,#00A868);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#0A0A0A;flex-shrink:0;}
+        .hero-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#00C27A,#00754A);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#0A0A0A;flex-shrink:0;}
         .hero-meta-name{font-size:13px;font-weight:700;color:var(--text);}
         .hero-meta-sep{color:var(--text-faint);font-size:12px;}
         .hero-meta-date{font-size:12px;color:var(--text-faint);font-weight:500;}
@@ -179,7 +179,7 @@ export function PreviewBlogPost() {
         .article-body td{padding:10px 15px;font-size:13.5px;font-weight:500;color:var(--text-mid);border-bottom:1px solid var(--border-soft);vertical-align:top;background:var(--card-bg,#fff);}
 
         .author-card{border:1px solid hsl(var(--border));border-radius:14px;padding:16px 18px;margin:28px 0;display:flex;gap:13px;align-items:center;background:var(--card-bg);}
-        .author-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#00C27A 0%,#00A868 100%);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#0A0A0A;flex-shrink:0;}
+        .author-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#00C27A 0%,#00754A 100%);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#0A0A0A;flex-shrink:0;}
         .author-name{font-size:14px;font-weight:800;color:var(--text);margin-bottom:2px;}
         .author-role{font-size:12px;color:var(--text-faint);font-weight:500;}
 

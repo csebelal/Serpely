@@ -131,53 +131,30 @@ export function HowItWorks() {
             {steps.map((step, i) => (
               <div
                 key={i}
-                className="hiw-step-card group"
-                style={{
-                  borderRadius: 20,
-                  padding: '28px 28px 26px',
-                  background: 'var(--card-bg)',
-                  border: '1px solid hsl(var(--border))',
-                  boxShadow: '0 2px 12px rgba(0,0,0,0.04)',
-                  transition: 'transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease',
-                  cursor: 'default',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                  e.currentTarget.style.boxShadow = '0 16px 48px rgba(0,194,122,0.10), 0 4px 16px rgba(0,0,0,0.06)';
-                  e.currentTarget.style.borderColor = 'rgba(0,194,122,0.35)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 2px 12px rgba(0,0,0,0.04)';
-                  e.currentTarget.style.borderColor = 'hsl(var(--border))';
-                }}
+                className="hiw-step-card card-editorial p-7 sm:p-8 flex flex-col justify-between group"
               >
-                <div className="flex items-start justify-between mb-5">
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{
-                      background: 'linear-gradient(135deg,rgba(0,194,122,0.14),rgba(0,194,122,0.04))',
-                      border: '1px solid rgba(0,194,122,0.25)',
-                    }}
-                  >
-                    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="#00C27A" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
-                      <path d={step.icon} />
-                    </svg>
+                <div>
+                  <div className="flex items-start justify-between mb-5">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                      style={{
+                        background: 'linear-gradient(135deg,rgba(0,194,122,0.14),rgba(0,194,122,0.04))',
+                        border: '1px solid rgba(0,194,122,0.25)',
+                      }}
+                    >
+                      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="#00C27A" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+                        <path d={step.icon} />
+                      </svg>
+                    </div>
+                    <span
+                      className="font-black font-mono transition-colors group-hover:text-[#00C27A]"
+                      style={{ fontSize: 34, lineHeight: 1, letterSpacing: '-0.06em', color: 'hsl(var(--border))', userSelect: 'none' }}
+                    >
+                      {step.num}
+                    </span>
                   </div>
-                  <span
-                    className="font-black"
-                    style={{ fontSize: 38, lineHeight: 1, letterSpacing: '-0.06em', color: 'hsl(var(--border))', userSelect: 'none', transition: 'color 0.2s' }}
-                    ref={el => {
-                      if (el) {
-                        el.closest('.hiw-step-card')?.addEventListener('mouseenter', () => { el.style.color = 'rgba(0,194,122,0.25)'; });
-                        el.closest('.hiw-step-card')?.addEventListener('mouseleave', () => { el.style.color = 'hsl(var(--border))'; });
-                      }
-                    }}
-                  >
-                    {step.num}
-                  </span>
+                  <h3 className="font-black text-lg mb-2.5" style={{ color: 'var(--text)', letterSpacing: '-0.025em' }}>{step.title}</h3>
                 </div>
-                <h3 className="font-black text-lg mb-2.5" style={{ color: 'var(--text)', letterSpacing: '-0.025em' }}>{step.title}</h3>
                 <p className="font-medium leading-relaxed" style={{ fontSize: 14, color: 'var(--text-soft)' }}>{step.description}</p>
               </div>
             ))}
@@ -201,35 +178,18 @@ export function HowItWorks() {
             {benefits.map((b, i) => (
               <div
                 key={i}
-                className="hiw-stat-card"
-                style={{
-                  borderRadius: 20,
-                  padding: '28px 24px',
-                  background: 'var(--card-bg)',
-                  border: '1px solid hsl(var(--border))',
-                  boxShadow: '0 2px 12px rgba(0,0,0,0.04)',
-                  transition: 'transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease',
-                  textAlign: 'center',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                  e.currentTarget.style.boxShadow = '0 16px 40px rgba(0,194,122,0.10), 0 4px 16px rgba(0,0,0,0.06)';
-                  e.currentTarget.style.borderColor = 'rgba(0,194,122,0.3)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 2px 12px rgba(0,0,0,0.04)';
-                  e.currentTarget.style.borderColor = 'hsl(var(--border))';
-                }}
+                className="hiw-stat-card card-editorial p-7 text-center flex flex-col items-center justify-between"
               >
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-4" style={{ background: 'linear-gradient(135deg,rgba(0,194,122,0.14),rgba(0,194,122,0.04))', border: '1px solid rgba(0,194,122,0.25)' }}>
-                  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="#00C27A" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={b.icon} />
-                  </svg>
+                <div>
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-4" style={{ background: 'linear-gradient(135deg,rgba(0,194,122,0.14),rgba(0,194,122,0.04))', border: '1px solid rgba(0,194,122,0.25)' }}>
+                    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="#00C27A" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+                      <path d={b.icon} />
+                    </svg>
+                  </div>
+                  <p className="font-black mb-1 text-gradient font-mono" style={{ fontSize: 44, lineHeight: 1, letterSpacing: '-0.05em' }}>{b.stat}</p>
+                  <p className="text-[11px] font-bold uppercase font-mono mb-4" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>{b.label}</p>
+                  <h3 className="font-black text-base mb-2" style={{ color: 'var(--text)', letterSpacing: '-0.02em' }}>{b.title}</h3>
                 </div>
-                <p className="font-black mb-1 text-gradient" style={{ fontSize: 44, lineHeight: 1, letterSpacing: '-0.05em' }}>{b.stat}</p>
-                <p className="text-[11px] font-bold uppercase mb-4" style={{ color: 'var(--text-faint)', letterSpacing: '0.1em' }}>{b.label}</p>
-                <h3 className="font-black text-base mb-2" style={{ color: 'var(--text)', letterSpacing: '-0.02em' }}>{b.title}</h3>
                 <p className="font-medium leading-relaxed" style={{ fontSize: 13.5, color: 'var(--text-soft)' }}>{b.description}</p>
               </div>
             ))}

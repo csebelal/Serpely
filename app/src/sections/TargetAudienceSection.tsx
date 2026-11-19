@@ -133,7 +133,7 @@ export function TargetAudienceSection() {
                   <div className="icon-badge-s mb-5" style={accent ? { background: '#00C27A', color: '#0A0A0A', borderColor: '#00C27A', width: 44, height: 44 } : { width: 44, height: 44 }}>
                     {icon}
                   </div>
-                  <span className="text-[11px] uppercase font-bold" style={{ color: accent ? '#00A868' : 'var(--text-faint)', letterSpacing: '0.14em' }}>{card.label}</span>
+                  <span className="text-[11px] uppercase font-bold font-mono" style={{ color: accent ? 'var(--accent-text)' : 'var(--text-faint)', letterSpacing: '0.14em' }}>{card.label}</span>
                   <h3 className="font-black text-2xl mt-3 mb-5" style={{ fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1.1, color: 'var(--text)', whiteSpace: 'pre-line' }}>{card.title}</h3>
                   <div className="flex-1 space-y-3">
                     {card.items.map((item, itemIdx) => {

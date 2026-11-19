@@ -207,7 +207,7 @@ export function Users() {
                     <span style={{
                       display: 'inline-block', padding: '2px 8px', borderRadius: 5, fontSize: 11, fontWeight: 700,
                       background: log.success ? 'rgba(0,194,122,0.1)' : '#fef2f2',
-                      color: log.success ? '#00A868' : '#ef4444',
+                      color: log.success ? 'var(--accent-text)' : '#ef4444',
                     }}>
                       {log.success ? 'Success' : 'Failed'}
                     </span>

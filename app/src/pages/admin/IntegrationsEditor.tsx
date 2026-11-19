@@ -252,7 +252,7 @@ export function IntegrationsEditor() {
                         {item.abbr || '?'}
                       </div>
                       <span style={{ fontWeight: 700, fontSize: 13, color: '#0f172a' }}>{item.name || 'New Integration'}</span>
-                      {item.connected && <span style={{ fontSize: 10, fontWeight: 700, background: 'rgba(0,194,122,0.1)', color: '#00A868', padding: '2px 8px', borderRadius: 20, border: '1px solid rgba(0,194,122,0.2)' }}>Connected</span>}
+                      {item.connected && <span style={{ fontSize: 10, fontWeight: 700, background: 'rgba(0,194,122,0.1)', color: 'var(--accent-text)', padding: '2px 8px', borderRadius: 20, border: '1px solid rgba(0,194,122,0.2)' }}>Connected</span>}
                     </div>
                     <button style={s.btnDanger} onClick={() => removeItem(ci, ii)}>Remove</button>
                   </div>
@@ -291,7 +291,7 @@ export function IntegrationsEditor() {
                         onClick={() => updateItem(ci, ii, { connected: !item.connected })}
                         style={{ padding: '8px 14px', borderRadius: 8, border: 'none', fontWeight: 600, fontSize: 12, cursor: 'pointer',
                           background: item.connected ? 'rgba(0,194,122,0.12)' : '#f1f5f9',
-                          color: item.connected ? '#00A868' : '#64748b', whiteSpace: 'nowrap' }}>
+                          color: item.connected ? 'var(--accent-text)' : '#64748b', whiteSpace: 'nowrap' }}>
                         {item.connected ? '✓ Connected' : 'Not Connected'}
                       </button>
                     </div>

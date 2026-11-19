@@ -213,13 +213,13 @@ export function Compare() {
                         style={{
                           minWidth: 110,
                           background: ti === 0 ? 'linear-gradient(180deg,rgba(0,194,122,0.10),rgba(0,194,122,0.05))' : 'transparent',
-                          color: ti === 0 ? '#00C27A' : 'var(--text-soft)',
+                          color: ti === 0 ? 'var(--accent-text)' : 'var(--text-soft)',
                           borderLeft: ti === 0 ? '1px solid rgba(0,194,122,0.2)' : '1px solid hsl(var(--border))',
                           position: 'relative',
                         }}
                       >
                         {ti === 0 && (
-                          <span className="absolute top-2 left-1/2 -translate-x-1/2 text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: '#00C27A', color: '#0A0A0A', letterSpacing: '0.08em' }}>
+                          <span className="absolute top-2 left-1/2 -translate-x-1/2 text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full font-mono" style={{ background: '#00C27A', color: 'var(--accent-on-brand)', letterSpacing: '0.08em' }}>
                             Us
                           </span>
                         )}
@@ -233,16 +233,14 @@ export function Compare() {
                     <>
                       <tr key={`cat-${cat}`} style={{ background: 'var(--bg-subtle)' }}>
                         <td colSpan={5} className="px-6 py-2.5">
-                          <span className="text-[10px] font-black uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.14em' }}>{cat}</span>
+                          <span className="text-[10px] font-black uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.14em' }}>{cat}</span>
                         </td>
                       </tr>
                       {featureRows.filter(r => r.category === cat).map((row, i) => (
                         <tr
                           key={`${cat}-${i}`}
-                          className="cmp-row"
-                          style={{ borderTop: '1px solid hsl(var(--border))', transition: 'background 0.15s' }}
-                          onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-subtle)'; }}
-                          onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}
+                          className="cmp-row transition-colors hover:bg-[var(--bg-subtle)]"
+                          style={{ borderTop: '1px solid hsl(var(--border))' }}
                         >
                           <td className="py-3.5 px-6 font-medium text-sm" style={{ color: 'var(--text-soft)' }}>{row.feature}</td>
                           {[row.serpely, row.ahrefs, row.semrush, row.moz].map((val, vi) => (
@@ -273,7 +271,7 @@ export function Compare() {
                             borderLeft: vi === 0 ? '1px solid rgba(0,194,122,0.2)' : '1px solid hsl(var(--border))',
                           }}
                         >
-                          <span className="font-black text-sm" style={{ color: vi === 0 ? '#00C27A' : 'var(--text-soft)' }}>
+                          <span className="font-mono font-black text-sm" style={{ color: vi === 0 ? 'var(--accent-text)' : 'var(--text-soft)' }}>
                             {val as string}
                           </span>
                         </td>
@@ -307,29 +305,7 @@ export function Compare() {
             {differences.map((d, i) => (
               <div
                 key={i}
-                className="cmp-diff-card"
-                style={{
-                  borderRadius: 20,
-                  padding: '28px 24px',
-                  background: 'var(--card-bg)',
-                  border: d.accent ? '1px solid rgba(0,194,122,0.4)' : '1px solid hsl(var(--border))',
-                  boxShadow: d.accent
-                    ? '0 0 0 1px rgba(0,194,122,0.15), 0 16px 48px rgba(0,194,122,0.10)'
-                    : '0 2px 12px rgba(0,0,0,0.04)',
-                  transition: 'transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-5px)';
-                  e.currentTarget.style.boxShadow = '0 20px 56px rgba(0,194,122,0.13), 0 4px 16px rgba(0,0,0,0.06)';
-                  e.currentTarget.style.borderColor = 'rgba(0,194,122,0.45)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = d.accent
-                    ? '0 0 0 1px rgba(0,194,122,0.15), 0 16px 48px rgba(0,194,122,0.10)'
-                    : '0 2px 12px rgba(0,0,0,0.04)';
-                  e.currentTarget.style.borderColor = d.accent ? 'rgba(0,194,122,0.4)' : 'hsl(var(--border))';
-                }}
+                className={`cmp-diff-card p-7 flex flex-col ${d.accent ? 'card-accent-s' : 'card-editorial'}`}
               >
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center mb-5"
@@ -372,36 +348,21 @@ export function Compare() {
                 <Link
                   key={slug}
                   to={`/compare/${slug}`}
-                  style={{
-                    borderRadius: 16,
-                    padding: '20px 22px',
-                    background: 'var(--card-bg)',
-                    border: '1px solid hsl(var(--border))',
-                    textDecoration: 'none',
-                    display: 'block',
-                    transition: 'transform 0.2s, border-color 0.2s, box-shadow 0.2s',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.transform = 'translateY(-3px)';
-                    e.currentTarget.style.borderColor = 'rgba(0,194,122,0.4)';
-                    e.currentTarget.style.boxShadow = '0 12px 36px rgba(0,194,122,0.10)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.borderColor = 'hsl(var(--border))';
-                    e.currentTarget.style.boxShadow = 'none';
-                  }}
+                  className="card-editorial p-5 flex flex-col justify-between"
+                  style={{ textDecoration: 'none' }}
                 >
-                  <div className="flex items-start justify-between mb-3">
-                    <span className="font-black text-base" style={{ color: 'var(--text)', letterSpacing: '-0.02em' }}>
-                      Serpely vs {c.name}
-                    </span>
-                    <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ color: '#00C27A' }}>
-                      <path d="M3 8h10M9 4l4 4-4 4"/>
-                    </svg>
+                  <div>
+                    <div className="flex items-start justify-between mb-3">
+                      <span className="font-black text-base" style={{ color: 'var(--text)', letterSpacing: '-0.02em' }}>
+                        Serpely vs {c.name}
+                      </span>
+                      <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ color: 'var(--accent-text)' }}>
+                        <path d="M3 8h10M9 4l4 4-4 4"/>
+                      </svg>
+                    </div>
+                    <p className="font-medium mb-3" style={{ fontSize: 12.5, color: 'var(--text-soft)', lineHeight: 1.5 }}>{c.tagline}</p>
                   </div>
-                  <p className="font-medium mb-3" style={{ fontSize: 12.5, color: 'var(--text-soft)', lineHeight: 1.5 }}>{c.tagline}</p>
-                  <span className="text-[11px] font-bold uppercase" style={{ color: 'var(--text-faint)', letterSpacing: '0.08em' }}>
+                  <span className="text-[11px] font-bold uppercase font-mono" style={{ color: 'var(--text-faint)', letterSpacing: '0.08em' }}>
                     from {c.startingPrice}
                   </span>
                 </Link>

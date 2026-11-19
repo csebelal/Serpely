@@ -330,7 +330,7 @@ export function Integrations() {
           {/* Badge */}
           <div className="flex items-center justify-center gap-2.5 mb-5">
             <span className="pill-s">Integrations</span>
-            <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{background:'rgba(0,194,122,0.1)',color:'#00A868',border:'1px solid rgba(0,194,122,0.2)'}}>
+            <span className="badge-editorial">
               <CountUp to={totalCount} />+ available
             </span>
           </div>
@@ -386,11 +386,11 @@ export function Integrations() {
                     display:'flex',alignItems:'center',gap:5,padding:'8px 13px',borderRadius:9,border:'1px solid',
                     borderColor: isActive ? '#00C27A' : 'hsl(var(--border))',
                     background: isActive ? 'rgba(0,194,122,0.08)' : 'var(--card-bg)',
-                    color: isActive ? '#00C27A' : 'var(--text-soft)',
+                    color: isActive ? 'var(--accent-text)' : 'var(--text-soft)',
                     fontWeight:600,fontSize:12,cursor:'pointer',transition:'all 0.15s',whiteSpace:'nowrap',
                   }}>
                     {cat}
-                    <span style={{fontSize:10,fontWeight:700,padding:'1px 5px',borderRadius:5,background:isActive?'rgba(0,194,122,0.15)':'var(--tag-bg)',color:isActive?'#00A868':'var(--text-faint)'}}>
+                    <span style={{fontSize:10,fontWeight:700,padding:'1px 5px',borderRadius:5,background:isActive?'rgba(0,194,122,0.15)':'var(--tag-bg)',color:isActive?'var(--accent-text)':'var(--text-faint)'}}>
                       {count}
                     </span>
                   </button>
@@ -460,7 +460,7 @@ export function Integrations() {
                         {item.connected && (
                           <div style={{position:'absolute',top:8,right:8,display:'flex',alignItems:'center',gap:4,padding:'2px 7px',borderRadius:20,background:'rgba(0,194,122,0.1)',border:'1px solid rgba(0,194,122,0.2)'}}>
                             <span style={{width:5,height:5,borderRadius:'50%',background:'#00C27A',display:'inline-block'}}/>
-                            <span style={{fontSize:9,fontWeight:800,color:'#00A868',letterSpacing:'0.04em',textTransform:'uppercase'}}>Live</span>
+                            <span style={{fontSize:9,fontWeight:800,color:'var(--accent-text)',letterSpacing:0.04,textTransform:'uppercase'}}>Live</span>
                           </div>
                         )}
                         {item.img ? (
@@ -486,7 +486,7 @@ export function Integrations() {
                         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8}}>
                           <span style={{fontSize:10,fontWeight:700,padding:'2px 8px',borderRadius:6,letterSpacing:'0.04em',textTransform:'uppercase',
                             background:item.connected?'rgba(0,194,122,0.08)':'var(--tag-bg)',
-                            color:item.connected?'#00A868':'var(--text-faint)',
+                            color:item.connected?'var(--accent-text)':'var(--text-faint)',
                             border:`1px solid ${item.connected?'rgba(0,194,122,0.2)':'hsl(var(--border))'}`,
                           }}>
                             {item.connected?'Connected':'Available'}

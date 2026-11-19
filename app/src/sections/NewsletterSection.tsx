@@ -58,7 +58,7 @@ export function NewsletterSection() {
           {submitted ? (
             <div className="py-8 hero-stagger">
               <div className="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ background: '#E6FBF4' }}>
-                <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none" stroke="#00A868" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none" stroke="#00C27A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 13l4 4L19 7"/>
                 </svg>
               </div>

@@ -86,15 +86,15 @@ export default function SiteAuditShell({
           </span> 
         </Link> 
         <nav className="nav" aria-label="Primary"> 
-          <a href="#">Overview
+          <a href="/dashboard">Overview
           </a> 
-          <a href="#" className="active" aria-current="page">Site Audit
+          <a href="/audit" className="active" aria-current="page">Site Audit
           </a> 
-          <a href="#">AI Visibility
+          <a href="/features">AI Visibility
           </a> 
-          <a href="#">Rank Tracking
+          <a href="/features">Rank Tracking
           </a> 
-          <a href="#">Reports
+          <a href="/dashboard">Reports
           </a> 
         </nav> 
         <div className="right-nav"> 

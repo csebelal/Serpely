@@ -425,8 +425,7 @@ export function About() {
               <h2 className="font-display text-3xl sm:text-4xl font-black" style={{ letterSpacing: '-0.04em' }}>Meet the team</h2>
               <p className="mt-2 text-sm font-medium" style={{ color: 'var(--text-faint)' }}>The people building the future of AI-era SEO</p>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold"
-              style={{ background: 'rgba(0,194,122,0.08)', border: '1px solid rgba(0,194,122,0.2)', color: '#00A868' }}>
+            <div className="badge-editorial">
               <span className="w-1.5 h-1.5 rounded-full bg-[#00C27A] animate-pulse inline-block" />
               Hiring across all roles
             </div>

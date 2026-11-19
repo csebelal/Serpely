@@ -172,20 +172,20 @@ export function GoogleDashboard() {
             {/* Stat cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
               {stats.map(s => (
-                <div key={s.label} className="analytics-card" style={{ ...card, padding: 18 }}>
-                  <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.06em', color: 'var(--text-faint)' }}>{s.label.toUpperCase()}</div>
-                  <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--text)', marginTop: 4 }}>{s.value}</div>
+                <div key={s.label} className="analytics-card card-editorial p-5 shadow-sm">
+                  <div className="font-mono" style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.06em', color: 'var(--text-faint)' }}>{s.label.toUpperCase()}</div>
+                  <div className="font-mono" style={{ fontSize: 28, fontWeight: 900, color: 'var(--text)', marginTop: 4 }}>{s.value}</div>
                   {s.d && (
-                    <div style={{ fontSize: 12, fontWeight: 800, color: s.d.c, marginTop: 2 }}>{s.d.t} <span style={{ color: 'var(--text-faint)', fontWeight: 600 }}>vs prior {days}d</span></div>
+                    <div className="font-mono" style={{ fontSize: 12, fontWeight: 800, color: s.d.c, marginTop: 2 }}>{s.d.t} <span style={{ color: 'var(--text-faint)', fontWeight: 600 }}>vs prior {days}d</span></div>
                   )}
                 </div>
               ))}
-              <div className="analytics-card" style={{ ...card, padding: 18 }}>
-                <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.06em', color: 'var(--text-faint)' }}>SESSIONS (GA4)</div>
-                <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--text)', marginTop: 4 }}>
+              <div className="analytics-card card-editorial p-5 shadow-sm">
+                <div className="font-mono" style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.06em', color: 'var(--text-faint)' }}>SESSIONS (GA4)</div>
+                <div className="font-mono" style={{ fontSize: 28, fontWeight: 900, color: 'var(--text)', marginTop: 4 }}>
                   {sessions?.sessions != null ? sessions.sessions.toLocaleString() : '—'}
                 </div>
-                <div style={{ fontSize: 12, color: 'var(--text-faint)', marginTop: 2 }}>
+                <div className="font-mono" style={{ fontSize: 12, color: 'var(--text-faint)', marginTop: 2 }}>
                   {sessions
                     ? `${sessions.users != null ? `${sessions.users.toLocaleString()} users · ` : ''}${sessions.days}d`
                     : 'No GA4 property linked'}
@@ -194,16 +194,16 @@ export function GoogleDashboard() {
             </div>
 
             {/* Trend */}
-            <div className="analytics-card" style={{ ...card, padding: 20, marginBottom: 16 }}>
+            <div className="analytics-card card-editorial p-5 mb-4 shadow-sm">
               <div style={{ fontWeight: 800, fontSize: 14, color: 'var(--text)', marginBottom: 12 }}>Search performance trend</div>
               {(summary?.daily?.length || 0) > 0 ? (
                 <div style={{ height: 260 }}>
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={summary!.daily} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
-                      <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
-                      <XAxis dataKey="date" tick={{ fontSize: 10 }} interval="preserveStartEnd" tickFormatter={(v: string) => v.slice(5)} />
-                      <YAxis tick={{ fontSize: 10 }} />
-                      <Tooltip contentStyle={{ borderRadius: 12, fontSize: 12 }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
+                      <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'var(--text-faint)' }} interval="preserveStartEnd" tickFormatter={(v: string) => v.slice(5)} />
+                      <YAxis tick={{ fontSize: 10, fill: 'var(--text-faint)' }} />
+                      <Tooltip contentStyle={{ borderRadius: 12, fontSize: 12, background: 'var(--card-bg)', border: '1px solid hsl(var(--border))', color: 'var(--text)' }} />
                       <Line type="monotone" dataKey="impressions" name="Impressions" stroke="#2563eb" strokeWidth={2} dot={false} />
                       <Line type="monotone" dataKey="clicks" name="Clicks" stroke="#00C27A" strokeWidth={2} dot={false} />
                     </LineChart>
@@ -262,7 +262,7 @@ export function GoogleDashboard() {
                   {!index ? (
                     <div style={{ fontSize: 13, color: 'var(--text-faint)' }}>Index check has not run for this property yet.</div>
                   ) : failing.length === 0 ? (
-                    <div style={{ fontSize: 13, fontWeight: 700, color: '#00A868' }}>✓ All {index.checked} checked URLs indexed — 100%.</div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-text)' }}>✓ All {index.checked} checked URLs indexed — 100%.</div>
                   ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                       {failing.slice(0, 8).map(f => (
