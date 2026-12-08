@@ -1,10 +1,11 @@
-import { useEffect, lazy, Suspense } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import { useSEOMeta } from '@/hooks/useSEOMeta';
 import { injectSchema, removeSchema } from '@/lib/schema';
-import { AnimatedBackground } from '@/components/backgrounds/AnimatedBackground';
-import { ScrollProgress } from '@/components/motion';
 import { HeroSection } from '@/sections/HeroSection';
 import { defaultHomeFaqs } from '@/sections/FAQSection';
+
+const AnimatedBackground = lazy(() => import('@/components/backgrounds/AnimatedBackground').then(m => ({ default: m.AnimatedBackground })));
+const ScrollProgress = lazy(() => import('@/components/motion').then(m => ({ default: m.ScrollProgress })));
 
 const LogosMarqueeSection = lazy(() => import('@/sections/LogosMarqueeSection').then(m => ({ default: m.LogosMarqueeSection })));
 const ProblemSolutionSection = lazy(() => import('@/sections/ProblemSolutionSection').then(m => ({ default: m.ProblemSolutionSection })));
@@ -52,10 +53,25 @@ export function Home() {
     return () => { removeSchema('schema-org'); removeSchema('schema-software'); removeSchema('schema-home-faq'); };
   }, []);
 
+  const [showEffects, setShowEffects] = useState(false);
+  useEffect(() => {
+    const id = typeof requestIdleCallback !== 'undefined'
+      ? requestIdleCallback(() => setShowEffects(true), { timeout: 400 })
+      : setTimeout(() => setShowEffects(true), 200);
+    return () => {
+      if (typeof cancelIdleCallback !== 'undefined' && typeof id === 'number') cancelIdleCallback(id);
+      else clearTimeout(id as ReturnType<typeof setTimeout>);
+    };
+  }, []);
+
   return (
     <div className="relative overflow-x-clip">
-      <ScrollProgress />
-      <AnimatedBackground />
+      {showEffects && (
+        <Suspense fallback={null}>
+          <ScrollProgress />
+          <AnimatedBackground />
+        </Suspense>
+      )}
       <div className="relative z-10">
         <HeroSection />
         <Suspense fallback={null}>
