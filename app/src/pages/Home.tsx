@@ -1,18 +1,20 @@
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { useSEOMeta } from '@/hooks/useSEOMeta';
 import { injectSchema, removeSchema } from '@/lib/schema';
 import { AnimatedBackground } from '@/components/backgrounds/AnimatedBackground';
 import { ScrollProgress } from '@/components/motion';
 import { HeroSection } from '@/sections/HeroSection';
-import { LogosMarqueeSection } from '@/sections/LogosMarqueeSection';
-import { ProblemSolutionSection } from '@/sections/ProblemSolutionSection';
-import { HowItWorksSection } from '@/sections/HowItWorksSection';
-import { CoreFeaturesSection } from '@/sections/CoreFeaturesSection';
-import { TargetAudienceSection } from '@/sections/TargetAudienceSection';
-import { TestimonialsSection } from '@/sections/TestimonialsSection';
-import { FAQSection, defaultHomeFaqs } from '@/sections/FAQSection';
-import { CTASection } from '@/sections/CTASection';
-import { NewsletterSection } from '@/sections/NewsletterSection';
+import { defaultHomeFaqs } from '@/sections/FAQSection';
+
+const LogosMarqueeSection = lazy(() => import('@/sections/LogosMarqueeSection').then(m => ({ default: m.LogosMarqueeSection })));
+const ProblemSolutionSection = lazy(() => import('@/sections/ProblemSolutionSection').then(m => ({ default: m.ProblemSolutionSection })));
+const HowItWorksSection = lazy(() => import('@/sections/HowItWorksSection').then(m => ({ default: m.HowItWorksSection })));
+const CoreFeaturesSection = lazy(() => import('@/sections/CoreFeaturesSection').then(m => ({ default: m.CoreFeaturesSection })));
+const TargetAudienceSection = lazy(() => import('@/sections/TargetAudienceSection').then(m => ({ default: m.TargetAudienceSection })));
+const TestimonialsSection = lazy(() => import('@/sections/TestimonialsSection').then(m => ({ default: m.TestimonialsSection })));
+const FAQSection = lazy(() => import('@/sections/FAQSection').then(m => ({ default: m.FAQSection })));
+const CTASection = lazy(() => import('@/sections/CTASection').then(m => ({ default: m.CTASection })));
+const NewsletterSection = lazy(() => import('@/sections/NewsletterSection').then(m => ({ default: m.NewsletterSection })));
 
 export function Home() {
   useSEOMeta('home', { title: 'Serpely — Agentic SEO for the AI-First Web', description: 'Daily AI audit that tracks whether you\'re cited across ChatGPT, Perplexity, and Google AI Overviews.' });
@@ -56,15 +58,17 @@ export function Home() {
       <AnimatedBackground />
       <div className="relative z-10">
         <HeroSection />
-        <LogosMarqueeSection />
-        <ProblemSolutionSection />
-        <HowItWorksSection />
-        <CoreFeaturesSection />
-        <TargetAudienceSection />
-        <TestimonialsSection />
-        <FAQSection />
-        <CTASection />
-        <NewsletterSection />
+        <Suspense fallback={null}>
+          <LogosMarqueeSection />
+          <ProblemSolutionSection />
+          <HowItWorksSection />
+          <CoreFeaturesSection />
+          <TargetAudienceSection />
+          <TestimonialsSection />
+          <FAQSection />
+          <CTASection />
+          <NewsletterSection />
+        </Suspense>
       </div>
     </div>
   );

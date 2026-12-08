@@ -1067,7 +1067,10 @@ app.use(async (req, res, next) => {
       html = html.replace('</head>', code + '\n</head>');
     }
     html = applyScriptNonce(html, nonce);
-    res.setHeader('Link', '<https://serpely.com/llms.txt>; rel="alternate"; type="text/plain"; title="LLM docs"');
+    res.setHeader('Link', [
+      '<https://serpely.com/llms.txt>; rel="alternate"; type="text/plain"; title="LLM docs"',
+      '<https://serpely.com/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+    ].join(', '));
     // Never cache nonce-injected HTML responses (stale cached nonce + fresh header nonce blocks scripts).
     res.set('Cache-Control', 'no-store').type('html').send(html);
   } catch {
