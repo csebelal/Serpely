@@ -9,11 +9,11 @@ export function CTASection() {
   const [headline2, setHeadline2] = useState('already here.');
   const [headline3, setHeadline3] = useState('Is your site ready?');
   const [subtext, setSubtext] = useState('Start your daily AI audit today.');
-  const [cta1Text, setCta1Text] = useState('Start Free Trial');
+  const [cta1Text, setCta1Text] = useState('Get Started');
   const [cta1Href, setCta1Href] = useState('#');
   const [cta2Text, setCta2Text] = useState('Book a Demo');
   const [cta2Href, setCta2Href] = useState('#');
-  const [supportText, setSupportText] = useState('No credit card · 14 days free · Cancel anytime');
+  const [supportText, setSupportText] = useState('No credit card · Cancel anytime');
 
   useEffect(() => {
     getSection('cta').then(r => {

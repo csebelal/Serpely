@@ -834,7 +834,7 @@ export function BlogPost() {
               <svg className="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
             <a href="/login" className="hidden sm:block text-[14px] font-semibold transition-colors px-3 py-2" style={{ color: "var(--text-soft)", letterSpacing: "-0.012em" }} onMouseOver={(e) => { (e.currentTarget as HTMLElement).style.color = "var(--text)"; }} onMouseOut={(e) => { (e.currentTarget as HTMLElement).style.color = "var(--text-soft)"; }}>Login</a>
-            <a href="/register" className="btn-accent" style={{ padding: "9px 16px", fontSize: "13.5px" }}>Start Free Trial<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a href="/register" className="btn-accent" style={{ padding: "9px 16px", fontSize: "13.5px" }}>Get Started<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </div>
       </nav>

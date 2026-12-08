@@ -324,7 +324,7 @@ export function Navbar() {
                 Login
               </Link>
               <Link to="/register" className="btn-accent-s btn-shine btn-shine-auto hidden sm:inline-flex" style={{ padding: '9px 16px', fontSize: '13.5px', borderRadius: '12px' }}>
-                Start Free Trial
+                Get Started
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
               </Link>
             </>
@@ -378,7 +378,7 @@ export function Navbar() {
             ) : (
               <>
                 <Link to="/login" className="btn-secondary-s justify-center" onClick={() => setIsMobileMenuOpen(false)}>Login</Link>
-                <Link to="/register" className="btn-accent-s justify-center" onClick={() => setIsMobileMenuOpen(false)}>Start Free Trial</Link>
+                <Link to="/register" className="btn-accent-s justify-center" onClick={() => setIsMobileMenuOpen(false)}>Get Started</Link>
               </>
             )}
           </div>

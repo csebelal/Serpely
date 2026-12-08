@@ -539,9 +539,9 @@ export function Contact() {
       <section className="py-16 px-6" style={{ borderTop: '1px solid hsl(var(--border))' }}>
         <div className="max-w-2xl mx-auto text-center">
           <p className="font-black text-xl mb-3" style={{ letterSpacing: '-0.03em' }}>Ready to rank higher?</p>
-          <p className="font-medium mb-6 text-sm" style={{ color: 'var(--text-soft)' }}>Start your free trial — no credit card required.</p>
+          <p className="font-medium mb-6 text-sm" style={{ color: 'var(--text-soft)' }}>Get started today — no credit card required.</p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <Link to="/pricing" className="btn-accent-s">Start Free Trial →</Link>
+            <Link to="/pricing" className="btn-accent-s">Get Started →</Link>
             <Link to="/features" className="btn-secondary-s">Explore Features</Link>
           </div>
         </div>

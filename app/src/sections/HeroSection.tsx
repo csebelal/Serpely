@@ -39,7 +39,7 @@ export function HeroSection() {
   const [subheadline, setSubheadline] = useState(
     "A daily AI audit that tracks whether you're cited across ChatGPT, Perplexity, and Google AI Overviews, and tells you exactly what to fix next.",
   );
-  const [cta1Text, setCta1Text] = useState('Start Free Trial');
+  const [cta1Text, setCta1Text] = useState('Get Started');
   const [cta1Href, setCta1Href] = useState('/register');
   const [cta1Sub, setCta1Sub] = useState('No credit card');
   const [cta2Text, setCta2Text] = useState('Book a Demo');

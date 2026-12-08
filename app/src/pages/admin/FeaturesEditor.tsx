@@ -67,7 +67,7 @@ export function FeaturesEditor() {
   /* ── Hero ── */
   const [heroHeadline, setHeroHeadline] = useState('Everything you need to rank higher');
   const [heroSubtext,  setHeroSubtext]  = useState('A complete suite of SEO tools powered by AI. From keyword research to technical audits, all in one platform.');
-  const [heroPrimText, setHeroPrimText] = useState('Start Free Trial');
+  const [heroPrimText, setHeroPrimText] = useState('Get Started');
   const [heroPrimHref, setHeroPrimHref] = useState('/pricing');
   const [heroSecText,  setHeroSecText]  = useState('See How It Works');
   const [heroSecHref,  setHeroSecHref]  = useState('/how-it-works');
@@ -82,8 +82,8 @@ export function FeaturesEditor() {
 
   /* ── CTA ── */
   const [ctaHeadline, setCtaHeadline] = useState('Ready to unlock every feature?');
-  const [ctaSubtext,  setCtaSubtext]  = useState('Start your free trial today and see what Serpely can do for your SEO.');
-  const [ctaPrimText, setCtaPrimText] = useState('Start Free Trial');
+  const [ctaSubtext,  setCtaSubtext]  = useState('Get instant access today and see what Serpely can do for your SEO.');
+  const [ctaPrimText, setCtaPrimText] = useState('Get Started');
   const [ctaPrimHref, setCtaPrimHref] = useState('/pricing');
   const [ctaSecText,  setCtaSecText]  = useState('Compare Plans');
   const [ctaSecHref,  setCtaSecHref]  = useState('/compare');
@@ -207,7 +207,7 @@ export function FeaturesEditor() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
                 <label style={s.label}>Button Text</label>
-                <input style={s.inp} value={heroPrimText} onChange={e => setHeroPrimText(e.target.value)} placeholder="Start Free Trial" />
+                <input style={s.inp} value={heroPrimText} onChange={e => setHeroPrimText(e.target.value)} placeholder="Get Started" />
               </div>
               <div>
                 <label style={s.label}>Button URL</label>
@@ -347,7 +347,7 @@ export function FeaturesEditor() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
                 <label style={s.label}>Button Text</label>
-                <input style={s.inp} value={ctaPrimText} onChange={e => setCtaPrimText(e.target.value)} placeholder="Start Free Trial" />
+                <input style={s.inp} value={ctaPrimText} onChange={e => setCtaPrimText(e.target.value)} placeholder="Get Started" />
               </div>
               <div>
                 <label style={s.label}>Button URL</label>

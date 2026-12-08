@@ -93,8 +93,8 @@ export function Compare() {
   const [comparisons,   setComparisons]   = useState<CompRow[]>(DEFAULT_COMPARISONS);
   const [differences,   setDifferences]   = useState<DiffCard[]>(DEFAULT_DIFFERENCES);
   const [ctaHeadline,   setCtaHeadline]   = useState('Ready to make the switch?');
-  const [ctaSubtext,    setCtaSubtext]    = useState('Start your free trial today and experience the difference Agentic SEO can make.');
-  const [ctaPrimText,   setCtaPrimText]   = useState('Start Free Trial');
+  const [ctaSubtext,    setCtaSubtext]    = useState('Get started today and experience the difference Agentic SEO can make.');
+  const [ctaPrimText,   setCtaPrimText]   = useState('Get Started');
   const [ctaPrimHref,   setCtaPrimHref]   = useState('/pricing');
   const [ctaSecText,    setCtaSecText]    = useState('See How It Works');
   const [ctaSecHref,    setCtaSecHref]    = useState('/how-it-works');

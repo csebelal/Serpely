@@ -18,7 +18,7 @@ async function run() {
       monthlyPrice: 79,
       annualPrice: 63,
       annualBilledAs: '$756 billed yearly',
-      ctaLabel: 'Start 14-day free trial',
+      ctaLabel: 'Get Basic',
       isFeatured: false,
       order: 1,
       features: [
@@ -39,7 +39,7 @@ async function run() {
       monthlyPrice: 219,
       annualPrice: 179,
       annualBilledAs: '$2,148 billed yearly',
-      ctaLabel: 'Start 14-day free trial',
+      ctaLabel: 'Get Pro',
       isFeatured: true,
       order: 2,
       features: [
@@ -61,7 +61,7 @@ async function run() {
       monthlyPrice: 449,
       annualPrice: 359,
       annualBilledAs: '$4,308 billed yearly',
-      ctaLabel: 'Start 14-day free trial',
+      ctaLabel: 'Get Premium',
       isFeatured: false,
       order: 3,
       features: [

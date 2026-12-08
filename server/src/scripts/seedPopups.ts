@@ -35,15 +35,15 @@ const DEMOS = [
   {
     type: 'modal', trigger: 'immediate', delay: 3000, active: true,
     title: 'Welcome to Serpely 👋',
-    body: 'The AI-first SEO platform used by 500+ growth teams. Start your free trial — no credit card needed.',
-    ctaText: 'Start Free Trial', ctaHref: '/register',
+    body: 'The AI-first SEO platform used by 500+ growth teams. Get started today — no credit card needed.',
+    ctaText: 'Get Started', ctaHref: '/register',
     bgColor: '#0f172a',
   },
   {
     type: 'modal', trigger: 'exit-intent', delay: 0, active: true,
     title: 'Wait — don\'t miss out',
-    body: 'Get a 14-day free trial before you leave. See exactly how Serpely can grow your organic traffic.',
-    ctaText: 'Try Free for 14 Days', ctaHref: '/register',
+    body: 'Get started before you leave. See exactly how Serpely can grow your organic traffic.',
+    ctaText: 'Get Started', ctaHref: '/register',
     bgColor: '#1e1b4b',
   },
   {

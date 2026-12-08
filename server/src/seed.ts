@@ -101,7 +101,7 @@ async function seed() {
     { label: 'Pricing', href: '/pricing', order: 4, isCta: false, isVisible: true, dropdownItems: [] },
     { label: 'Free Site Audit', href: '#', order: 5, isCta: true, isVisible: true, dropdownItems: [] },
     { label: 'Login', href: '#', order: 6, isCta: false, isVisible: true, dropdownItems: [] },
-    { label: 'Start Free Trial', href: '#', order: 7, isCta: true, isVisible: true, dropdownItems: [] },
+    { label: 'Get Started', href: '#', order: 7, isCta: true, isVisible: true, dropdownItems: [] },
   ]);
   console.log('✓ Nav items');
 
@@ -672,7 +672,7 @@ async function seed() {
         badge: 'Is your site invisible to AI search?',
         headline: ['Agentic SEO.', 'Built for the', 'AI-first web.'],
         subheadline: 'A daily AI audit that tracks whether you\'re cited across ChatGPT, Perplexity, and Google AI Overviews, and tells you exactly what to fix next.',
-        cta1Text: 'Start Free Trial',
+        cta1Text: 'Get Started',
         cta1Href: '#',
         cta1Sub: 'No credit card',
         cta2Text: 'Book a Demo',
@@ -803,7 +803,7 @@ async function seed() {
         badge: 'Get Started Today',
         headline: ['Stop guessing.', 'Start ranking', 'with AI precision.'],
         subheading: 'Join thousands of SEO teams using Serpely to track, optimize, and win in the age of AI search.',
-        cta1Text: 'Start Free Trial',
+        cta1Text: 'Get Started',
         cta1Href: '#',
         cta2Text: 'Book a Demo',
         cta2Href: '#',
@@ -883,7 +883,7 @@ async function seed() {
       data: {
         heroHeadline: 'Everything you need to rank higher',
         heroSubtext: 'A complete suite of SEO tools powered by AI. From keyword research to technical audits, all in one platform.',
-        heroPrimText: 'Start Free Trial',
+        heroPrimText: 'Get Started',
         heroPrimHref: '/pricing',
         heroSecText: 'See How It Works',
         heroSecHref: '/how-it-works',
@@ -927,7 +927,7 @@ async function seed() {
         ],
         ctaHeadline: 'Ready to unlock every feature?',
         ctaSubtext: 'Start your free trial today and see what Serpely can do for your SEO.',
-        ctaPrimText: 'Start Free Trial',
+        ctaPrimText: 'Get Started',
         ctaPrimHref: '/pricing',
         ctaSecText: 'Compare Plans',
         ctaSecHref: '/compare',
@@ -1015,7 +1015,7 @@ async function seed() {
         ],
         ctaHeadline: 'Ready to make the switch?',
         ctaSubtext: 'Start your free trial today and experience the difference Agentic SEO can make.',
-        ctaPrimText: 'Start Free Trial',
+        ctaPrimText: 'Get Started',
         ctaPrimHref: '/pricing',
         ctaSecText: 'See How It Works',
         ctaSecHref: '/how-it-works',

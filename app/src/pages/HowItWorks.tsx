@@ -118,7 +118,7 @@ export function HowItWorks() {
             Discover how Serpely's AI-powered platform transforms your SEO workflow from manual effort to automated growth.
           </p>
           <Link to="/pricing" className="btn-accent-s inline-flex">
-            Start Free Trial
+            Get Started
             <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 ml-1.5" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </Link>
         </div>
@@ -272,7 +272,7 @@ export function HowItWorks() {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link to="/pricing" className="btn-accent-s">
-                  Start Free Trial
+                  Get Started
                   <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 ml-1" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
                 </Link>
                 <Link to="/features" className="btn-secondary-s" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.8)' }}>

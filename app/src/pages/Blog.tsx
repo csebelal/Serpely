@@ -1069,7 +1069,7 @@ export function Blog() {
               Login
             </a>
             <a href="/register" className="btn-accent" style={{ padding: "9px 16px", fontSize: "13.5px" }}>
-              Start Free Trial
+              Get Started
               <ArrowSvg />
             </a>
           </div>

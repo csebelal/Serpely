@@ -166,7 +166,7 @@ export function Features() {
   /* ── Editable state with defaults ── */
   const [heroHeadline,  setHeroHeadline]  = useState('Everything you need to rank higher');
   const [heroSubtext,   setHeroSubtext]   = useState('A complete suite of SEO tools powered by AI. From keyword research to technical audits, all in one platform.');
-  const [heroPrimText,  setHeroPrimText]  = useState('Start Free Trial');
+  const [heroPrimText,  setHeroPrimText]  = useState('Get Started');
   const [heroPrimHref,  setHeroPrimHref]  = useState('/pricing');
   const [heroSecText,   setHeroSecText]   = useState('See How It Works');
   const [heroSecHref,   setHeroSecHref]   = useState('/how-it-works');
@@ -178,8 +178,8 @@ export function Features() {
   const [addFeats,      setAddFeats]      = useState<AddFeat[]>(DEFAULT_ADD_FEATS);
 
   const [ctaHeadline,   setCtaHeadline]   = useState('Ready to unlock every feature?');
-  const [ctaSubtext,    setCtaSubtext]    = useState('Start your free trial today and see what Serpely can do for your SEO.');
-  const [ctaPrimText,   setCtaPrimText]   = useState('Start Free Trial');
+  const [ctaSubtext,    setCtaSubtext]    = useState('Get instant access today and see what Serpely can do for your SEO.');
+  const [ctaPrimText,   setCtaPrimText]   = useState('Get Started');
   const [ctaPrimHref,   setCtaPrimHref]   = useState('/pricing');
   const [ctaSecText,    setCtaSecText]    = useState('Compare Plans');
   const [ctaSecHref,    setCtaSecHref]    = useState('/compare');
@@ -390,7 +390,7 @@ export function Features() {
             <div className="relative z-10">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase mb-5 px-3 py-1.5 rounded-full" style={{ background: 'rgba(0,194,122,0.15)', border: '1px solid rgba(0,194,122,0.3)', color: '#00C27A', letterSpacing: '0.1em' }}>
                 <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#00C27A' }} />
-                14-Day Free Trial
+                Get Started Today
               </span>
               <h2 className="font-black mb-4" style={{ fontSize: 'clamp(26px,3.5vw,40px)', fontWeight: 900, lineHeight: 1.1, letterSpacing: '-0.04em', color: '#fff' }}>
                 {ctaHeadline}

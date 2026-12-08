@@ -32,7 +32,7 @@ const plans: PlanItem[] = [
     monthlyPrice: 79,
     annualPrice: 63,
     annualBilledAs: '$756 billed yearly',
-    cta: 'Start 14-day free trial',
+    cta: 'Get Basic',
     accent: false,
     features: [
       { text: '1 website · 1 seat', included: true },
@@ -52,7 +52,7 @@ const plans: PlanItem[] = [
     monthlyPrice: 219,
     annualPrice: 179,
     annualBilledAs: '$2,148 billed yearly',
-    cta: 'Start 14-day free trial',
+    cta: 'Get Pro',
     accent: true,
     features: [
       { text: '3 websites · 3 seats', included: true },
@@ -73,7 +73,7 @@ const plans: PlanItem[] = [
     monthlyPrice: 449,
     annualPrice: 359,
     annualBilledAs: '$4,308 billed yearly',
-    cta: 'Start 14-day free trial',
+    cta: 'Get Premium',
     accent: false,
     features: [
       { text: '10 websites · 10 seats', included: true },
@@ -97,7 +97,7 @@ const plans: PlanItem[] = [
     isCustom: true,
     customPrice: 'Custom',
     customBilling: 'Annual contract, scoped on a call',
-    cta: 'Book a call',
+    cta: 'Custom',
     ctaHref: '/contact',
     accent: false,
     features: [
@@ -120,16 +120,8 @@ const faqs = [
     answer: 'Yes, you can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle with prorated credits applied automatically.',
   },
   {
-    question: 'Is there a free trial?',
-    answer: 'Yes, all paid plans come with a 14-day free trial. No credit card required to start — just sign up and explore the full platform.',
-  },
-  {
-    question: 'What payment methods do you accept?',
-    answer: 'We accept all major credit cards (Visa, Mastercard, Amex), PayPal, and bank transfers for annual plans.',
-  },
-  {
     question: 'Do you offer refunds?',
-    answer: 'All paid plans include a 14-day free trial so you can test every feature risk-free. If you have questions about your billing, our support team is happy to help.',
+    answer: 'If you have questions about your billing or plan, our support team is happy to help.',
   },
   {
     question: 'How does the GEO Score work?',
@@ -880,7 +872,7 @@ export function Pricing() {
           </div>
           <div className="pr-perks-grid grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { icon: 'M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', label: '14-Day Free Trial', sub: 'No credit card required to start.' },
+              { icon: 'M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', label: 'Instant Access', sub: 'Start tracking your AI visibility right away.' },
               { icon: 'M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2zm10-10V7a4 4 0 0 0-8 0v4h8z', label: 'SSL & SOC2 Secure', sub: 'Your data is encrypted and safe.' },
               { icon: 'M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3z', label: 'No Setup Fees', sub: 'Get started in minutes, not days.' },
               { icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15', label: 'Cancel Anytime', sub: 'No lock-in contracts. Ever.' },

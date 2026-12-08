@@ -13,7 +13,7 @@ const DEFAULT_PLANS: Omit<PricingPlanData, '_id'>[] = [
     annualPrice: 63,
     annualBilledAs: '$756 billed yearly',
     isFeatured: false,
-    ctaLabel: 'Start 14-day free trial',
+    ctaLabel: 'Get Basic',
     order: 1,
     isCustom: false,
     customPrice: '',
@@ -38,7 +38,7 @@ const DEFAULT_PLANS: Omit<PricingPlanData, '_id'>[] = [
     annualPrice: 179,
     annualBilledAs: '$2,148 billed yearly',
     isFeatured: true,
-    ctaLabel: 'Start 14-day free trial',
+    ctaLabel: 'Get Pro',
     order: 2,
     isCustom: false,
     customPrice: '',
@@ -64,7 +64,7 @@ const DEFAULT_PLANS: Omit<PricingPlanData, '_id'>[] = [
     annualPrice: 359,
     annualBilledAs: '$4,308 billed yearly',
     isFeatured: false,
-    ctaLabel: 'Start 14-day free trial',
+    ctaLabel: 'Get Premium',
     order: 3,
     isCustom: false,
     customPrice: '',
@@ -300,7 +300,7 @@ function PlanCard({ plan, onUpdate, onDelete }: {
             value={plan.ctaLabel}
             onChange={e => onUpdate({ ...plan, ctaLabel: e.target.value })}
             style={inp({ fontSize: 12, fontWeight: 600 })}
-            placeholder="Start 14-day free trial"
+            placeholder="Get Started"
           />
         </div>
         <div style={{ flex: 1 }}>
@@ -599,7 +599,7 @@ export function PricingEditor() {
                       annualBilledAs: '$948 billed yearly',
                       features: [{ text: 'Sample feature item', included: true }],
                       isFeatured: false,
-                      ctaLabel: 'Start 14-day free trial',
+                      ctaLabel: 'Get Started',
                       order: plans.length + 1,
                     },
                   ])

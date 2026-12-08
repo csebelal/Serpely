@@ -291,7 +291,7 @@ function HeroTab() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
             <div>
               <label style={s.label}>Button Text</label>
-              <input style={s.inp} value={cta1Text} onChange={e => setCta1Text(e.target.value)} placeholder="Start Free Trial" />
+              <input style={s.inp} value={cta1Text} onChange={e => setCta1Text(e.target.value)} placeholder="Get Started" />
             </div>
             <div>
               <label style={s.label}>Button Href</label>
@@ -865,11 +865,11 @@ function CTANewsletterTab() {
   const [ctaHeadline2, setCtaHeadline2] = useState('already here.');
   const [ctaHeadline3, setCtaHeadline3] = useState('Is your site ready?');
   const [ctaSubtext, setCtaSubtext] = useState('Start your daily AI audit today.');
-  const [ctaCta1Text, setCtaCta1Text] = useState('Start Free Trial');
+  const [ctaCta1Text, setCtaCta1Text] = useState('Get Started');
   const [ctaCta1Href, setCtaCta1Href] = useState('#');
   const [ctaCta2Text, setCtaCta2Text] = useState('Book a Demo');
   const [ctaCta2Href, setCtaCta2Href] = useState('#');
-  const [ctaSupportText, setCtaSupportText] = useState('No credit card · 14 days free · Cancel anytime');
+  const [ctaSupportText, setCtaSupportText] = useState('No credit card · Cancel anytime');
   const ctaSave = useSaveState();
 
   // Newsletter

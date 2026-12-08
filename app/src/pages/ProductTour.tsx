@@ -347,7 +347,7 @@ export function ProductTour() {
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Link to="/pricing" className="btn-accent-s">
-              Start Free Trial
+              Get Started
               <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 ml-1" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </Link>
             <Link to="/features" className="btn-secondary-s">Explore Features</Link>
@@ -443,11 +443,11 @@ export function ProductTour() {
                 Ready to experience Serpely?
               </h2>
               <p className="mb-8 mx-auto max-w-lg font-medium" style={{ fontSize: 15, lineHeight: 1.65, color: 'rgba(255,255,255,0.6)' }}>
-                Start your free trial today and see the difference Agentic SEO can make for your business.
+                Get started today and see the difference Agentic SEO can make for your business.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link to="/pricing" className="btn-accent-s">
-                  Start Free Trial
+                  Get Started
                   <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 ml-1" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
                 </Link>
                 <Link to="/compare" className="btn-secondary-s" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.8)' }}>

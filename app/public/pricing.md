@@ -27,7 +27,7 @@ Last updated: 2026-05-14
 - **AI Citation Monitor**: Yes — tracks ChatGPT, Perplexity, Gemini, Google AI Overviews
 - **White-Label Reports**: No
 - **Support**: Priority email support
-- **Free Trial**: 14 days, no credit card required
+- **Billing**: Monthly or annual billing, cancel anytime
 
 ## Business — $99/month
 
@@ -42,7 +42,7 @@ Last updated: 2026-05-14
 - **White-Label Reports**: Yes — branded dashboards and automated reports
 - **Dedicated Account Manager**: Yes
 - **Support**: 24/7 priority support
-- **Free Trial**: 14 days, no credit card required
+- **Billing**: Monthly or annual billing, cancel anytime
 
 ## Notes
 
