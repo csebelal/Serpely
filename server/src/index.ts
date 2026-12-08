@@ -231,6 +231,26 @@ app.get('/.well-known/api-catalog', (_req, res) => {
   });
 });
 
+// MCP Server Card for Agentic Browsing discovery
+app.get('/.well-known/mcp/server-card.json', (_req, res) => {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.json({
+    serverInfo: {
+      name: 'serpely-mcp',
+      version: '1.0.0',
+      description: 'Serpely Agentic SEO, GEO, and AI Citation Tracking MCP Server',
+    },
+    transport: {
+      type: 'streamable-http',
+      endpoint: 'https://serpely.com/mcp',
+    },
+    capabilities: {
+      tools: ['run_site_audit', 'check_sitemap', 'get_geo_score'],
+    },
+  });
+});
+
 // Markdown for Agents: serve clean Markdown when Accept: text/markdown is requested
 app.use((req, res, next) => {
   const accept = (req.headers.accept || '').toLowerCase();
