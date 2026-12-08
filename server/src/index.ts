@@ -202,6 +202,19 @@ app.use('/mcp', mcpRouter);
 app.use('/api', sitemapRouter);
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 
+// Prevent staging/dev subdomains from ever being indexed by search engines
+app.use((req, res, next) => {
+  const host = (req.hostname || req.headers.host || '').toLowerCase();
+  if (host.startsWith('dev.') || host.startsWith('staging.')) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
+  next();
+});
+
+// Legacy & convenience SEO redirects (avoid 404 / soft-404 in Google Search Console)
+app.get('/serpely-blog.html', (_req, res) => res.redirect(301, '/blog'));
+app.get('/sitemap.xml', (_req, res) => res.redirect(301, '/api/sitemap.xml'));
+
 // IndexNow key-proof file (https://serpely.com/<key>.txt) — required by Bing.
 // Registered AFTER express.static so it cannot shadow /robots.txt.
 
