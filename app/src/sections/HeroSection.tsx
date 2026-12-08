@@ -41,7 +41,7 @@ export function HeroSection() {
   );
   const [cta1Text, setCta1Text] = useState('Get Started');
   const [cta1Href, setCta1Href] = useState('/register');
-  const [cta1Sub, setCta1Sub] = useState('No credit card');
+  const [cta1Sub, setCta1Sub] = useState('');
   const [cta2Text, setCta2Text] = useState('Book a Demo');
   const [cta2Href, setCta2Href] = useState('/contact');
   const [cta2Sub, setCta2Sub] = useState('See live insights');
@@ -83,7 +83,7 @@ export function HeroSection() {
 
   return (
     <section
-      className={`hero-one-screen relative overflow-hidden${tabHidden ? ' hero-paused' : ''}`}
+      className={`hero-one-screen relative overflow-hidden min-h-[540px] sm:min-h-[600px]${tabHidden ? ' hero-paused' : ''}`}
       aria-labelledby="hero-heading"
     >
       {/* Existing codebase background preserved untouched */}
