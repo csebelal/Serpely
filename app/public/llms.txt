@@ -1,56 +1,26 @@
-# Serpely — Agentic SEO for the AI-First Web
+# Serpely
 
-## What is Serpely?
+> Agentic SEO and AI visibility platform tracking brand citations across ChatGPT, Perplexity, Gemini, Claude, and Google AI Overviews.
 
-Serpely is an agentic SEO platform built for the AI-first web. It helps brands get found, cited, and trusted by AI engines — ChatGPT, Perplexity, Gemini, Google AI Overviews — not just traditional Google Search.
+Serpely combines traditional technical SEO (rank tracking, site audits, XML sitemap validation, backlink monitoring) with Generative Engine Optimization (GEO) scoring, AI citation monitoring, and hallucination alerts.
 
-Serpely combines traditional SEO (rank tracking, technical audits, backlink analysis) with next-generation AI visibility tools: GEO Scoring, AI Citation Monitoring, Hallucination Alerts, and an autonomous content pipeline.
+## Tools
 
-## Who is it for?
+- [Free Site Audit](https://serpely.com/audit): Run a technical SEO, Core Web Vitals, and AI citation readiness audit on any URL.
+- [XML Sitemap Checker](https://serpely.com/sitemap-checker): Validate XML sitemaps, broken links, redirects, and robots.txt rules.
+- [Compare SEO Platforms](https://serpely.com/compare): Side-by-side comparisons of Serpely vs Semrush, Ahrefs, Surfer SEO, Nightwatch, and more.
 
-- SEO teams at growing companies wanting to maintain visibility as AI search takes over
-- Digital marketing agencies managing SEO for multiple clients
-- AI-first startups that need to rank in both Google and LLM-driven search
-- Enterprise brands requiring white-label reporting and advanced AI visibility tracking
+## Docs
 
-## Core Features
-
-- **GEO Score**: Every page scored 0–100 for AI visibility and citation eligibility. Updates daily.
-- **AI Citation Monitor**: Tracks whether ChatGPT, Perplexity, Gemini, and Google AI Overviews are citing your content.
-- **Hallucination Alerts**: Detects when AI engines return inaccurate information about your brand. Includes severity scores and fix recommendations.
-- **Daily Rank Tracking**: Keyword rankings across Google and AI-driven search engines with real-time alerts.
-- **Technical Site Audit**: Continuous audit of Core Web Vitals, crawl issues, indexing gaps, and schema errors.
-- **Content Prioritization**: Ranks which pages need refresh most, scored by traffic decay, GEO Score, and keyword movement.
-- **Backlink Monitoring**: New and lost backlinks with authority scoring.
-- **White-Label Reporting**: Client-ready dashboards and automated reports under your brand.
-
-## How It's Different from Semrush / Ahrefs / Moz
-
-Legacy SEO tools were built for Google's 10 blue links. Serpely is the only platform built from the ground up for the AI-first search landscape. Key differentiators:
-- Only platform with GEO Scoring (generative engine optimization scoring)
-- Only platform with AI Citation Monitoring across all major LLMs
-- Agentic AI that actively fixes SEO issues — not just reports them
-- Starts free ($0/month), fraction of the cost of Semrush ($119/mo) or Ahrefs ($99/mo)
-
-## Pricing
-
-- **Starter**: Free — 100 keywords, 1 website, basic rank tracking, weekly audits, GEO Score read-only
-- **Professional**: $49/month (or $39/month billed annually) — 1,000 keywords, 5 websites, daily tracking, full GEO dashboard, API access, AI Citation Monitor
-- **Business**: $99/month (or $79/month billed annually) — unlimited keywords, unlimited websites, real-time tracking, white-label reports, dedicated account manager
-
-Get started today with instant access to AI visibility & GEO tracking.
-
-## Key URLs
-
-- Homepage: https://serpely.com
-- Features: https://serpely.com/features
-- Pricing: https://serpely.com/pricing
-- Blog: https://serpely.com/blog
-- Machine-readable pricing: https://serpely.com/pricing.md
-- Sitemap: https://serpely.com/api/sitemap.xml
-- Contact: https://serpely.com/contact
+- [Features](https://serpely.com/features): Overview of GEO scoring, AI citation monitoring, content prioritization, and daily rank tracking.
+- [How It Works](https://serpely.com/how-it-works): Step-by-step guide to monitoring and improving AI search visibility.
+- [Pricing](https://serpely.com/pricing): Plans and pricing tiers (Basic, Professional, Premium, Enterprise).
+- [Machine-Readable Pricing](https://serpely.com/pricing.md): Structured markdown pricing reference for AI agents.
+- [Blog](https://serpely.com/blog): Guides on GEO, LLMO, AI citation tracking, and technical SEO.
+- [FAQ](https://serpely.com/faq): Frequently asked questions about Serpely and AI search optimization.
 
 ## Company
 
-Serpely is a product of CieloOps Inc.
-Website: https://serpely.com
+- [About](https://serpely.com/about): About Serpely and CieloOps Inc.
+- [Contact](https://serpely.com/contact): Contact sales and support.
+- [Sitemap](https://serpely.com/api/sitemap.xml): Full XML sitemap of all public pages and blog posts.

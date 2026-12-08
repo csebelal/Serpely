@@ -65,7 +65,7 @@ export function Home() {
   }, []);
 
   return (
-    <div className="relative overflow-x-clip">
+    <main className="relative overflow-x-clip">
       {showEffects && (
         <Suspense fallback={null}>
           <ScrollProgress />
@@ -86,6 +86,6 @@ export function Home() {
           <NewsletterSection />
         </Suspense>
       </div>
-    </div>
+    </main>
   );
 }
