@@ -215,6 +215,48 @@ app.use((req, res, next) => {
 app.get('/serpely-blog.html', (_req, res) => res.redirect(301, '/blog'));
 app.get('/sitemap.xml', (_req, res) => res.redirect(301, '/api/sitemap.xml'));
 
+// RFC 9727 API Catalog for AI Agents (Agent Readiness)
+app.get('/.well-known/api-catalog', (_req, res) => {
+  res.setHeader('Content-Type', 'application/linkset+json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.json({
+    linkset: [
+      {
+        anchor: 'https://serpely.com',
+        'service-desc': [{ href: 'https://serpely.com/llms.txt', type: 'text/plain' }],
+        'service-meta': [{ href: 'https://serpely.com/.well-known/ai-plugin.json', type: 'application/json' }],
+        status: [{ href: 'https://serpely.com/api/health', type: 'application/json' }],
+      },
+    ],
+  });
+});
+
+// Markdown for Agents: serve clean Markdown when Accept: text/markdown is requested
+app.use((req, res, next) => {
+  const accept = (req.headers.accept || '').toLowerCase();
+  if (req.method === 'GET' && accept.includes('text/markdown') && !req.path.startsWith('/api/') && !req.path.startsWith('/mcp')) {
+    const md = [
+      '# Serpely — Agentic SEO for the AI-First Web',
+      '',
+      'Serpely tracks brand citations across ChatGPT, Perplexity, Gemini, Claude, and Google AI Overviews, and runs automated technical SEO + GEO audits.',
+      '',
+      '## Key Endpoints & Resources',
+      '- Home: https://serpely.com/',
+      '- Free Site Audit: https://serpely.com/audit',
+      '- XML Sitemap Checker: https://serpely.com/sitemap-checker',
+      '- Pricing: https://serpely.com/pricing',
+      '- Blog: https://serpely.com/blog',
+      '- LLM Docs: https://serpely.com/llms.txt',
+      '- Sitemap: https://serpely.com/api/sitemap.xml',
+    ].join('\n');
+    res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+    res.setHeader('Vary', 'Accept');
+    res.send(md);
+    return;
+  }
+  next();
+});
+
 // IndexNow key-proof file (https://serpely.com/<key>.txt) — required by Bing.
 // Registered AFTER express.static so it cannot shadow /robots.txt.
 
