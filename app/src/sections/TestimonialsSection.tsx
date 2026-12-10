@@ -42,7 +42,7 @@ function TestimonialCard({ t, starsVisible, reducedMotion }: { t: typeof testimo
       <svg width="28" height="20" viewBox="0 0 32 24" fill="none" className="mb-4 flex-shrink-0" aria-hidden="true">
         <path d="M2 14 Q 2 4 12 2 L 12 6 Q 6 7 6 14 L 12 14 L 12 22 L 2 22 Z M 18 14 Q 18 4 28 2 L 28 6 Q 22 7 22 14 L 28 14 L 28 22 L 18 22 Z" fill="#00C27A" fillOpacity="0.45"/>
       </svg>
-      <div className="flex gap-1 mb-3 flex-shrink-0" aria-label="5 out of 5 stars">
+      <div className="flex gap-1 mb-3 flex-shrink-0" role="img" aria-label="5 out of 5 stars">
         {[0, 1, 2, 3, 4].map((sIdx) => (
           <Star
             key={sIdx}
