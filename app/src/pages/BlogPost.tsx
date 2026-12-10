@@ -1,6 +1,6 @@
 ﻿import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
-import { FileText } from 'lucide-react';
+import { FileText, Activity, FileSearch, GitCompareArrows, ArrowRight } from 'lucide-react';
 import { getPost, getPosts, subscribe, type BlogPostData as ApiPost } from '@/lib/api';
 import { injectSchema, removeSchema } from '@/lib/schema';
 import { sanitizeHtml } from '@/lib/sanitize';
@@ -947,20 +947,54 @@ export function BlogPost() {
               <div dangerouslySetInnerHTML={{ __html: processedBody }} />
 
               {/* Internal Linking: Free AI SEO Tools & Comparisons */}
-              <div className="my-8 p-5 rounded-xl border" style={{ background: 'var(--card-bg)', borderColor: 'hsl(var(--border))' }}>
-                <div className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--accent-text)' }}>
+              <div className="my-10">
+                <div className="text-[11px] font-bold uppercase tracking-[0.12em] mb-3.5" style={{ color: 'var(--accent-text)' }}>
                   Free AI SEO Tools &amp; Comparisons
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-                  <Link to="/audit" className="font-semibold hover:underline" style={{ color: 'var(--text)' }}>
-                    Free AI &amp; Technical Site Audit →
-                  </Link>
-                  <Link to="/sitemap-checker" className="font-semibold hover:underline" style={{ color: 'var(--text)' }}>
-                    XML Sitemap &amp; Robots.txt Checker →
-                  </Link>
-                  <Link to="/compare/nightwatch" className="font-semibold hover:underline" style={{ color: 'var(--text)' }}>
-                    Serpely vs Nightwatch Comparison →
-                  </Link>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                  {[
+                    {
+                      to: '/audit',
+                      title: 'Free Site Audit',
+                      sub: 'Scan any URL for SEO & GEO',
+                      Icon: Activity,
+                    },
+                    {
+                      to: '/sitemap-checker',
+                      title: 'Sitemap Checker',
+                      sub: 'Validate XML & robots.txt',
+                      Icon: FileSearch,
+                    },
+                    {
+                      to: '/compare/nightwatch',
+                      title: 'Serpely vs Nightwatch',
+                      sub: 'Full feature comparison',
+                      Icon: GitCompareArrows,
+                    },
+                  ].map(({ to, title, sub, Icon }) => (
+                    <Link
+                      key={to}
+                      to={to}
+                      className="group flex items-start gap-3 p-4 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00C27A]/60"
+                      style={{ background: 'var(--card-bg)', borderColor: 'hsl(var(--border))' }}
+                    >
+                      <div
+                        className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
+                        style={{ background: 'rgba(0, 194, 122, 0.12)', color: '#00C27A' }}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1 text-sm font-bold leading-snug" style={{ color: 'var(--text)' }}>
+                          <span className="truncate">{title}</span>
+                          <ArrowRight className="w-3.5 h-3.5 flex-shrink-0 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                        </div>
+                        <p className="text-xs mt-1 leading-snug" style={{ color: 'var(--text-soft)', margin: 0 }}>
+                          {sub}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
 
