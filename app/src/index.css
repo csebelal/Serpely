@@ -1212,7 +1212,7 @@ h2 { letter-spacing: -0.045em; }
 .glow-card-s:hover::after {
   opacity: 1;
 }
-.glow-card-s > * {
+.glow-card-s > *:not(.absolute) {
   position: relative;
   z-index: 1;
 }
