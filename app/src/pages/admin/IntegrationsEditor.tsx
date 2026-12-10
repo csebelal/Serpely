@@ -29,10 +29,18 @@ const DEFAULT: IntegrationsData = {
   heroSubtext: 'Serpely integrates seamlessly with the tools you already use, making it easy to incorporate SEO into your existing workflow.',
   integrations: [
     {
+      category: 'AI / MCP',
+      items: [
+        { name: 'Serpely MCP Server', description: 'Connect Claude / Cursor to Serpely via /mcp — SEO, blog & audit tools. No extra VPS.', img: '/integration-logos/mcp.svg', abbr: 'MCP', color: '#00C27A', connected: true },
+        { name: 'Claude Desktop',     description: 'Paste serpely MCP JSON into claude_desktop_config.json', img: '/ai-logos/claude-color.svg', abbr: 'CL', color: '#D97757', connected: false },
+        { name: 'Cursor',             description: 'Add serpely MCP to ~/.cursor/mcp.json with your API key', img: '/integration-logos/cursor.svg', abbr: 'CU', color: '#4353FF', connected: false },
+      ],
+    },
+    {
       category: 'Analytics',
       items: [
         { name: 'Google Analytics',      description: 'Track website traffic and user behavior',    img: '/processed-logos/ribbon-ga4.png', abbr: 'GA', color: '#E37400', connected: true  },
-        { name: 'Google Search Console', description: 'Monitor search performance and indexing',    img: '/processed-logos/ribbon-gsc.png', abbr: 'SC', color: '#4285F4', connected: true  },
+        { name: 'Google Search Console', description: 'Monitor search performance and indexing',    img: '/processed-logos/ribbon-gsc.svg', abbr: 'SC', color: '#4285F4', connected: true  },
         { name: 'Adobe Analytics',       description: 'Enterprise analytics and reporting',         img: '/integration-logos/adobe.svg',            abbr: 'AA', color: '#E34220', connected: false },
       ],
     },

@@ -423,6 +423,7 @@ export function BlogPost() {
         .actions-ask-label{font-size:11px;font-weight:600;color:var(--text-faint);white-space:nowrap;}
         .ai-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:9px;border:1px solid hsl(var(--border));background:var(--card-bg);font-size:11.5px;font-weight:600;color:var(--text-soft);cursor:pointer;transition:border-color 0.15s,color 0.15s,transform 0.15s;font-family:'Satoshi',sans-serif;}
         .ai-pill:hover{border-color:var(--text-soft);color:var(--text);transform:translateY(-1px);}
+        [data-theme="dark"] .ai-pill-mono{filter:brightness(0) invert(1);}
         .ai-dot{width:13px;height:13px;border-radius:50%;flex-shrink:0;}
         .summarize-panel{display:none;margin-top:14px;background:var(--bg-subtle);border:1px solid rgba(0,194,122,0.18);border-radius:12px;padding:16px 18px;}
         .summarize-panel.open{display:block;}
@@ -905,16 +906,16 @@ export function BlogPost() {
                 <div className="actions-sep"></div>
                 <span className="actions-ask-label">Ask AI</span>
                 <button className="ai-pill" onClick={() => askAI("chatgpt")}>
-                  <img src="/Other Logos/openai-chatgpt-logo-icon-free-png.webp" alt="ChatGPT" width="13" height="13" style={{ borderRadius: 0 }} />ChatGPT
+                  <img src="/ai-logos/openai.svg" alt="ChatGPT" width="13" height="13" className="ai-pill-mono" style={{ borderRadius: 0 }} />ChatGPT
                 </button>
                 <button className="ai-pill" onClick={() => askAI("claude")}>
-                  <img src="/Other Logos/Claude-ai-icon.svg.png" alt="Claude" width="13" height="13" style={{ borderRadius: 0 }} />Claude
+                  <img src="/ai-logos/claude-color.svg" alt="Claude" width="13" height="13" style={{ borderRadius: 0 }} />Claude
                 </button>
                 <button className="ai-pill" onClick={() => askAI("google")}>
-                  <img src="/Other Logos/Google_Gemini_icon_2025.svg.webp" alt="Google AI" width="13" height="13" style={{ borderRadius: 0 }} />Google AI Mode
+                  <img src="/ai-logos/gemini-color.svg" alt="Google AI" width="13" height="13" style={{ borderRadius: 0 }} />Google AI Mode
                 </button>
                 <button className="ai-pill" onClick={() => askAI("deepseek")}>
-                  <img src="/Other Logos/Deepseek-logo-icon.svg.png" alt="DeepSeek" width="13" height="13" style={{ borderRadius: 0 }} />DeepSeek
+                  <img src="/ai-logos/deepseek-color.svg" alt="DeepSeek" width="13" height="13" style={{ borderRadius: 0 }} />DeepSeek
                 </button>
               </div>
             </div>

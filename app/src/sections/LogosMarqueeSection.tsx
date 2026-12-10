@@ -13,7 +13,7 @@ export function LogosMarqueeSection() {
   }, []);
 
   const logos = [
-    { name: 'Google Search Console', img: 'processed-logos/ribbon-gsc.png',        minWidth: 240, imgH: 44 },
+    { name: 'Google Search Console', img: 'processed-logos/ribbon-gsc.svg',        minWidth: 240, imgH: 44 },
     { name: 'GA4',                   img: 'processed-logos/ribbon-ga4.png',         minWidth: 170, imgH: 44 },
     { name: 'DataForSEO',            img: 'processed-logos/ribbon-dataforseo.png',  minWidth: 190, imgH: 54 },
     { name: 'OpenAI',                img: 'processed-logos/ribbon-openai.png',      minWidth: 190, imgH: 44 },
@@ -21,7 +21,7 @@ export function LogosMarqueeSection() {
     { name: 'Ahrefs',                img: 'processed-logos/ribbon-ahrefs.png',      minWidth: 190, imgH: 44 },
     { name: 'Perplexity',            img: 'processed-logos/ribbon-perplexity.png',  minWidth: 190, imgH: 44 },
     { name: 'WordPress',             img: 'processed-logos/ribbon-wordpress.png',   minWidth: 190, imgH: 44 },
-    { name: 'Anthropic',             img: 'processed-logos/ribbon-anthropic.png',   minWidth: 240, imgH: 44 },
+    { name: 'Anthropic',             img: 'processed-logos/ribbon-anthropic.svg',   minWidth: 240, imgH: 26 },
     { name: 'Webflow',               img: 'processed-logos/ribbon-webflow.png',     minWidth: 240, imgH: 44 },
   ];
 

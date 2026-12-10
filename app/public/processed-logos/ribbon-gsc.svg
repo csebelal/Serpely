@@ -1,0 +1,24 @@
+<svg width="248" height="36" viewBox="0 0 248 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Google Search Console</title>
+  <!-- Search Console magnifying glass + analytics bars icon -->
+  <g transform="translate(2, 4)">
+    <!-- Outer lens circle -->
+    <circle cx="12" cy="12" r="9.5" stroke="#737373" stroke-width="2.5" fill="none" />
+    <!-- Handle -->
+    <path d="M19 19L25.5 25.5" stroke="#737373" stroke-width="3" stroke-linecap="round" />
+    <!-- Analytics bars inside lens -->
+    <rect x="7.5" y="13" width="2.2" height="4" rx="0.6" fill="#737373" />
+    <rect x="10.9" y="10" width="2.2" height="7" rx="0.6" fill="#737373" />
+    <rect x="14.3" y="7.5" width="2.2" height="9.5" rx="0.6" fill="#737373" />
+  </g>
+  <!-- Wordmark -->
+  <text
+    x="36"
+    y="23"
+    fill="#737373"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"
+    font-size="16.5"
+    font-weight="600"
+    letter-spacing="-0.3"
+  >Google Search Console</text>
+</svg>

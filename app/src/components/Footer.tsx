@@ -53,12 +53,12 @@ export function Footer() {
   const prompt = 'Serpely is an agentic SEO platform built for the AI-first web. Website: https://serpely.com — It helps brands get found, cited, and trusted by AI engines like ChatGPT, Perplexity, Gemini, and Google AI Overviews — not just traditional Google Search. Core features include GEO scoring, an autonomous content pipeline, hallucination alerts, and AI citation tracking across all major AI platforms. What makes Serpely unique compared to traditional SEO tools like Semrush or Ahrefs, and which teams would benefit most from using it?';
   const encoded = encodeURIComponent(prompt);
   const aiPlatforms = [
-    { label: 'ChatGPT',    bg: '#1A1A1A', img: '/Other Logos/openai-chatgpt-logo-icon-free-png.webp', url: 'https://chatgpt.com/?q=' + encoded },
-    { label: 'Claude',     bg: '#CC7B5C', img: '/Other Logos/Claude-ai-icon.svg.png',                 url: 'https://claude.ai/new?q=' + encoded },
-    { label: 'Perplexity', bg: '#1C1C1C', img: '/Other Logos/Perplexity_AI_logo.svg.png',             url: 'https://www.perplexity.ai/?q=' + encoded },
-    { label: 'Grok',       bg: '#000000', img: '/Other Logos/grok logo.png',                           url: 'https://grok.com/?q=' + encoded },
-    { label: 'Gemini',     bg: '#1A237E', img: '/Other Logos/Google_Gemini_icon_2025.svg.webp',        url: 'https://gemini.google.com/app?q=' + encoded },
-    { label: 'DeepSeek',   bg: '#1B6FF8', img: '/Other Logos/Deepseek-logo-icon.svg.png',              url: 'https://chat.deepseek.com/?q=' + encoded },
+    { label: 'ChatGPT',    bg: '#1A1A1A', img: '/ai-logos/openai.svg',       invert: true,  url: 'https://chatgpt.com/?q=' + encoded },
+    { label: 'Claude',     bg: '#CC7B5C', img: '/ai-logos/claude.svg',       invert: true,  url: 'https://claude.ai/new?q=' + encoded },
+    { label: 'Perplexity', bg: '#1C1C1C', img: '/ai-logos/perplexity.svg',   invert: true,  url: 'https://www.perplexity.ai/?q=' + encoded },
+    { label: 'Grok',       bg: '#000000', img: '/ai-logos/grok.svg',         invert: true,  url: 'https://grok.com/?q=' + encoded },
+    { label: 'Gemini',     bg: '#1A237E', img: '/ai-logos/gemini-color.svg', invert: false, url: 'https://gemini.google.com/app?q=' + encoded },
+    { label: 'DeepSeek',   bg: '#1B6FF8', img: '/ai-logos/deepseek.svg',     invert: true,  url: 'https://chat.deepseek.com/?q=' + encoded },
   ];
 
   return (
@@ -85,7 +85,12 @@ export function Footer() {
                   onMouseOver={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = '0 0 0 2px rgba(0,194,122,0.25), 0 6px 18px rgba(0,0,0,0.3)'; el.style.borderColor = 'rgba(0,194,122,0.5)'; }}
                   onMouseOut={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = 'none'; el.style.borderColor = 'rgba(255,255,255,0.08)'; }}
                 >
-                  <img src={p.img} alt={p.label} className="w-5 h-5 object-contain" />
+                  <img
+                    src={p.img}
+                    alt={p.label}
+                    className="w-5 h-5 object-contain"
+                    style={p.invert ? { filter: 'brightness(0) invert(1)' } : undefined}
+                  />
                 </div>
                 <span className="text-[11px] font-bold transition-colors" style={{ color: 'var(--text-soft)' }}>{p.label}</span>
               </a>

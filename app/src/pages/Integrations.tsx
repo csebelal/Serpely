@@ -161,6 +161,10 @@ interface IntegrationCategory { category:string; items:IntegrationItem[]; }
 
 // ── Canonical logo per integration — fixes empty/wrong img from DB or defaults ──
 const LOGO_BY_NAME: Record<string,string> = {
+  'serpely mcp server': '/integration-logos/mcp.svg',
+  'claude desktop': '/ai-logos/claude-color.svg',
+  'cursor': '/integration-logos/cursor.svg',
+  'google search console': '/processed-logos/ribbon-gsc.svg',
   'adobe analytics': '/integration-logos/adobe.svg',
   'shopify': '/integration-logos/shopify.svg',
   'contentful': '/integration-logos/contentful.svg',
@@ -174,7 +178,7 @@ const LOGO_BY_NAME: Record<string,string> = {
   'tableau': '/integration-logos/tableau.svg',
   'zapier': '/integration-logos/zapier.svg',
 };
-const BROKEN_IMG = ['Other Logos/Google_Analytics_Logo_2019.svg.png', 'Other Logos/Slack-logo.png'];
+const BROKEN_IMG = ['Other Logos/Google_Analytics_Logo_2019.svg.png', 'Other Logos/Slack-logo.png', 'processed-logos/ribbon-gsc.png'];
 function normalizeIntegrations(cats: IntegrationCategory[]): IntegrationCategory[] {
   return cats.map(c=>({...c, items:c.items.map(it=>{
     let img = it.img.startsWith('/integrations/') ? it.img.replace('/integrations/', '/integration-logos/') : it.img;
@@ -197,20 +201,20 @@ function IntegrationLogo({ item }:{ item:IntegrationItem }) {
   return (
     <div style={{background:'#fff',borderRadius:10,padding:'6px 14px',display:'flex',alignItems:'center',justifyContent:'center',maxWidth:'100%'}}>
       <img src={item.img} alt={item.name} loading="lazy" onError={()=>setFailed(true)}
-        style={{maxWidth:'100%',maxHeight:32,width:'auto',height:'auto',objectFit:'contain',display:'block'}} />
+        style={{height:28,width:'auto',maxWidth:140,objectFit:'contain',display:'block'}} />
     </div>
   );
 }
 
 const defaultIntegrations: IntegrationCategory[] = [
   { category:'AI / MCP', items:[
-    { name:'Serpely MCP Server', description:'Connect Claude / Cursor to Serpely via /mcp — SEO, blog & audit tools. No extra VPS.', img:'', abbr:'MCP', color:'#00C27A', connected:true  },
-    { name:'Claude Desktop', description:'Paste serpely MCP JSON into claude_desktop_config.json', img:'', abbr:'CL', color:'#D97757', connected:false },
-    { name:'Cursor', description:'Add serpely MCP to ~/.cursor/mcp.json with your API key', img:'', abbr:'CU', color:'#4353FF', connected:false },
+    { name:'Serpely MCP Server', description:'Connect Claude / Cursor to Serpely via /mcp — SEO, blog & audit tools. No extra VPS.', img:'/integration-logos/mcp.svg', abbr:'MCP', color:'#00C27A', connected:true  },
+    { name:'Claude Desktop', description:'Paste serpely MCP JSON into claude_desktop_config.json', img:'/ai-logos/claude-color.svg', abbr:'CL', color:'#D97757', connected:false },
+    { name:'Cursor', description:'Add serpely MCP to ~/.cursor/mcp.json with your API key', img:'/integration-logos/cursor.svg', abbr:'CU', color:'#4353FF', connected:false },
   ]},
   { category:'Analytics', items:[
     { name:'Google Analytics',      description:'Track website traffic and user behavior',    img:'/processed-logos/ribbon-ga4.png', abbr:'GA', color:'#E37400', connected:true  },
-    { name:'Google Search Console', description:'Monitor search performance and indexing',    img:'/processed-logos/ribbon-gsc.png',                  abbr:'SC', color:'#4285F4', connected:true  },
+    { name:'Google Search Console', description:'Monitor search performance and indexing',    img:'/processed-logos/ribbon-gsc.svg',                  abbr:'SC', color:'#4285F4', connected:true  },
     { name:'Adobe Analytics',       description:'Enterprise analytics and reporting',         img:'/integration-logos/adobe.svg',            abbr:'AA', color:'#E34220', connected:false },
   ]},
   { category:'CMS', items:[
