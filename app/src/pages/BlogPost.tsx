@@ -946,6 +946,24 @@ export function BlogPost() {
               {/* Dynamic body from TipTap editor */}
               <div dangerouslySetInnerHTML={{ __html: processedBody }} />
 
+              {/* Internal Linking: Free AI SEO Tools & Comparisons */}
+              <div className="my-8 p-5 rounded-xl border" style={{ background: 'var(--card-bg)', borderColor: 'hsl(var(--border))' }}>
+                <div className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--accent-text)' }}>
+                  Free AI SEO Tools &amp; Comparisons
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                  <Link to="/audit" className="font-semibold hover:underline" style={{ color: 'var(--text)' }}>
+                    Free AI &amp; Technical Site Audit →
+                  </Link>
+                  <Link to="/sitemap-checker" className="font-semibold hover:underline" style={{ color: 'var(--text)' }}>
+                    XML Sitemap &amp; Robots.txt Checker →
+                  </Link>
+                  <Link to="/compare/nightwatch" className="font-semibold hover:underline" style={{ color: 'var(--text)' }}>
+                    Serpely vs Nightwatch Comparison →
+                  </Link>
+                </div>
+              </div>
+
               {/* Author Bio */}
               <div className="author-card">
                 <div className="author-avatar">{data.authorInitials || '??'}</div>
