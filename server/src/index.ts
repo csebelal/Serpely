@@ -375,7 +375,7 @@ function escapeHtml(s: string): string {
 
 function replaceMeta(html: string, og: BlogPageData): string {
   const origin = 'https://serpely.com';
-  const url = `${origin}/blog/${og.slug}`;
+  const url = `${origin}/${og.slug}`;
   const image = og.coverImage
     ? (og.coverImage.startsWith('http') ? og.coverImage : `${origin}${og.coverImage}`)
     : `${origin}/og-image.png`;
@@ -727,7 +727,7 @@ async function buildBlogListSsr(): Promise<string> {
     const items = posts.map(p => {
       const raw = (p as any);
       const excerpt = raw.excerpt || '';
-      return `<li><a href="/blog/${raw.slug}"><h2>${escapeHtml(raw.title || '')}</h2></a>${excerpt ? `<p>${escapeHtml(excerpt)}</p>` : ''}</li>`;
+      return `<li><a href="/${raw.slug}"><h2>${escapeHtml(raw.title || '')}</h2></a>${excerpt ? `<p>${escapeHtml(excerpt)}</p>` : ''}</li>`;
     }).join('');
     return `<div class="seo-article"><h1>Serpely Blog — AI Search & SEO Insights</h1><p>Latest articles about AI search visibility, citation tracking, and agentic SEO.</p><ul style="list-style:none;margin:0;padding:0">${items}</ul></div>`;
   } catch {
@@ -753,7 +753,7 @@ function buildBlogPostSsr(post: BlogPageData): string {
 
 function buildBlogPostHeadSchema(post: BlogPageData): string {
   const origin = 'https://serpely.com';
-  const url = `${origin}/blog/${post.slug}`;
+  const url = `${origin}/${post.slug}`;
   const image = post.coverImage
     ? (post.coverImage.startsWith('http') ? post.coverImage : `${origin}${post.coverImage}`)
     : `${origin}/og-image.png`;
@@ -977,7 +977,11 @@ app.use(async (req, res, next) => {
 
   const previewMatch = normPath.startsWith('/blog/preview/');
   const adminMatch = normPath.startsWith('/sp-super-admin');
-  const blogMatch = normPath.match(/^\/blog\/([a-z0-9-]+)$/);
+  const legacyBlogMatch = normPath.match(/^\/blog\/([a-z0-9-]+)$/);
+  if (legacyBlogMatch && legacyBlogMatch[1] !== 'category' && legacyBlogMatch[1] !== 'preview') {
+    res.redirect(301, `/${legacyBlogMatch[1]}`);
+    return;
+  }
   const isBlogList = normPath === '/blog';
   const isCrawler = CRAWLER_RE.test(req.headers['user-agent'] || '');
   const AUTH_PAGES = new Set(['/login', '/register', '/profile', '/dashboard']);
@@ -995,21 +999,8 @@ app.use(async (req, res, next) => {
     let html = fs.readFileSync(indexHtmlPath, 'utf-8');
     let serverSsr = '';
 
-    // Inject blog post OG meta + schema (everyone) + full content (crawlers/social)
-    if (blogMatch && !previewMatch) {
-      const post = await getBlogPageData(blogMatch[1]);
-      if (post) {
-        html = replaceMeta(html, post);
-        html = html.replace('</head>', buildBlogPostHeadSchema(post) + '\n</head>');
-        if (isCrawler) {
-          serverSsr = buildBlogPostSsr(post);
-        }
-      } else {
-        // Genuinely-missing slug → real 404, not soft-404 (avoids Google "soft 404" verdict)
-        res.status(404).set('Cache-Control', 'no-store').type('html').send(NOT_FOUND_HTML);
-        return;
-      }
-    } else if (isBlogList) {
+    // Inject blog list or static/blog-post OG meta + schema (everyone) + full content (crawlers/social)
+    if (isBlogList) {
       html = replaceStaticMeta(html, '/blog', {
         title: 'Serpely Blog — AI Search, GEO & LLM Visibility Insights',
         desc: 'Latest guides on AI search visibility, GEO scoring, ChatGPT/Perplexity citation tracking and agentic SEO workflows.',
@@ -1067,9 +1058,25 @@ app.use(async (req, res, next) => {
         res.status(404).type('html').send(NOT_FOUND_HTML);
         return;
       } else {
-        // Truly unknown route -> real 404 instead of SPA 200 soft-404
-        res.status(404).type('html').send(NOT_FOUND_HTML);
-        return;
+        const rootSlugMatch = normPath.match(/^\/([a-z0-9-]+)$/);
+        if (rootSlugMatch) {
+          const post = await getBlogPageData(rootSlugMatch[1]);
+          if (post) {
+            html = replaceMeta(html, post);
+            html = html.replace('</head>', buildBlogPostHeadSchema(post) + '\n</head>');
+            if (isCrawler) {
+              serverSsr = buildBlogPostSsr(post);
+            }
+          } else {
+            // Genuinely-missing slug → real 404, not soft-404 (avoids Google "soft 404" verdict)
+            res.status(404).set('Cache-Control', 'no-store').type('html').send(NOT_FOUND_HTML);
+            return;
+          }
+        } else {
+          // Truly unknown route -> real 404 instead of SPA 200 soft-404
+          res.status(404).type('html').send(NOT_FOUND_HTML);
+          return;
+        }
       }
     } else if (adminMatch || previewMatch) {
       html = html.replace(/<meta name="robots" content="[^"]*"/, '<meta name="robots" content="noindex,nofollow"');

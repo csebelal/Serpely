@@ -14,7 +14,7 @@ export async function pingSearchEngines(slugs: string[]): Promise<void> {
   if (!unique.length) return;
 
   const key = getIndexNowKey();
-  const urlList = unique.map(s => `${BASE_URL}/blog/${s}`);
+  const urlList = unique.map(s => `${BASE_URL}/${s}`);
 
   const indexNowBody = {
     host: BASE_URL.replace(/^https?:\/\//, ''),

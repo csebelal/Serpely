@@ -79,7 +79,7 @@ export function BlogPost() {
         setMeta('og:title', post.title, true);
         setMeta('og:description', excerpt, true);
         setMeta('og:type', 'article', true);
-        setMeta('og:url', `${window.location.origin}/blog/${post.slug}`, true);
+        setMeta('og:url', `${window.location.origin}/${post.slug}`, true);
         if (post.coverImage) {
           setMeta('og:image', post.coverImage, true);
           setMeta('twitter:image', post.coverImage);
@@ -89,7 +89,7 @@ export function BlogPost() {
         setMeta('twitter:description', excerpt);
         let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
         if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
-        canonical.href = `${window.location.origin}/blog/${post.slug}`;
+        canonical.href = `${window.location.origin}/${post.slug}`;
 
         // Article JSON-LD
         injectSchema('schema-article', {
@@ -110,7 +110,7 @@ export function BlogPost() {
           },
           datePublished: post.publishedAt,
           dateModified: post.updatedAt || post.publishedAt,
-          mainEntityOfPage: { '@type': 'WebPage', '@id': `${window.location.origin}/blog/${post.slug}` },
+          mainEntityOfPage: { '@type': 'WebPage', '@id': `${window.location.origin}/${post.slug}` },
           speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hero-sub', 'h2'] },
         });
 
@@ -121,7 +121,7 @@ export function BlogPost() {
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: window.location.origin },
             { '@type': 'ListItem', position: 2, name: 'Blog', item: `${window.location.origin}/blog` },
-            { '@type': 'ListItem', position: 3, name: post.title, item: `${window.location.origin}/blog/${post.slug}` },
+            { '@type': 'ListItem', position: 3, name: post.title, item: `${window.location.origin}/${post.slug}` },
           ],
         });
 
@@ -1064,7 +1064,7 @@ export function BlogPost() {
           <div className="related-grid">
             {relatedPosts.map(p => (
               <article key={p.slug} className="related-card">
-                <Link to={`/blog/${p.slug}`} className="related-card-img-wrap">
+                <Link to={`/${p.slug}`} className="related-card-img-wrap">
                   <div className="related-card-img" style={{ background: 'linear-gradient(135deg,#0a0a0a,#1a1a2e)' }}>
                     {p.coverImage
                       ? <img src={p.coverImage} alt={p.title} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -1074,7 +1074,7 @@ export function BlogPost() {
                 </Link>
                 <div className="related-card-body">
                   <span className="related-card-tag related-card-tag-green">{p.tagLabel}</span>
-                  <h3 className="related-card-title"><Link to={`/blog/${p.slug}`}>{p.title}</Link></h3>
+                  <h3 className="related-card-title"><Link to={`/${p.slug}`}>{p.title}</Link></h3>
                   <p className="related-card-excerpt">{p.excerpt}</p>
                   <div className="related-card-meta">
                     <span>{p.author}</span>

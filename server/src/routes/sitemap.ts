@@ -74,7 +74,7 @@ router.get('/sitemap.xml', async (_req: Request, res: Response) => {
         : '';
       return `
   <url>
-    <loc>${BASE_URL}/blog/${p.slug}</loc>
+    <loc>${BASE_URL}/${p.slug}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>${imageTag}

@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Wrench } from 'lucide-react';
 import { Navbar } from './components/Navbar';
@@ -142,6 +142,11 @@ function AnalyticsTracker() {
   return null;
 }
 
+function LegacyBlogRedirect() {
+  const { slug } = useParams<{ slug: string }>();
+  return <Navigate to={slug ? `/${slug}` : '/blog'} replace />;
+}
+
 function PublicShell() {
   const [maintenance, setMaintenance] = useState(false);
 
@@ -166,7 +171,7 @@ function PublicShell() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/category/:category" element={<Blog />} />
           <Route path="/blog/preview/:token" element={<PreviewBlogPost />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/blog/:slug" element={<LegacyBlogRedirect />} />
           <Route path="/author/:author" element={<Blog />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/product-tour" element={<ProductTour />} />
@@ -186,6 +191,7 @@ function PublicShell() {
           <Route path="/register" element={<Register />} />
           <Route path="/profile" element={<RequireAuth><Profile /></RequireAuth>} />
           <Route path="/dashboard" element={<RequireAuth><GoogleDashboard /></RequireAuth>} />
+          <Route path="/:slug" element={<BlogPost />} />
         </Routes>
       </main>
       <Footer />

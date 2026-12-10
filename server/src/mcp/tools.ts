@@ -37,7 +37,7 @@ async function blogList(args: any) {
   return posts.map((p: any) => ({
     title: p.title, slug: p.slug, excerpt: (p.excerpt || '').slice(0, 160),
     category: p.category || '', publishedAt: p.publishedAt || null,
-    url: `https://serpely.com/blog/${p.slug}`,
+    url: `https://serpely.com/${p.slug}`,
   }));
 }
 

@@ -106,10 +106,22 @@ router.get('/:slug', async (req: Request, res: Response) => {
 
 const BLOG_FIELDS = ['title', 'slug', 'excerpt', 'body', 'category', 'author', 'authorInitials', 'tagLabel', 'tagColor', 'tagAccent', 'coverImage', 'published', 'featured', 'publishedAt', 'tags', 'metaTitle', 'metaDescription', 'canonicalUrl', 'faq', 'cta'] as const;
 
+const RESERVED_ROOT_SLUGS = new Set([
+  'about', 'features', 'pricing', 'contact', 'blog', 'faq', 'product-tour',
+  'integrations', 'how-it-works', 'compare', 'audit', 'sitemap-checker',
+  'changelog', 'privacy', 'cookie-policy', 'terms', 'login', 'register',
+  'profile', 'dashboard', 'author', 'api', 'uploads', 'sp-super-admin',
+  'audit-preview',
+]);
+
 // POST /api/blog  (auth)
 router.post('/', verifyJWT, async (req: AuthRequest, res: Response) => {
   try {
     const data = pick(req.body, BLOG_FIELDS) as Record<string, unknown>;
+    if (typeof data.slug === 'string' && RESERVED_ROOT_SLUGS.has(data.slug.toLowerCase())) {
+      res.status(400).json({ error: `Slug "${data.slug}" is reserved by a site route.` });
+      return;
+    }
     if (typeof data.body === 'string') data.body = sanitizeBlogHtml(data.body);
     const post = new BlogPost(data);
     if (post.published && !post.publishedAt) post.publishedAt = new Date();
@@ -126,6 +138,10 @@ router.post('/', verifyJWT, async (req: AuthRequest, res: Response) => {
 router.put('/:id', verifyJWT, async (req: AuthRequest, res: Response) => {
   try {
     const data = pick(req.body, BLOG_FIELDS) as Record<string, unknown>;
+    if (typeof data.slug === 'string' && RESERVED_ROOT_SLUGS.has(data.slug.toLowerCase())) {
+      res.status(400).json({ error: `Slug "${data.slug}" is reserved by a site route.` });
+      return;
+    }
     if (typeof data.body === 'string') data.body = sanitizeBlogHtml(data.body);
     data.updatedAt = new Date();
     const post = await BlogPost.findByIdAndUpdate(req.params.id, data, { new: true });
