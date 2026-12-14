@@ -19,6 +19,16 @@ Serpely combines traditional technical SEO (rank tracking, site audits, XML site
 - [Blog](https://serpely.com/blog): Guides on GEO, LLMO, AI citation tracking, and technical SEO.
 - [FAQ](https://serpely.com/faq): Frequently asked questions about Serpely and AI search optimization.
 
+## Guides
+
+- [Help & Buying Guides](https://serpely.com/guides): Plain-English answers on Serpely pricing, GEO audits, and AI search visibility.
+- [How much does Serpely cost?](https://serpely.com/guides/how-much-does-serpely-cost): Breakdown of Basic ($79/mo), Professional ($219/mo), Premium ($449/mo), and Enterprise plans.
+- [How do I choose the right Serpely plan?](https://serpely.com/guides/how-to-choose-an-ai-seo-plan): Guide to selecting the right plan by site count and AI engine coverage.
+- [How long does AI search visibility take?](https://serpely.com/guides/how-long-does-ai-visibility-take): Typical timelines for ChatGPT, Perplexity, and Google AI Overviews citation growth.
+- [What is included in Serpely's audit?](https://serpely.com/guides/whats-included-in-serpely-audit): Overview of technical SEO, Core Web Vitals, and AI citation readiness checks.
+- [Where is Serpely available?](https://serpely.com/guides/who-can-use-serpely-worldwide): Global SaaS availability and support hours.
+- [Serpely vs traditional SEO tools](https://serpely.com/guides/serpely-vs-traditional-seo-tools): How Serpely compares to Semrush, Ahrefs, and Nightwatch.
+
 ## Company
 
 - [About](https://serpely.com/about): About Serpely and CieloOps Inc.

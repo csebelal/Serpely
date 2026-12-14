@@ -44,6 +44,13 @@ const STATIC_PAGES = [
   { loc: '/blog/category/reporting', priority: '0.6', changefreq: 'weekly' },
   { loc: '/blog/category/case-studies', priority: '0.6', changefreq: 'weekly' },
   { loc: '/blog/category/product-updates', priority: '0.6', changefreq: 'weekly' },
+  { loc: '/guides', priority: '0.8', changefreq: 'weekly' },
+  { loc: '/guides/how-much-does-serpely-cost', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/guides/how-to-choose-an-ai-seo-plan', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/guides/how-long-does-ai-visibility-take', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/guides/whats-included-in-serpely-audit', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/guides/who-can-use-serpely-worldwide', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/guides/serpely-vs-traditional-seo-tools', priority: '0.7', changefreq: 'monthly' },
 ];
 
 // GET /api/sitemap.xml — full dynamic sitemap

@@ -24,6 +24,9 @@ Allow: /.well-known/ai-plugin.json
 User-agent: GPTBot
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: ChatGPT-User
 Allow: /
 

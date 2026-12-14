@@ -24,6 +24,7 @@ const Pricing = lazy(() => import('./pages/Pricing').then(m => ({ default: m.Pri
 const Contact = lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
 const Blog = lazy(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
 const BlogPost = lazy(() => import('./pages/BlogPost').then(m => ({ default: m.BlogPost })));
+const Guides = lazy(() => import('./pages/Guides').then(m => ({ default: m.Guides })));
 const PreviewBlogPost = lazy(() => import('./pages/PreviewBlogPost').then(m => ({ default: m.PreviewBlogPost })));
 const FAQ = lazy(() => import('./pages/FAQ').then(m => ({ default: m.FAQ })));
 const ProductTour = lazy(() => import('./pages/ProductTour').then(m => ({ default: m.ProductTour })));
@@ -171,6 +172,8 @@ function PublicShell() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/category/:category" element={<Blog />} />
           <Route path="/blog/preview/:token" element={<PreviewBlogPost />} />
+          <Route path="/guides" element={<Guides />} />
+          <Route path="/guides/:slug" element={<Guides />} />
           <Route path="/blog/:slug" element={<LegacyBlogRedirect />} />
           <Route path="/author/:author" element={<Blog />} />
           <Route path="/faq" element={<FAQ />} />
