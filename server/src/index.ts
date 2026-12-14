@@ -1021,6 +1021,34 @@ app.use(async (req, res, next) => {
       } else if (AUTH_PAGES.has(normPath)) {
         // Auth pages exist but must never index
         html = html.replace(/<meta name="robots" content="[^"]*"/, '<meta name="robots" content="noindex,nofollow"');
+      } else if (normPath === '/guides') {
+        html = replaceStaticMeta(html, '/guides', {
+          title: 'Serpely Guides — AI Search, GEO & Pricing',
+          desc: 'Plain-English guides answering common questions about Serpely pricing, GEO audits, AI citation tracking, and platform comparisons.',
+          blocks: [{ h: 'Serpely Help & Buying Guides', p: 'Clear answers to common questions about Serpely pricing, GEO audits, AI search visibility, and platform comparisons.' }],
+        });
+        html = html.replace(/<link rel="canonical" href="[^"]*"/, '<link rel="canonical" href="https://serpely.com/guides"');
+      } else if (normPath.startsWith('/guides/')) {
+        const gSlug = normPath.split('/')[2] || '';
+        const KNOWN_GUIDES = new Set([
+          'how-much-does-serpely-cost',
+          'how-to-choose-an-ai-seo-plan',
+          'how-long-does-ai-visibility-take',
+          'whats-included-in-serpely-audit',
+          'who-can-use-serpely-worldwide',
+          'serpely-vs-traditional-seo-tools',
+        ]);
+        if (!KNOWN_GUIDES.has(gSlug)) {
+          res.status(404).type('html').send(NOT_FOUND_HTML);
+          return;
+        }
+        const gTitle = gSlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        html = replaceStaticMeta(html, '/guides', {
+          title: `${gTitle} | Serpely`,
+          desc: `Read Serpely's guide on ${gTitle.toLowerCase()} — pricing, GEO audits, and AI search visibility.`,
+          blocks: [{ h: gTitle, p: `Read Serpely's guide on ${gTitle.toLowerCase()}.` }],
+        });
+        html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="https://serpely.com/guides/${gSlug}"`);
       } else if (normPath.startsWith('/blog/category/')) {
         const cat = normPath.split('/')[3] || '';
         const KNOWN_CATS = new Set(['geo-aeo', 'agentic-seo', 'ai-seo-tools', 'technical-seo', 'keyword-strategy', 'llm-seo', 'reporting', 'case-studies', 'product-updates']);
