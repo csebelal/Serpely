@@ -70,32 +70,13 @@ const ConsentLogPage = lazy(() => import('./pages/admin/ConsentLogPage').then(m 
 const APIKeysManager = lazy(() => import('./pages/admin/APIKeysManager').then(m => ({ default: m.APIKeysManager })));
 const ChatbotTrainer = lazy(() => import('./pages/admin/ChatbotTrainer').then(m => ({ default: m.ChatbotTrainer })));
 
-// Chat loads only when the browser is idle (or on first interaction) —
-// its markdown parser (~167KB) must not compete with first paint.
+// Chat loads 3 seconds after entering the site so first paint stays fast
+// and the Visor enters smoothly.
 function DeferredChatWidget() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    let done = false;
-    const go = () => {
-      if (done) return;
-      done = true;
-      setReady(true);
-    };
-    const t = setTimeout(go, 8000);
-    let idleId = 0;
-    if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(go, { timeout: 9000 });
-    }
-    window.addEventListener('pointerdown', go, { once: true, passive: true });
-    window.addEventListener('scroll', go, { once: true, passive: true });
-    window.addEventListener('keydown', go, { once: true, passive: true });
-    return () => {
-      clearTimeout(t);
-      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
-      window.removeEventListener('pointerdown', go);
-      window.removeEventListener('scroll', go);
-      window.removeEventListener('keydown', go);
-    };
+    const t = setTimeout(() => setReady(true), 3000);
+    return () => clearTimeout(t);
   }, []);
   if (!ready) return null;
   return (

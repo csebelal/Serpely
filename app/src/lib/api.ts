@@ -608,3 +608,15 @@ export const getChatbotConversation = (id: string) =>
   api.get<ChatbotConversationDetail>(`/api/chatbot/admin/conversations/${id}`);
 export const deleteChatbotConversation = (id: string) =>
   api.delete(`/api/chatbot/admin/conversations/${id}`);
+
+export interface ChatbotLeadData {
+  _id: string;
+  email: string;
+  firstQuestion: string;
+  chatCount: number;
+  lastSeenAt: string;
+  createdAt: string;
+}
+
+export const getChatbotLeads = () => api.get<ChatbotLeadData[]>('/api/chatbot/admin/leads');
+export const deleteChatbotLead = (id: string) => api.delete(`/api/chatbot/admin/leads/${id}`);

@@ -546,6 +546,17 @@ export function ChatWidget() {
           bottom: 24px;
           right: 24px;
           z-index: 10000;
+          animation: serpely-launcher-enter 0.42s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+        }
+        @keyframes serpely-launcher-enter {
+          0% {
+            opacity: 0;
+            transform: translateY(16px) scale(0.55);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
         }
         .serpely-chat-launcher-btn {
           width: 60px;
@@ -560,6 +571,7 @@ export function ChatWidget() {
           bottom: 30px;
           right: 94px;
           z-index: 9999;
+          animation: serpely-launcher-enter 0.42s 0.08s cubic-bezier(0.22, 1.15, 0.36, 1) both;
           transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .serpely-chat-teaser:hover {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Bot, Plus, Trash2, Save, MessageSquare, Sparkles, BookOpen, CheckCircle2, AlertCircle, Volume2 } from 'lucide-react';
+import { Bot, Plus, Trash2, Save, MessageSquare, Sparkles, BookOpen, CheckCircle2, AlertCircle, Volume2, Mail, Download, Copy } from 'lucide-react';
 import { CHAT_SOUND_PRESETS, playChatSound } from '@/lib/chatSounds';
 import {
   getChatbotConfig,
@@ -7,14 +7,17 @@ import {
   getChatbotConversations,
   getChatbotConversation,
   deleteChatbotConversation,
+  getChatbotLeads,
+  deleteChatbotLead,
   type ChatbotConfigData,
   type ChatbotTone,
   type ChatbotQaPair,
   type ChatbotConversationSummary,
   type ChatbotConversationDetail,
+  type ChatbotLeadData,
 } from '@/lib/api';
 
-type Tab = 'training' | 'qa' | 'chats';
+type Tab = 'training' | 'qa' | 'chats' | 'leads';
 
 const TONE_OPTIONS: { value: ChatbotTone; label: string; desc: string }[] = [
   {
@@ -48,6 +51,10 @@ export function ChatbotTrainer() {
   const [selectedConv, setSelectedConv] = useState<ChatbotConversationDetail | null>(null);
   const [loadingConvs, setLoadingConvs] = useState(false);
 
+  const [leads, setLeads] = useState<ChatbotLeadData[]>([]);
+  const [loadingLeads, setLoadingLeads] = useState(false);
+  const [leadSearch, setLeadSearch] = useState('');
+
   useEffect(() => {
     getChatbotConfig()
       .then((res) => setConfig(res.data))
@@ -62,6 +69,15 @@ export function ChatbotTrainer() {
       .then((res) => setConversations(res.data))
       .catch(() => setStatus({ type: 'err', text: 'Failed to load recent conversations.' }))
       .finally(() => setLoadingConvs(false));
+  }, [tab]);
+
+  useEffect(() => {
+    if (tab !== 'leads') return;
+    setLoadingLeads(true);
+    getChatbotLeads()
+      .then((res) => setLeads(res.data))
+      .catch(() => setStatus({ type: 'err', text: 'Failed to load visitor leads.' }))
+      .finally(() => setLoadingLeads(false));
   }, [tab]);
 
   async function handleSave(nextConfig?: ChatbotConfigData) {
@@ -230,6 +246,7 @@ export function ChatbotTrainer() {
           { id: 'training' as Tab, label: 'Persona & Knowledge', Icon: BookOpen },
           { id: 'qa' as Tab, label: `Custom Q&A (${config.qaPairs?.length || 0})`, Icon: Sparkles },
           { id: 'chats' as Tab, label: 'Recent Visitor Chats', Icon: MessageSquare },
+          { id: 'leads' as Tab, label: 'Visitor Leads', Icon: Mail },
         ].map(({ id, label, Icon }) => {
           const active = tab === id;
           return (
@@ -610,6 +627,138 @@ export function ChatbotTrainer() {
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {/* Tab 4: Visitor Leads (Permanent Emails) */}
+      {tab === 'leads' && (
+        <div style={{ background: '#fff', borderRadius: 14, padding: 20, boxShadow: '0 1px 4px rgba(15,23,42,0.05)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 14 }}>
+            <div>
+              <div style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>
+                Captured Visitor Emails ({leads.length})
+              </div>
+              <div style={{ fontSize: 12, color: '#64748b' }}>
+                Saved permanently from the chatbot email gate.
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              <input
+                type="text"
+                value={leadSearch}
+                onChange={(e) => setLeadSearch(e.target.value)}
+                placeholder="Search email or question..."
+                style={{ padding: '7px 12px', borderRadius: 9, border: '1px solid #cbd5e1', fontSize: 12.5, width: 210 }}
+              />
+              <button
+                type="button"
+                disabled={leads.length === 0}
+                onClick={() => {
+                  const rows = [
+                    ['Email', 'First Question', 'Chats', 'Last Seen'],
+                    ...leads.map((l) => [
+                      l.email,
+                      `"${(l.firstQuestion || '').replace(/"/g, '""')}"`,
+                      String(l.chatCount),
+                      new Date(l.lastSeenAt).toISOString(),
+                    ]),
+                  ];
+                  const csv = rows.map((r) => r.join(',')).join('\n');
+                  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                  const a = document.createElement('a');
+                  a.href = URL.createObjectURL(blob);
+                  a.download = 'serpely-chatbot-leads.csv';
+                  a.click();
+                }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '7px 12px',
+                  borderRadius: 9,
+                  border: '1px solid #cbd5e1',
+                  background: '#f8fafc',
+                  color: '#0f172a',
+                  fontSize: 12,
+                  fontWeight: 600,
+                  cursor: leads.length > 0 ? 'pointer' : 'not-allowed',
+                  opacity: leads.length > 0 ? 1 : 0.5,
+                }}
+              >
+                <Download size={13} />
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          {loadingLeads ? (
+            <div style={{ padding: 20, fontSize: 13, color: '#94a3b8' }}>Loading visitor leads...</div>
+          ) : leads.length === 0 ? (
+            <div style={{ padding: 24, textAlign: 'center', fontSize: 13, color: '#94a3b8' }}>
+              No visitor emails captured yet.
+            </div>
+          ) : (
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#64748b', fontSize: 11.5 }}>
+                    <th style={{ padding: '8px 10px' }}>Email</th>
+                    <th style={{ padding: '8px 10px' }}>First Question</th>
+                    <th style={{ padding: '8px 10px' }}>Chats</th>
+                    <th style={{ padding: '8px 10px' }}>Last Seen</th>
+                    <th style={{ padding: '8px 10px', textAlign: 'right' }}>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {leads
+                    .filter((l) => {
+                      const q = leadSearch.trim().toLowerCase();
+                      if (!q) return true;
+                      return l.email.toLowerCase().includes(q) || l.firstQuestion.toLowerCase().includes(q);
+                    })
+                    .map((l) => (
+                      <tr key={l._id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <td style={{ padding: '10px', fontWeight: 600, color: '#0f172a' }}>
+                          <a href={`mailto:${l.email}`} style={{ color: '#00754A', textDecoration: 'none' }}>
+                            {l.email}
+                          </a>
+                        </td>
+                        <td style={{ padding: '10px', color: '#475569', maxWidth: 320, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {l.firstQuestion || '—'}
+                        </td>
+                        <td style={{ padding: '10px', color: '#334155' }}>{l.chatCount}</td>
+                        <td style={{ padding: '10px', color: '#64748b', fontSize: 12 }}>
+                          {new Date(l.lastSeenAt).toLocaleString()}
+                        </td>
+                        <td style={{ padding: '10px', textAlign: 'right' }}>
+                          <div style={{ display: 'inline-flex', gap: 6 }}>
+                            <button
+                              type="button"
+                              title="Copy email"
+                              onClick={() => navigator.clipboard?.writeText(l.email)}
+                              style={{ padding: 5, borderRadius: 7, border: 'none', background: '#f1f5f9', color: '#475569', cursor: 'pointer' }}
+                            >
+                              <Copy size={13} />
+                            </button>
+                            <button
+                              type="button"
+                              title="Delete lead"
+                              onClick={async () => {
+                                await deleteChatbotLead(l._id);
+                                setLeads((prev) => prev.filter((item) => item._id !== l._id));
+                              }}
+                              style={{ padding: 5, borderRadius: 7, border: 'none', background: '#fef2f2', color: '#ef4444', cursor: 'pointer' }}
+                            >
+                              <Trash2 size={13} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       )}
     </div>

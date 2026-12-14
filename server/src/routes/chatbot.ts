@@ -2,6 +2,7 @@ import { Router, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import mongoose from 'mongoose';
 import ChatConversation from '../models/ChatConversation';
+import ChatbotLead from '../models/ChatbotLead';
 import { getOrCreateChatbotConfig, type ChatbotTone, type ChatSoundPreset } from '../models/ChatbotConfig';
 import { verifyJWT, type AuthRequest } from '../middleware/auth';
 import { formatGeminiError, invalidateChatbotCache, streamGeminiReply } from '../lib/gemini';
@@ -48,12 +49,35 @@ function sanitizeEmail(raw: unknown): string | undefined {
   return EMAIL_RE.test(trimmed) ? trimmed : undefined;
 }
 
+async function upsertVisitorLead(email: string | undefined, question?: string): Promise<void> {
+  if (!email) return;
+  try {
+    await ChatbotLead.findOneAndUpdate(
+      { email },
+      {
+        $set: { lastSeenAt: new Date() },
+        $inc: { chatCount: 1 },
+        $setOnInsert: {
+          email,
+          firstQuestion: (question || '').trim().slice(0, 300),
+        },
+      },
+      { upsert: true, new: true }
+    );
+  } catch {
+    /* non-blocking lead capture */
+  }
+}
+
 router.post('/conversations', conversationLimiter, async (req: Request, res: Response) => {
   try {
     const rawTitle = typeof req.body?.title === 'string' ? req.body.title.trim() : '';
     const title = (rawTitle || 'New conversation').slice(0, 100);
     const visitorEmail = sanitizeEmail(req.body?.visitorEmail);
     const conv = await ChatConversation.create({ title, visitorEmail, messages: [] });
+    if (visitorEmail) {
+      void upsertVisitorLead(visitorEmail, rawTitle);
+    }
     res.status(201).json({ _id: String(conv._id), title: conv.title });
   } catch (err) {
     console.error('[chatbot] Failed to create conversation:', err);
@@ -89,8 +113,10 @@ router.post('/chat', chatLimiter, async (req: Request, res: Response) => {
       visitorEmail,
       messages: [],
     });
+    if (visitorEmail) void upsertVisitorLead(visitorEmail, rawMessage);
   } else if (visitorEmail && !conversation.visitorEmail) {
     conversation.visitorEmail = visitorEmail;
+    void upsertVisitorLead(visitorEmail, rawMessage);
   }
 
   res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
@@ -283,5 +309,39 @@ router.delete('/admin/conversations/:id', verifyJWT, async (req: AuthRequest, re
   } catch (err) {
     console.error('[chatbot] Failed to delete conversation:', err);
     res.status(500).json({ error: 'Failed to delete conversation.' });
+  }
+});
+
+router.get('/admin/leads', verifyJWT, async (_req: AuthRequest, res: Response) => {
+  try {
+    const leads = await ChatbotLead.find().sort({ lastSeenAt: -1 }).limit(500).lean();
+    res.json(
+      leads.map((l) => ({
+        _id: String(l._id),
+        email: l.email,
+        firstQuestion: l.firstQuestion || '',
+        chatCount: l.chatCount || 1,
+        lastSeenAt: l.lastSeenAt,
+        createdAt: l.createdAt,
+      }))
+    );
+  } catch (err) {
+    console.error('[chatbot] Failed to load visitor leads:', err);
+    res.status(500).json({ error: 'Failed to load visitor leads.' });
+  }
+});
+
+router.delete('/admin/leads/:id', verifyJWT, async (req: AuthRequest, res: Response) => {
+  try {
+    const id = String(req.params.id || '');
+    if (!mongoose.isValidObjectId(id)) {
+      res.status(400).json({ error: 'Invalid lead ID.' });
+      return;
+    }
+    await ChatbotLead.findByIdAndDelete(id);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('[chatbot] Failed to delete lead:', err);
+    res.status(500).json({ error: 'Failed to delete lead.' });
   }
 });
