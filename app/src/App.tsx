@@ -68,6 +68,7 @@ const SEOManager = lazy(() => import('./pages/admin/SEOManager').then(m => ({ de
 const AuditLogPage = lazy(() => import('./pages/admin/AuditLogPage').then(m => ({ default: m.AuditLogPage })));
 const ConsentLogPage = lazy(() => import('./pages/admin/ConsentLogPage').then(m => ({ default: m.ConsentLogPage })));
 const APIKeysManager = lazy(() => import('./pages/admin/APIKeysManager').then(m => ({ default: m.APIKeysManager })));
+const ChatbotTrainer = lazy(() => import('./pages/admin/ChatbotTrainer').then(m => ({ default: m.ChatbotTrainer })));
 
 // Chat loads only when the browser is idle (or on first interaction) —
 // its markdown parser (~167KB) must not compete with first paint.
@@ -236,6 +237,7 @@ function App() {
               <Route path="pricing" element={<PricingEditor />} />
               <Route path="testimonials" element={<TestimonialsManager />} />
               <Route path="faq" element={<FAQManager />} />
+              <Route path="chatbot" element={<ChatbotTrainer />} />
               <Route path="media" element={<MediaLibrary />} />
               <Route path="users" element={<Users />} />
               <Route path="settings" element={<Settings />} />

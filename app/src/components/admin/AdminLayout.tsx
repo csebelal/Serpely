@@ -3,7 +3,7 @@ import { NavLink, useNavigate, useLocation, Outlet } from 'react-router-dom';
 import {
   LayoutDashboard, Home, Building2, Zap, Plug, Scale, FileText, Tag,
   Menu, PanelBottom, Quote, HelpCircle, Image, Mail, Users, Megaphone,
-  History, Search, Key, ScrollText, Cookie, UserCog, Settings,
+  History, Search, Key, ScrollText, Cookie, UserCog, Settings, Bot,
   PanelLeftClose, PanelLeftOpen, LogOut, X, type LucideIcon,
 } from 'lucide-react';
 import { logoutAdmin } from '@/lib/api';
@@ -25,6 +25,7 @@ const NAV: NavEntry[] = [
   { to: '/sp-super-admin/footer', label: 'Footer', Icon: PanelBottom },
   { to: '/sp-super-admin/testimonials', label: 'Testimonials', Icon: Quote },
   { to: '/sp-super-admin/faq', label: 'FAQ', Icon: HelpCircle },
+  { to: '/sp-super-admin/chatbot', label: 'Chatbot AI', Icon: Bot },
   { to: '/sp-super-admin/media', label: 'Media', Icon: Image },
   null,
   { to: '/sp-super-admin/contact', label: 'Contact Inbox', Icon: Mail },

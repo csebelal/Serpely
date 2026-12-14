@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useSEOMeta } from '@/hooks/useSEOMeta';
 import { PageBackground } from '@/components/backgrounds/PageBackground';
 import { injectSchema, removeSchema } from '@/lib/schema';
@@ -67,8 +67,14 @@ export function Audit() {
     description: 'Crawl up to 300 pages with Google lab data: Performance, Accessibility, Technical SEO, On-page content and AI citation readiness.',
   });
   const { id } = useParams<{ id: string }>();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const [url, setUrl] = useState('');
+  const [url, setUrl] = useState(() => searchParams.get('url') || '');
+
+  useEffect(() => {
+    const prefill = searchParams.get('url');
+    if (prefill) setUrl(prefill);
+  }, [searchParams]);
   const [, setJobId] = useState<string | null>(null);
   const [stage, setStage] = useState('');
   const [pagesDone, setPagesDone] = useState(0);

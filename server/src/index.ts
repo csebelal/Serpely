@@ -51,6 +51,7 @@ import publicAuditRouter from './routes/publicAudit';
 import sitemapCheckRouter from './routes/sitemapCheck';
 import googleRouter from './routes/google';
 import mcpRouter from './routes/mcp';
+import chatbotRouter from './routes/chatbot';
 import AdminUser from './models/AdminUser';
 import SiteSettings from './models/SiteSettings';
 import BlogPost from './models/BlogPost';
@@ -197,6 +198,7 @@ app.use('/api/keys', apiKeysRouter);
 app.use('/api/public-audit', publicAuditRouter);
 app.use('/api/sitemap-check', sitemapCheckRouter);
 app.use('/api/google', googleRouter);
+app.use('/api/chatbot', chatbotRouter);
 app.use('/mcp', mcpRouter);
 
 app.use('/api', sitemapRouter);

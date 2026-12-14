@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   AlertOctagon,
   AlertTriangle,
@@ -274,7 +274,13 @@ export function SitemapChecker() {
   });
 
   const { id } = useParams<{ id: string }>();
-  const [url, setUrl] = useState('');
+  const [searchParams] = useSearchParams();
+  const [url, setUrl] = useState(() => searchParams.get('url') || '');
+
+  useEffect(() => {
+    const prefill = searchParams.get('url');
+    if (prefill) setUrl(prefill);
+  }, [searchParams]);
   const [running, setRunning] = useState(false);
   const [err, setErr] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');

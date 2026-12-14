@@ -555,3 +555,56 @@ export interface APIKeyData {
 export const getAPIKeys = () => api.get<APIKeyData[]>('/api/keys');
 export const createAPIKey = (name: string) => api.post<APIKeyData>('/api/keys', { name });
 export const deleteAPIKey = (id: string) => api.delete(`/api/keys/${id}`);
+
+import type { ChatSoundPreset } from './chatSounds';
+
+// ── Chatbot Training (Admin) ─────────────────────────────────────────────────
+export type ChatbotTone = 'friendly-human' | 'professional-warm' | 'concise-direct';
+
+export interface ChatbotQaPair {
+  _id?: string;
+  question: string;
+  answer: string;
+  enabled: boolean;
+}
+
+export interface ChatbotConfigData {
+  _id?: string;
+  enabled: boolean;
+  botName: string;
+  tone: ChatbotTone;
+  systemPersona: string;
+  knowledgeBase: string;
+  qaPairs: ChatbotQaPair[];
+  temperature: number;
+  popupSound?: ChatSoundPreset;
+  updatedAt?: string;
+}
+
+export interface ChatbotConversationSummary {
+  _id: string;
+  title: string;
+  visitorEmail?: string;
+  messageCount: number;
+  lastMessage: string;
+  updatedAt: string;
+  createdAt: string;
+}
+
+export interface ChatbotConversationDetail {
+  _id: string;
+  title: string;
+  visitorEmail?: string;
+  messages: { role: 'user' | 'model'; content: string; createdAt: string }[];
+  updatedAt: string;
+}
+
+export const getChatbotConfig = () => api.get<ChatbotConfigData>('/api/chatbot/admin/config');
+export const updateChatbotConfig = (data: Partial<ChatbotConfigData>) =>
+  api.put<ChatbotConfigData>('/api/chatbot/admin/config', data);
+export const getChatbotConversations = () =>
+  api.get<ChatbotConversationSummary[]>('/api/chatbot/admin/conversations');
+export const getChatbotConversation = (id: string) =>
+  api.get<ChatbotConversationDetail>(`/api/chatbot/admin/conversations/${id}`);
+export const deleteChatbotConversation = (id: string) =>
+  api.delete(`/api/chatbot/admin/conversations/${id}`);

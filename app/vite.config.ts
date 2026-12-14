@@ -37,11 +37,6 @@ export default defineConfig({
         target: process.env.VITE_PROXY_TARGET ?? 'http://localhost:4000',
         changeOrigin: true,
       },
-      '/chatbot': {
-        target: 'http://localhost:5000',
-        changeOrigin: true,
-        rewrite: (p: string) => p.replace(/^\/chatbot/, ''),
-      },
     },
   },
 });
