@@ -426,7 +426,7 @@ export function ChatbotTrainer() {
               rows={9}
               value={config.knowledgeBase}
               onChange={(e) => setConfig({ ...config, knowledgeBase: e.target.value })}
-              placeholder="Example:&#10;- We offer a 14-day free trial with no credit card required.&#10;- Enterprise customers get dedicated Slack support and custom API limits.&#10;- Support email: support@serpely.com"
+              placeholder="Example:&#10;- We do not offer a free trial, but visitors can run a Free Site Audit anytime.&#10;- Enterprise customers get dedicated Slack support and custom API limits.&#10;- Support email: support@serpely.com"
               style={{ width: '100%', padding: '10px 12px', borderRadius: 10, border: '1px solid #cbd5e1', fontSize: 13, lineHeight: 1.55, resize: 'vertical' }}
             />
             <div style={{ textAlign: 'right', fontSize: 11, color: '#94a3b8', marginTop: 4 }}>
