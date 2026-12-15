@@ -37,6 +37,7 @@ const Changelog = lazy(() => import('./pages/Changelog').then(m => ({ default: m
 const Privacy = lazy(() => import('./pages/Privacy').then(m => ({ default: m.Privacy })));
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy').then(m => ({ default: m.CookiePolicy })));
 const Terms = lazy(() => import('./pages/Terms').then(m => ({ default: m.Terms })));
+const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
 const ChatWidget = lazy(() => import('./components/ChatWidget').then(m => ({ default: m.ChatWidget })));
 
 // Admin pages — code-split per route
@@ -180,6 +181,7 @@ function PublicShell() {
           <Route path="/profile" element={<RequireAuth><Profile /></RequireAuth>} />
           <Route path="/dashboard" element={<RequireAuth><GoogleDashboard /></RequireAuth>} />
           <Route path="/:slug" element={<BlogPost />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

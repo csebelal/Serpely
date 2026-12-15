@@ -4,6 +4,7 @@ import { FileText, Activity, FileSearch, GitCompareArrows, ArrowRight } from 'lu
 import { getPost, getPosts, subscribe, type BlogPostData as ApiPost } from '@/lib/api';
 import { injectSchema, removeSchema } from '@/lib/schema';
 import { sanitizeHtml } from '@/lib/sanitize';
+import { NotFound } from './NotFound';
 
 function extractHeadings(html: string): { level: 2 | 3; text: string; id: string }[] {
   return Array.from(html.matchAll(/<h([23])[^>]*?>([\s\S]*?)<\/h[23]>/gi)).map(([, level, inner]) => {
@@ -287,17 +288,7 @@ export function BlogPost() {
   }
 
   if (!data) {
-    return (
-      <div style={{ padding: "120px 24px", textAlign: "center", fontFamily: "Satoshi, sans-serif" }}>
-        <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "12px" }}>Post not found</h1>
-        <p style={{ color: "#737373", marginBottom: "24px" }}>
-          The article you're looking for doesn't exist or has been moved.
-        </p>
-        <Link to="/blog" style={{ color: "#00C27A", fontWeight: 700, textDecoration: "underline" }}>
-          ← Back to Blog
-        </Link>
-      </div>
-    );
+    return <NotFound />;
   }
 
   const formattedDate = data.publishedAt
