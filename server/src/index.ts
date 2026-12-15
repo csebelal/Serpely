@@ -1098,13 +1098,13 @@ app.use(async (req, res, next) => {
               serverSsr = buildBlogPostSsr(post);
             }
           } else {
-            // Genuinely-missing slug → real 404, not soft-404 (avoids Google "soft 404" verdict)
-            res.status(404).set('Cache-Control', 'no-store').type('html').send(NOT_FOUND_HTML);
+            // Genuinely-missing slug → real 404 with React NotFound SPA (avoids Google "soft 404" verdict)
+            res.status(404).set('Cache-Control', 'no-store').type('html').send(applyScriptNonce(html, nonce));
             return;
           }
         } else {
-          // Truly unknown route -> real 404 instead of SPA 200 soft-404
-          res.status(404).type('html').send(NOT_FOUND_HTML);
+          // Truly unknown route -> real 404 with React NotFound SPA
+          res.status(404).set('Cache-Control', 'no-store').type('html').send(applyScriptNonce(html, nonce));
           return;
         }
       }
