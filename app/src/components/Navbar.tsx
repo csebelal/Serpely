@@ -234,18 +234,27 @@ export function Navbar() {
               <div className="pt-2.5"><div className="rounded-2xl p-2"
               style={{ background: 'var(--card-bg)', border: '1px solid hsl(var(--border))', boxShadow: '0 24px 60px rgba(10,10,10,0.12)', minWidth: '220px' }}>
               {[
-                { label: 'Blog', desc: 'SEO & GEO insights', href: '/blog' },
-                { label: 'Affiliate Program', desc: 'Earn 30% recurring', href: '/register' },
-                { label: 'FAQ', desc: 'Common questions answered', href: '/faq' },
-                { label: 'Technical Docs', desc: 'API & integration guides', href: '/integrations' },
-              ].map(item => (
-                <Link key={item.label} to={item.href} onClick={() => setOpenDropdown(null)} className="nav-drop-item">
-                  <div>
-                    <div className="text-sm font-bold" style={{ color: 'var(--text)' }}>{item.label}</div>
-                    <div className="text-xs font-medium" style={{ color: 'var(--text-soft)' }}>{item.desc}</div>
-                  </div>
-                </Link>
-              ))}
+                { label: 'Blog', desc: 'SEO & GEO insights', href: '/blog', external: false },
+                { label: 'Affiliate Program', desc: 'Earn 30% recurring', href: 'https://app.serpely.com/register', external: true },
+                { label: 'FAQ', desc: 'Common questions answered', href: '/faq', external: false },
+                { label: 'Technical Docs', desc: 'API & integration guides', href: '/integrations', external: false },
+              ].map(item =>
+                item.external ? (
+                  <a key={item.label} href={item.href} onClick={() => setOpenDropdown(null)} className="nav-drop-item">
+                    <div>
+                      <div className="text-sm font-bold" style={{ color: 'var(--text)' }}>{item.label}</div>
+                      <div className="text-xs font-medium" style={{ color: 'var(--text-soft)' }}>{item.desc}</div>
+                    </div>
+                  </a>
+                ) : (
+                  <Link key={item.label} to={item.href} onClick={() => setOpenDropdown(null)} className="nav-drop-item">
+                    <div>
+                      <div className="text-sm font-bold" style={{ color: 'var(--text)' }}>{item.label}</div>
+                      <div className="text-xs font-medium" style={{ color: 'var(--text-soft)' }}>{item.desc}</div>
+                    </div>
+                  </Link>
+                )
+              )}
             </div></div></div>
           </div>
 
@@ -319,14 +328,14 @@ export function Navbar() {
             </div>
           ) : (
             <>
-              <Link to="/login" className="hidden sm:block nav-link-pill nav-link-underline"
+              <a href="https://app.serpely.com/login" className="hidden sm:block nav-link-pill nav-link-underline"
                 style={{ textDecoration: 'none' }}>
                 Login
-              </Link>
-              <Link to="/register" className="btn-accent-s btn-shine btn-shine-auto hidden sm:inline-flex" style={{ padding: '9px 16px', fontSize: '13.5px', borderRadius: '12px' }}>
+              </a>
+              <a href="https://app.serpely.com/register" className="btn-accent-s btn-shine btn-shine-auto hidden sm:inline-flex" style={{ padding: '9px 16px', fontSize: '13.5px', borderRadius: '12px', textDecoration: 'none' }}>
                 Get Started
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-              </Link>
+              </a>
             </>
           )}
 
@@ -377,8 +386,8 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Link to="/login" className="btn-secondary-s justify-center" onClick={() => setIsMobileMenuOpen(false)}>Login</Link>
-                <Link to="/register" className="btn-accent-s justify-center" onClick={() => setIsMobileMenuOpen(false)}>Get Started</Link>
+                <a href="https://app.serpely.com/login" className="btn-secondary-s justify-center" onClick={() => setIsMobileMenuOpen(false)}>Login</a>
+                <a href="https://app.serpely.com/register" className="btn-accent-s justify-center" onClick={() => setIsMobileMenuOpen(false)}>Get Started</a>
               </>
             )}
           </div>

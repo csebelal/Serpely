@@ -40,7 +40,7 @@ export function HeroSection() {
     "A daily AI audit that tracks whether you're cited across ChatGPT, Perplexity, and Google AI Overviews, and tells you exactly what to fix next.",
   );
   const [cta1Text, setCta1Text] = useState('Get Started');
-  const [cta1Href, setCta1Href] = useState('/register');
+  const [cta1Href, setCta1Href] = useState('https://app.serpely.com/register');
   const [cta1Sub, setCta1Sub] = useState('');
   const [cta2Text, setCta2Text] = useState('Book a Demo');
   const [cta2Href, setCta2Href] = useState('/contact');

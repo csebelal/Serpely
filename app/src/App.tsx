@@ -13,8 +13,6 @@ import { ProtectedRoute } from './components/admin/ProtectedRoute';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 // Public pages — code-split per route
-const Login = lazy(() => import('./pages/auth/Login').then(m => ({ default: m.Login })));
-const Register = lazy(() => import('./pages/auth/Register').then(m => ({ default: m.Register })));
 const Profile = lazy(() => import('./pages/auth/Profile').then(m => ({ default: m.Profile })));
 const GoogleDashboard = lazy(() => import('./pages/auth/GoogleDashboard').then(m => ({ default: m.GoogleDashboard })));
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
@@ -109,10 +107,17 @@ function MaintenancePage() {
   );
 }
 
+function ExternalRedirect({ to }: { to: string }) {
+  useEffect(() => {
+    window.location.href = to;
+  }, [to]);
+  return null;
+}
+
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   if (loading) return null;
-  if (!user) return <Navigate to="/login" state={{ from: '/profile' }} replace />;
+  if (!user) return <ExternalRedirect to="https://app.serpely.com/login" />;
   return <>{children}</>;
 }
 
@@ -172,8 +177,6 @@ function PublicShell() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/cookie-policy" element={<CookiePolicy />} />
           <Route path="/terms" element={<Terms />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
           <Route path="/profile" element={<RequireAuth><Profile /></RequireAuth>} />
           <Route path="/dashboard" element={<RequireAuth><GoogleDashboard /></RequireAuth>} />
           <Route path="/:slug" element={<BlogPost />} />

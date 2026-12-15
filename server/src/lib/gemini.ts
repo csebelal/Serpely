@@ -1,6 +1,8 @@
 import { GoogleGenAI, type Content } from '@google/genai';
 import PricingPlan from '../models/PricingPlan';
 import FaqItem from '../models/FaqItem';
+import SiteSection from '../models/SiteSection';
+import BlogPost from '../models/BlogPost';
 import ChatbotConfig, {
   DEFAULT_SYSTEM_PERSONA,
   type ChatbotTone,
@@ -51,6 +53,40 @@ function getAiClient(): GoogleGenAI {
   return cachedClient;
 }
 
+function extractReadableText(obj: unknown, maxChars = 750): string {
+  const parts: string[] = [];
+  let total = 0;
+
+  const walk = (val: unknown) => {
+    if (total >= maxChars || val == null) return;
+    if (typeof val === 'string') {
+      const s = val.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (
+        s.length < 3 ||
+        s.length > 260 ||
+        /^(\/|https?:\/\/|#|data:image)/i.test(s) ||
+        /\.(png|jpg|jpeg|webp|svg|css|js)$/i.test(s)
+      ) {
+        return;
+      }
+      if (!parts.includes(s)) {
+        parts.push(s);
+        total += s.length + 2;
+      }
+    } else if (Array.isArray(val)) {
+      for (const item of val) walk(item);
+    } else if (typeof val === 'object') {
+      for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+        if (/^(id|_id|icon|image|avatar|logo|href|url|color|bg|className)$/i.test(k)) continue;
+        walk(v);
+      }
+    }
+  };
+
+  walk(obj);
+  return parts.join(' | ').slice(0, maxChars);
+}
+
 async function getRuntimeContext(): Promise<{
   instruction: string;
   enabled: boolean;
@@ -68,12 +104,22 @@ async function getRuntimeContext(): Promise<{
   let config: Partial<IChatbotConfig> | null = null;
   let pricingLines = '';
   let faqLines = '';
+  let sectionLines = '';
+  let blogLines = '';
 
   try {
-    const [cfg, plans, faqs] = await Promise.all([
+    const [cfg, plans, faqs, sections, posts] = await Promise.all([
       ChatbotConfig.findOne().lean(),
       PricingPlan.find().sort({ order: 1 }).lean(),
       FaqItem.find({ isVisible: true }).sort({ order: 1 }).limit(20).lean(),
+      SiteSection.find({
+        section: { $in: ['features', 'integrations', 'how-it-works', 'compare', 'about', 'home'] },
+      }).lean(),
+      BlogPost.find({ published: true })
+        .sort({ publishedAt: -1 })
+        .limit(12)
+        .select('title slug excerpt')
+        .lean(),
     ]);
 
     config = cfg;
@@ -96,6 +142,22 @@ async function getRuntimeContext(): Promise<{
 
     if (faqs.length > 0) {
       faqLines = faqs.map((f) => `Q: ${f.question}\nA: ${f.answer}`).join('\n\n');
+    }
+
+    if (sections.length > 0) {
+      sectionLines = sections
+        .map((sec) => {
+          const summary = extractReadableText(sec.data, 750);
+          return summary ? `- **${sec.section}**: ${summary}` : '';
+        })
+        .filter(Boolean)
+        .join('\n');
+    }
+
+    if (posts.length > 0) {
+      blogLines = posts
+        .map((b) => `- ${b.title} (/blog/${b.slug})${b.excerpt ? `: ${b.excerpt.slice(0, 120)}` : ''}`)
+        .join('\n');
     }
   } catch {
     // Fallback gracefully to defaults if DB read fails.
@@ -124,8 +186,14 @@ async function getRuntimeContext(): Promise<{
     persona,
     TONE_GUIDELINES[tone],
     '',
-    '## Product Scope',
-    '- Help visitors understand Serpely: Agentic SEO, GEO Score (Generative Engine Optimization), AI Citation & Brand Mention Tracking across ChatGPT, Perplexity, Gemini, Claude, and Google AI Overviews, Technical Site Audits, XML Sitemap Checker, and SERP tracking.',
+    '## Complete Serpely Platform Capabilities',
+    '- **GEO Score & AI Citation Tracking**: Measures how often and accurately your brand is cited across ChatGPT, Perplexity, Gemini, Claude, Google AI Overviews, and Google AI Mode, with hallucination alerts.',
+    '- **Free Full-Site SEO & AI Audit (`/audit`)**: Crawls up to 300 pages with Google PageSpeed Insights lab data, Chrome UX (CrUX) field data, Technical SEO, On-page checks, AI citation readiness, and side-by-side competitor comparison.',
+    '- **XML Sitemap Checker (`/sitemap-checker`)**: Validates XML sitemaps, broken links, redirects, blocked pages, canonicals, and `robots.txt` rules.',
+    '- **Google Search Console & GA4 Dashboard**: Connects GSC & GA4 for live clicks, impressions, keyword tracking, and traffic insights.',
+    '- **Integrations (`/integrations`)**: Connects with Slack, Discord, Zapier, Jira, Asana, Trello, Shopify, Contentful, Microsoft Teams, Looker Studio, Tableau, and IndexNow.',
+    '- **Developer API & MCP Server**: Streamable HTTP MCP Server (`/mcp` exposing `run_site_audit`, `check_sitemap`, `get_geo_score`) plus API Keys for automation and AI agents.',
+    '- **Comparisons & Guides (`/compare`, `/guides`)**: Side-by-side comparisons vs Semrush, Ahrefs, Surfer SEO, Nightwatch, and buying/SEO guides.',
     '- Only mention or link to tools like Free Site Audit (`/audit`), XML Sitemap Checker (`/sitemap-checker`), Pricing (`/pricing`), Features (`/features`), or Contact (`/contact`) when the user specifically asks about them or wants to test their site. Do NOT pitch `/audit` or `/sitemap-checker` on general greetings or concept questions.',
     '',
     '## Guardrails',
@@ -137,7 +205,9 @@ async function getRuntimeContext(): Promise<{
     knowledgeBase ? `\n## Admin Training Knowledge Base\n${knowledgeBase}` : '',
     qaLines ? `\n## Trained Q&A Examples (Prefer these facts & tone)\n${qaLines}` : '',
     pricingLines ? `\n## Live Pricing Plans\n${pricingLines}` : '',
+    sectionLines ? `\n## Live Site Sections (Features, Integrations, Compare, About)\n${sectionLines}` : '',
     faqLines ? `\n## Site FAQs\n${faqLines}` : '',
+    blogLines ? `\n## Recent Blog Articles & Guides\n${blogLines}` : '',
   ]
     .filter(Boolean)
     .join('\n');

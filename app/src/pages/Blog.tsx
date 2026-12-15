@@ -1024,7 +1024,7 @@ export function Blog() {
               </button>
               <div className="dropdown-menu">
                 <a href="/blog"><div className="dd-icon"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></div><div className="dd-text">Blog<span>SEO & GEO insights</span></div></a>
-                <a href="/register"><div className="dd-icon"><svg viewBox="0 0 24 24"><path d="M8 12l2 2 4-4"/><path d="M4 7h5l2 2h3l2-2h4"/><path d="M4 17h16"/></svg></div><div className="dd-text">Affiliate Program<span>Earn 30% recurring</span></div></a>
+                <a href="https://app.serpely.com/register"><div className="dd-icon"><svg viewBox="0 0 24 24"><path d="M8 12l2 2 4-4"/><path d="M4 7h5l2 2h3l2-2h4"/><path d="M4 17h16"/></svg></div><div className="dd-text">Affiliate Program<span>Earn 30% recurring</span></div></a>
                 <a href="/faq"><div className="dd-icon"><svg viewBox="0 0 24 24"><path d="M9.09 9a3 3 0 1 1 5.82 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg></div><div className="dd-text">FAQ<span>Common questions answered</span></div></a>
                 <a href="/integrations"><div className="dd-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></div><div className="dd-text">Technical Docs<span>API & integration guides</span></div></a>
                 <a href="/contact"><div className="dd-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div className="dd-text">Feedback<span>Shape the product</span></div></a>
@@ -1060,7 +1060,7 @@ export function Blog() {
               <svg className="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
             <a
-              href="/login"
+              href="https://app.serpely.com/login"
               className="hidden sm:block text-[14px] font-semibold transition-colors px-3 py-2"
               style={{ color: "var(--text-soft)", letterSpacing: "-0.012em" }}
               onMouseOver={(e) => { (e.currentTarget as HTMLElement).style.color = "var(--text)"; }}
@@ -1068,7 +1068,7 @@ export function Blog() {
             >
               Login
             </a>
-            <a href="/register" className="btn-accent" style={{ padding: "9px 16px", fontSize: "13.5px" }}>
+            <a href="https://app.serpely.com/register" className="btn-accent" style={{ padding: "9px 16px", fontSize: "13.5px" }}>
               Get Started
               <ArrowSvg />
             </a>

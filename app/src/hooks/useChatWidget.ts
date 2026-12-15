@@ -29,7 +29,7 @@ const TEASER_KEY = 'serpely-chat/teaserDismissed';
 const ONBOARDED_KEY = 'serpely-chat/onboarded';
 const EMAIL_KEY = 'serpely-chat/visitorEmail';
 const SOUND_KEY = 'serpely-chat/soundEnabled';
-const MAX_SESSIONS = 10;
+const MAX_SESSIONS = 1;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function readStorage<T>(storage: Storage, key: string, fallback: T): T {
@@ -169,13 +169,15 @@ export function useChatWidget() {
       })
       .catch(() => {});
   }, []);
-  const [activeSessionId, setActiveSessionId] = useState<string | null>(() =>
-    readStorage<string | null>(sessionStorage, ACTIVE_ID_KEY, null)
-  );
+  const [activeSessionId, setActiveSessionId] = useState<string | null>(() => {
+    const saved = readStorage<ChatSession[]>(localStorage, SESSIONS_KEY, []);
+    const activeId = readStorage<string | null>(sessionStorage, ACTIVE_ID_KEY, null);
+    return activeId || saved[0]?.id || null;
+  });
   const [messages, setMessages] = useState<WidgetMessage[]>(() => {
     const saved = readStorage<ChatSession[]>(localStorage, SESSIONS_KEY, []);
     const activeId = readStorage<string | null>(sessionStorage, ACTIVE_ID_KEY, null);
-    return saved.find((s) => s.id === activeId)?.messages || [];
+    return (saved.find((s) => s.id === activeId) || saved[0])?.messages || [];
   });
   const [busy, setBusy] = useState(false);
 

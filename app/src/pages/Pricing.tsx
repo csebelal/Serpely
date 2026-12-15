@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef, Fragment } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { getPricing, getFaq, getSection } from '@/lib/api';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -368,7 +367,6 @@ function renderCompareCell(val: string | boolean, sub?: string) {
 }
 
 export function Pricing() {
-  const navigate = useNavigate();
   useSEOMeta('pricing', { title: 'Pricing — Serpely', description: 'Simple, transparent pricing for agencies, startups, and enterprise SEO teams.' });
   const [isAnnual, setIsAnnual] = useState(true);
   const [isCompareExpanded, setIsCompareExpanded] = useState(false);
@@ -629,13 +627,12 @@ export function Pricing() {
                       {plan.cta}
                     </a>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => navigate('/register')}
+                    <a
+                      href="https://app.serpely.com/register"
                       className={`w-full justify-center py-3 cursor-pointer ${featured ? 'btn-accent-s' : 'btn-secondary-s'}`}
                     >
                       {plan.cta}
-                    </button>
+                    </a>
                   )}
                 </div>
 

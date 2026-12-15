@@ -47,12 +47,70 @@ function formatTime(ts?: number): string {
   return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 
-function stripMarkdown(md: string): string {
+function prepareSpeechText(md: string): string {
   return md
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/https?:\/\/\S+/gi, '')
+    .replace(/\/audit\b/gi, 'our free site audit')
+    .replace(/\/sitemap-checker\b/gi, 'our sitemap checker')
+    .replace(/\/pricing\b/gi, 'our pricing page')
+    .replace(/\/contact\b/gi, 'our contact page')
+    .replace(/&/g, ' and ')
     .replace(/[`*_>#~]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function splitSpeechSentences(text: string): string[] {
+  const parts = text.match(/[^.!?]+[.!?]*/g) || [text];
+  return parts.map((p) => p.trim()).filter(Boolean);
+}
+
+function pickNaturalFemaleVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
+  const enVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
+  if (enVoices.length === 0) return null;
+
+  const preferredFemale = [
+    'aria',
+    'jenny',
+    'michelle',
+    'ava',
+    'emma',
+    'sonia',
+    'libby',
+    'natasha',
+    'clara',
+    'samantha',
+    'allison',
+    'karen',
+    'victoria',
+    'google us english',
+    'google uk english female',
+    'zira',
+    'hazel',
+    'susan',
+    'female',
+  ];
+  const maleNames = ['david', 'mark', 'guy', 'christopher', 'eric', 'steffan', 'roger', 'daniel', 'george', 'ryan', 'male'];
+
+  let best: SpeechSynthesisVoice | null = null;
+  let bestScore = -999;
+
+  for (const v of enVoices) {
+    const name = v.name.toLowerCase();
+    let score = 0;
+    if (name.includes('natural') || name.includes('neural')) score += 60;
+    if (name.includes('online')) score += 30;
+    if (name.includes('google')) score += 25;
+    if (v.lang.toLowerCase() === 'en-us') score += 10;
+    if (preferredFemale.some((f) => name.includes(f))) score += 50;
+    if (maleNames.some((m) => name.includes(m)) && !name.includes('female')) score -= 120;
+    if (score > bestScore) {
+      bestScore = score;
+      best = v;
+    }
+  }
+  return best;
 }
 
 /**
@@ -275,12 +333,10 @@ export function ChatWidget() {
     sessions,
     openSession,
     deleteSession,
-    startNewChat,
     messages,
     busy,
     sendMessage,
     stopGenerating,
-    clearConversation,
   } = useChatWidget();
 
   const [draft, setDraft] = useState('');
@@ -296,9 +352,22 @@ export function ChatWidget() {
   const prevBusyRef = useRef(false);
   const autoSpeakNextRef = useRef(false);
   const recognitionRef = useRef<any>(null);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const welcomeTime = useMemo(() => formatTime(), []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const loadVoices = () => {
+      voicesRef.current = window.speechSynthesis.getVoices();
+    };
+    loadVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
+    return () => {
+      window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
+    };
+  }, []);
 
   const SpeechRec =
     typeof window !== 'undefined'
@@ -316,15 +385,32 @@ export function ChatWidget() {
   const speakReply = (rawContent: string) => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
-    const clean = stripMarkdown(rawContent);
+    const clean = prepareSpeechText(rawContent);
     if (!clean) return;
-    const utterance = new SpeechSynthesisUtterance(clean);
-    utterance.lang = 'en-US';
-    utterance.rate = 1.02;
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
+
+    const available = voicesRef.current.length ? voicesRef.current : window.speechSynthesis.getVoices();
+    const femaleVoice = pickNaturalFemaleVoice(available);
+    const sentences = splitSpeechSentences(clean);
+    if (sentences.length === 0) return;
+
     setIsSpeaking(true);
-    window.speechSynthesis.speak(utterance);
+    sentences.forEach((sentence, idx) => {
+      const utterance = new SpeechSynthesisUtterance(sentence);
+      if (femaleVoice) {
+        utterance.voice = femaleVoice;
+        utterance.lang = femaleVoice.lang;
+      } else {
+        utterance.lang = 'en-US';
+      }
+      // Natural warm female conversational cadence
+      utterance.pitch = 1.06;
+      utterance.rate = 0.98;
+      if (idx === sentences.length - 1) {
+        utterance.onend = () => setIsSpeaking(false);
+      }
+      utterance.onerror = () => setIsSpeaking(false);
+      window.speechSynthesis.speak(utterance);
+    });
   };
 
   const stopListening = () => {
@@ -374,7 +460,7 @@ export function ChatWidget() {
       const spoken = finalTranscript.trim();
       if (spoken) {
         autoSpeakNextRef.current = true;
-        if (fromHome) startNewChat();
+        if (fromHome) setView('chat');
         sendMessage(spoken);
         setDraft('');
       }
@@ -1053,30 +1139,6 @@ export function ChatWidget() {
                 >
                   {soundEnabled ? <Volume2 size={15} aria-hidden="true" /> : <VolumeX size={15} aria-hidden="true" />}
                 </button>
-                {view === 'chat' && messages.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      stopSpeech();
-                      clearConversation();
-                    }}
-                    aria-label="New conversation"
-                    title="New conversation"
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: 'rgba(255,255,255,0.85)',
-                      cursor: 'pointer',
-                      padding: 6,
-                      borderRadius: 8,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <Trash2 size={15} aria-hidden="true" />
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -1228,7 +1290,7 @@ export function ChatWidget() {
                       sub: 'Ask Serpely AI',
                       Icon: Sparkles,
                       onClick: () => {
-                        startNewChat();
+                        setView('chat');
                         sendMessage('What is GEO Score and how does it work?');
                       },
                     },
@@ -1237,7 +1299,7 @@ export function ChatWidget() {
                       sub: 'Compare tiers',
                       Icon: Tag,
                       onClick: () => {
-                        startNewChat();
+                        setView('chat');
                         sendMessage('What are your pricing plans?');
                       },
                     },
@@ -1294,24 +1356,7 @@ export function ChatWidget() {
                 {/* History / Recent Chats */}
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)' }}>Recent Chats</span>
-                    {sessions.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={startNewChat}
-                        style={{
-                          background: 'none',
-                          border: 'none',
-                          color: COLORS.accentText,
-                          fontSize: 11.5,
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          padding: 0,
-                        }}
-                      >
-                        + New chat
-                      </button>
-                    )}
+                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)' }}>Recent Chat</span>
                   </div>
 
                   {/* Category Filter Pills */}
@@ -1355,10 +1400,10 @@ export function ChatWidget() {
                         color: 'var(--text-soft)',
                       }}
                     >
-                      <span>No past chats yet.</span>
+                      <span>No past chat yet.</span>
                       <button
                         type="button"
-                        onClick={startNewChat}
+                        onClick={() => setView('chat')}
                         style={{
                           background: 'none',
                           border: 'none',
@@ -1453,7 +1498,7 @@ export function ChatWidget() {
                     e.preventDefault();
                     const text = draft.trim();
                     if (!text) return;
-                    startNewChat();
+                    setView('chat');
                     sendMessage(text);
                     setDraft('');
                   }}
@@ -1584,12 +1629,12 @@ export function ChatWidget() {
                   Chat
                 </button>
 
-                {/* Center Glowing Infinity-Visor Quick-Start */}
+                {/* Center Glowing Infinity-Visor Open Chat */}
                 <button
                   type="button"
-                  onClick={startNewChat}
-                  aria-label="Start new AI chat"
-                  title="Start new AI chat"
+                  onClick={() => setView('chat')}
+                  aria-label="Open AI chat"
+                  title="Open AI chat"
                   style={{
                     width: 46,
                     height: 46,
